@@ -73,9 +73,9 @@ public class SavingsAccount extends Account {
  *  OUTPUT that THIS class produces (when  java Main.java  runs)
  * =====================================================================
  *
- *  new SavingsAccount("SA-2001", "Nusrat Jahan", 10000, 4.0)  prints:
- *       [Account constructor] SA-2001 created for Nusrat Jahan   (PARENT, via super)
- *       [SavingsAccount constructor] interest rate 4.0%          (THIS class)
+ *  new SavingsAccount("SA-2001", "Sabbir Hossain Robin", 10000, 4.0)  prints:
+ *       [Account constructor] SA-2001 created for Sabbir Hossain Robin   (PARENT, via super)
+ *       [SavingsAccount constructor] interest rate 4.0%                  (THIS class)
  *
  *  savings.deposit(2000)  has no code here; Account's deposit() prints:
  *     SA-2001: deposited 2000.0, balance 12000.0
@@ -91,10 +91,10 @@ public class SavingsAccount extends Account {
  *     SA-2001: withdrew 2000.0, balance 10480.0
  *
  *  savings.displayInfo()  prints:
- *     Account No.  : SA-2001        (PARENT, via super.displayInfo())
- *     Holder       : Nusrat Jahan   (PARENT)
- *     Balance      : 10480.0        (PARENT)
- *     Interest rate: 4.0%           (THIS class)
+ *     Account No.  : SA-2001                (PARENT, via super.displayInfo())
+ *     Holder       : Sabbir Hossain Robin   (PARENT)
+ *     Balance      : 10480.0                (PARENT)
+ *     Interest rate: 4.0%                   (THIS class)
  *
  * =====================================================================
  *  IMPORTANT NOTES

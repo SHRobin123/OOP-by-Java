@@ -39,7 +39,7 @@ public class EmailNotifier implements Notifier {
  * =====================================================================
  *
  *  sendToAll() (from Notifier) calls send() twice, and send() prints:
- *       [Email] To: nusrat@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
+ *       [Email] To: robin@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
  *       [Email] To: arif@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
  *
  *  getChannel() prints nothing; it returns "Email", which appears in

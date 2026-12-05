@@ -176,11 +176,11 @@ A `Set` stores each value **at most once**. If you add something that's already 
 ```java
 HashSet<String> followers = new HashSet<>();
 followers.add("rahim_dev");                    // true  (new)
-followers.add("nusrat.codes");                 // true  (new)
+followers.add("robin.codes");                  // true  (new)
 boolean again = followers.add("rahim_dev");    // false (already there)
 followers.size();                              // 2
 followers.contains("rahim_dev");               // true, and very fast
-followers.remove("nusrat.codes");              // unfollow
+followers.remove("robin.codes");               // unfollow
 ```
 
 Two things to remember:
@@ -270,7 +270,7 @@ A collection can hold objects of **your own classes** too. This is how real prog
 
 ```java
 ArrayList<Student> students = new ArrayList<>();
-students.add(new Student("261010101", "Nusrat Jahan", 3.85));
+students.add(new Student("261010101", "Sabbir Hossain Robin", 3.85));
 students.add(new Student("261010102", "Tanvir Hasan", 2.75));
 
 for (Student s : students) {
@@ -461,7 +461,7 @@ public String toString() {
 
 ```java
 ArrayList<Student> students = new ArrayList<>();
-students.add(new Student("261010101", "Nusrat Jahan", 3.85));
+students.add(new Student("261010101", "Sabbir Hossain Robin", 3.85));
 ```
 
 (In `Practice.java`.) The type in the brackets is now **your** class. Each `new Student(...)` creates an object, and `add` stores a reference to it in the list.
@@ -521,18 +521,18 @@ Output of `java Practice.java`:
 
 ```
 === Example 1: Student List ===
-  261010101 | Nusrat Jahan | CGPA 3.85
+  261010101 | Sabbir Hossain Robin | CGPA 3.85
   261010102 | Tanvir Hasan | CGPA 2.75
   261010103 | Rakib Hossain | CGPA 1.95
   261010104 | Farhana Akter | CGPA 3.4
-Topper      : Nusrat Jahan
+Topper      : Sabbir Hossain Robin
 Average CGPA: 2.9875
 On probation, removed: Rakib Hossain
 Students left: 3
 
 === Example 2: Followers ===
 Followed twice, added again? false
-Followers: [tanvir99, nusrat.codes, rahim_dev, farhana_bd]
+Followers: [robin.codes, tanvir99, rahim_dev, farhana_bd]
 Count    : 4
 Does tanvir99 follow you? true
 After unfollow, count: 3
@@ -574,11 +574,11 @@ Serving -> Token 103: Sumi (new account)
 Queue empty? true
 ```
 
-**Why is the follower order strange?** We added `rahim_dev, nusrat.codes, tanvir99, farhana_bd`, but the set printed them in a different order. A `HashSet` places items according to their *hash code*, not the order you added them. The same is true of `counts.keySet()` in Example 3. The order you see is what this Java version happens to produce; it is **not guaranteed**. That's why Example 3 copies the counts into a `TreeMap` before printing them in a promised order (alphabetical).
+**Why is the follower order strange?** We added `rahim_dev, robin.codes, tanvir99, farhana_bd`, but the set printed them in a different order. A `HashSet` places items according to their *hash code*, not the order you added them. The same is true of `counts.keySet()` in Example 3. The order you see is what this Java version happens to produce; it is **not guaranteed**. That's why Example 3 copies the counts into a `TreeMap` before printing them in a promised order (alphabetical).
 
 **Why did `remove(1)` remove a 92 and not the value 1?** For an `ArrayList<Integer>`, `remove(1)` with a plain `int` means "remove **index** 1". To remove a *value*, pass an object: `remove(Integer.valueOf(65))`.
 
-> **বাংলায়:** **Follower-দের ক্রম অদ্ভুত কেন?** আমরা যোগ করেছিলাম `rahim_dev, nusrat.codes, tanvir99, farhana_bd` ক্রমে, কিন্তু প্রিন্ট হয়েছে অন্য ক্রমে। `HashSet` আইটেম রাখে তাদের *hash code* অনুযায়ী, যোগ করার ক্রমে নয়। Example 3-এর `counts.keySet()`-এর ক্ষেত্রেও একই কথা। তুমি যে ক্রম দেখছ সেটা এই জাভা ভার্সনে এমন এসেছে, এর কোনো **নিশ্চয়তা নেই**। এজন্যই Example 3-এ নির্দিষ্ট ক্রমে (বর্ণানুক্রমে) প্রিন্ট করার আগে count-গুলো একটা `TreeMap`-এ কপি করা হয়েছে।
+> **বাংলায়:** **Follower-দের ক্রম অদ্ভুত কেন?** আমরা যোগ করেছিলাম `rahim_dev, robin.codes, tanvir99, farhana_bd` ক্রমে, কিন্তু প্রিন্ট হয়েছে অন্য ক্রমে। `HashSet` আইটেম রাখে তাদের *hash code* অনুযায়ী, যোগ করার ক্রমে নয়। Example 3-এর `counts.keySet()`-এর ক্ষেত্রেও একই কথা। তুমি যে ক্রম দেখছ সেটা এই জাভা ভার্সনে এমন এসেছে, এর কোনো **নিশ্চয়তা নেই**। এজন্যই Example 3-এ নির্দিষ্ট ক্রমে (বর্ণানুক্রমে) প্রিন্ট করার আগে count-গুলো একটা `TreeMap`-এ কপি করা হয়েছে।
 >
 > **`remove(1)` মান 1 না মুছে একটা 92 মুছল কেন?** `ArrayList<Integer>`-এ সাধারণ `int` দিয়ে `remove(1)` মানে "**index** 1-এর আইটেম মোছো"। কোনো *মান* মুছতে চাইলে object দিতে হবে: `remove(Integer.valueOf(65))`।
 

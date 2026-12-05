@@ -51,7 +51,7 @@ public class Exercise2 {
     public static void main(String[] args) {
         int total = calculateTotal(450, 3);
         System.out.println("Total: " + total);
-        printGreeting("Nusrat");
+        printGreeting("Robin");
         System.out.println("Grade: " + gradeFromMarks(85));
         System.out.println("Grade: " + gradeFromMarks(55));
     }
@@ -79,7 +79,7 @@ When it's fixed, the output should be:
 
 ```
 Total: 1350
-Hello, Nusrat! Your total is 1350
+Hello, Robin! Your total is 1350
 Grade: A+
 Grade: B
 ```

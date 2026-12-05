@@ -69,8 +69,8 @@ public class CardPayment extends PaymentMethod {
  *     Card **** **** **** 1111  (pay now)
  *  getName() after a successful checkout, section 9:
  *     [OK] Paid with Card **** **** **** 1111.
- *  pay(14450.0) returns the note on Nusrat's receipt:
- *       Note     :  Tk 14,450.00 charged to Nusrat Jahan's card **** **** **** 1111.
+ *  pay(14450.0) returns the note on Robin's receipt:
+ *       Note     :  Tk 14,450.00 charged to Sabbir Hossain Robin's card **** **** **** 1111.
  *  java Practice.java (name Rahim Uddin, total 5,050):
  *       Note     :  Tk 5,050.00 charged to Rahim Uddin's card **** **** **** 1111.
  *

@@ -137,7 +137,7 @@ The shop owner wants to know which categories sell best. Build the report with *
 3. The categories must print in the order they are declared in `Category` (Electronics, Fashion, Grocery, Books).
 4. In `Exercise4.java`: print the report for a shop with **no** orders (nothing may crash), then place these three orders and print the orders and the report:
    - Rahim: 4 × Miniket Rice + 1 × Java OOP Made Easy, card, no offer
-   - Nusrat: 2 × Cotton Panjabi + 2 × Miniket Rice, card, `new FlatDiscount(200, 2000)`
+   - Robin: 2 × Cotton Panjabi + 2 × Miniket Rice, card, `new FlatDiscount(200, 2000)`
    - Karim: 1 × Wireless Earbuds + 2 × Java OOP Made Easy, cash on delivery, no offer
 
 Expected output (the report part):

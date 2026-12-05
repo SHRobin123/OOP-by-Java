@@ -198,9 +198,9 @@ Student(String name, String studentId, String department, double cgpa) { ... }
 Student(String name, String studentId) { ... }
 Student() { ... }
 
-new Student("Nusrat Jahan", "261010159", "EEE", 3.85);   // 4 arguments -> 1st constructor
-new Student("Rahim Uddin", "261010160");                 // 2 arguments -> 2nd constructor
-new Student();                                           // no arguments -> 3rd constructor
+new Student("Sabbir Hossain Robin", "261010159", "EEE", 3.85);   // 4 arguments -> 1st constructor
+new Student("Rahim Uddin", "261010160");                         // 2 arguments -> 2nd constructor
+new Student();                                                   // no arguments -> 3rd constructor
 ```
 
 This gives the people who use your class **several convenient ways** to create an object.
@@ -329,7 +329,7 @@ A normal method (it has a return type, `void`). The parameter is called `newCgpa
 Now `Main.java`, the main class:
 
 ```java
-Student nusrat = new Student("Nusrat Jahan", "261010159", "EEE", 3.85);
+Student robin = new Student("Sabbir Hossain Robin", "261010159", "EEE", 3.85);
 ```
 
 **One line** creates a complete student. Four arguments of types `String, String, String, double` match the 4-parameter constructor.
@@ -373,7 +373,7 @@ After creation, you change an object with **methods**. You can't "run the constr
 
 ```
 === STEP 1: new Student(name, id, department, cgpa) ===
-  [4-parameter constructor] all fields set for Nusrat Jahan
+  [4-parameter constructor] all fields set for Sabbir Hossain Robin
 
 === STEP 2: new Student(name, id) ===
   [4-parameter constructor] all fields set for Rahim Uddin
@@ -385,7 +385,7 @@ After creation, you change an object with **methods**. You can't "run the constr
   [no-arg constructor] placeholder record created
 
 === STEP 4: The three students ===
-Name       : Nusrat Jahan
+Name       : Sabbir Hossain Robin
 ID         : 261010159
 Department : EEE
 CGPA       : 3.85
@@ -430,7 +430,7 @@ These are the **real** messages the Java compiler prints.
 | 3 | Forgetting `this.`: `name = name;` | **No error at all!** The program runs, but the field stays `null` (or `0`, `0.0`) | `this.name = name;` |
 | 4 | Wrong capital letter: `student(String name)` inside `class Student` | `invalid method declaration; return type required` | The name must match the class name **exactly**: `Student` |
 | 5 | Returning a value: `return name;` inside a constructor | `incompatible types: unexpected return value` | Delete it. A constructor never returns a value |
-| 6 | Arguments in the wrong order: `new Student(3.85, "Nusrat")` for `Student(String name, double cgpa)` | `incompatible types: double cannot be converted to String` | Follow the parameter order: `new Student("Nusrat", 3.85)` |
+| 6 | Arguments in the wrong order: `new Student(3.85, "Robin")` for `Student(String name, double cgpa)` | `incompatible types: double cannot be converted to String` | Follow the parameter order: `new Student("Robin", 3.85)` |
 | 7 | Two constructors with the same parameter types: `Student(String name)` and `Student(String id)` | `constructor Student(String) is already defined in class Student` | Overloads need different parameter **types** or **number**; the names don't count |
 | 8 | Two constructors calling each other with `this(...)` | `recursive constructor invocation` | The chain must end in a constructor that doesn't call `this(...)` |
 | 9 | Using `this(...)` inside a normal method | `explicit constructor invocation may only appear within a constructor body` | `this(...)` works only inside a constructor. In a method, set the fields directly |

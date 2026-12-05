@@ -24,7 +24,7 @@ public class Practice {
         // ---------- Example 1: Student management (your own objects in a list) ----------
         // ArrayList<Student> holds Student OBJECTS, not just Strings or numbers.
         ArrayList<Student> students = new ArrayList<>();
-        students.add(new Student("261010101", "Nusrat Jahan", 3.85));
+        students.add(new Student("261010101", "Sabbir Hossain Robin", 3.85));
         students.add(new Student("261010102", "Tanvir Hasan", 2.75));
         students.add(new Student("261010103", "Rakib Hossain", 1.95));
         students.add(new Student("261010104", "Farhana Akter", 3.40));
@@ -62,7 +62,7 @@ public class Practice {
         // ---------- Example 2: Social media followers (HashSet = no duplicates) ----------
         HashSet<String> followers = new HashSet<>();
         followers.add("rahim_dev");
-        followers.add("nusrat.codes");
+        followers.add("robin.codes");
         followers.add("tanvir99");
         followers.add("farhana_bd");
 
@@ -179,18 +179,18 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Student List ===
- *       261010101 | Nusrat Jahan | CGPA 3.85
+ *       261010101 | Sabbir Hossain Robin | CGPA 3.85
  *       261010102 | Tanvir Hasan | CGPA 2.75
  *       261010103 | Rakib Hossain | CGPA 1.95
  *       261010104 | Farhana Akter | CGPA 3.4
- *     Topper      : Nusrat Jahan
+ *     Topper      : Sabbir Hossain Robin
  *     Average CGPA: 2.9875
  *     On probation, removed: Rakib Hossain
  *     Students left: 3
  *
  *     === Example 2: Followers ===
  *     Followed twice, added again? false
- *     Followers: [tanvir99, nusrat.codes, rahim_dev, farhana_bd]
+ *     Followers: [robin.codes, tanvir99, rahim_dev, farhana_bd]
  *     Count    : 4
  *     Does tanvir99 follow you? true
  *     After unfollow, count: 3
@@ -236,7 +236,7 @@ public class Practice {
  * =====================================================================
  *
  *  1. Example 1 prints each Student through its toString(), so you see
- *     "261010101 | Nusrat Jahan | CGPA 3.85". Farhana's 3.40 prints as
+ *     "261010101 | Sabbir Hossain Robin | CGPA 3.85". Farhana's 3.40 prints as
  *     3.4, because a double does not keep zeros at the end.
  *     বাংলায়: Student-এর toString() ঠিক করে দেয় কী ছাপা হবে।
  *     double শেষের শূন্য রাখে না, তাই 3.40 ছাপা হয় 3.4।
@@ -254,7 +254,7 @@ public class Practice {
  *     add() false দেয়, আর count বাড়ে না। তাই ৪টা ভিউ, কিন্তু
  *     আলাদা দর্শক মাত্র ২ জন।
  *
- *  4. ORDER: "Followers: [tanvir99, nusrat.codes, rahim_dev, farhana_bd]"
+ *  4. ORDER: "Followers: [robin.codes, tanvir99, rahim_dev, farhana_bd]"
  *     and "Words (keySet)" are NOT in the order we added them. HashSet
  *     and HashMap place items by their hash code. For these exact values
  *     you get the same order on every run, but Java does NOT promise any

@@ -61,10 +61,10 @@ public class NewsFeed {
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *  feed.show("Most liked first:")             prints:
  *     Most liked first:
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
@@ -73,7 +73,7 @@ public class NewsFeed {
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *
  * =====================================================================
  *  IMPORTANT NOTES

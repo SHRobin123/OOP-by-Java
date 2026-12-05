@@ -14,19 +14,19 @@ public class Practice {
 
         // ---------- Example 1: Social media: independent objects ----------
         // Three objects from ONE class. Each has its own followers and posts.
-        UserProfile nusrat = new UserProfile("nusrat_codes");
+        UserProfile robin = new UserProfile("robin_codes");
         UserProfile rafi = new UserProfile("rafi_dev");
         UserProfile tasnim = new UserProfile("tasnim.bd");
 
-        nusrat.publishPost();
-        nusrat.gainFollower();
-        nusrat.gainFollower();
+        robin.publishPost();
+        robin.gainFollower();
+        robin.gainFollower();
         rafi.publishPost();
         rafi.publishPost();
         // tasnim does nothing: her numbers stay at 0
 
         System.out.println("=== Example 1: Independent Profiles ===");
-        nusrat.show();
+        robin.show();
         rafi.show();
         tasnim.show();
         System.out.println();
@@ -100,7 +100,7 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Independent Profiles ===
- *     @nusrat_codes | posts: 1 | followers: 2
+ *     @robin_codes | posts: 1 | followers: 2
  *     @rafi_dev | posts: 2 | followers: 0
  *     @tasnim.bd | posts: 0 | followers: 0
  *
@@ -128,7 +128,7 @@ public class Practice {
  * =====================================================================
  *
  *  1. Example 1: three objects from ONE class keep separate numbers.
- *     nusrat: 1 post, 2 followers. rafi: 2 posts, 0 followers. tasnim
+ *     robin: 1 post, 2 followers. rafi: 2 posts, 0 followers. tasnim
  *     did nothing, so she shows 0 and 0 (int fields start at 0).
  *     বাংলায়: একই ক্লাস থেকে তিনটা অবজেক্ট, কিন্তু প্রত্যেকের হিসাব
  *     আলাদা। tasnim কিছুই করেনি, তাই তার সব মান 0 (int-এর default)।

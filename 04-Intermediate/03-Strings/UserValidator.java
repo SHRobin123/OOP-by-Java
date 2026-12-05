@@ -99,7 +99,7 @@ public final class UserValidator {
  *       "ab" -> too short (min 3 characters)
  *       "9lives" -> must start with a letter
  *       "rafi dev" -> cannot contain spaces
- *       "nusrat_jahan" -> OK
+ *       "sabbir_hossain" -> OK
  *       "mitu@yahoo.com" -> true
  *       "mitu.yahoo.com" -> false
  *       "mitu@@yahoo.com" -> false

@@ -261,8 +261,8 @@ When a `switch` produces a value, it must cover **every** possible input, so you
 This is one of the most common bugs in student programs, especially in login checks:
 
 ```java
-String savedUsername = "nusrat21";
-String typedUsername = input.nextLine();      // the user types: nusrat21
+String savedUsername = "robin21";
+String typedUsername = input.nextLine();      // the user types: robin21
 
 if (typedUsername == savedUsername) { … }       // false! (usually)
 if (typedUsername.equals(savedUsername)) { … }  // true
@@ -271,14 +271,14 @@ if (typedUsername.equals(savedUsername)) { … }  // true
 Remember from 02-Data-Types that a `String` is a **reference type**: the variable holds an arrow to an object. `==` compares the **arrows** ("are these the same object in memory?"). Text typed by the user is always a **new** object, so `==` says `false` even though the letters are identical. `.equals()` compares the **letters**, which is what you actually want.
 
 ```
-savedUsername [ ●-]---->  "nusrat21"      (object 1)
-typedUsername [ ●-]---->  "nusrat21"      (object 2: same letters, different object)
+savedUsername [ ●-]---->  "robin21"      (object 1)
+typedUsername [ ●-]---->  "robin21"      (object 2: same letters, different object)
 
 ==       compares the arrows   -> false
 .equals  compares the letters  -> true
 ```
 
-To ignore capital letters (for emails or usernames), use `.equalsIgnoreCase()`: `"Nusrat@Example.com".equalsIgnoreCase("nusrat@example.com")` is `true`.
+To ignore capital letters (for emails or usernames), use `.equalsIgnoreCase()`: `"Robin@Example.com".equalsIgnoreCase("robin@example.com")` is `true`.
 
 **Why does `==` sometimes seem to work?** When both sides are literals written in your code (`"Dhaka" == "Dhaka"`), Java reuses one object for both, so `==` happens to say `true`. That's what makes this bug so sneaky: it passes your quick test and fails with real keyboard input. Rule: **for Strings, always use `.equals()`.** (`==` is still correct for primitives: `int`, `double`, `char`, `boolean`.)
 
@@ -408,7 +408,7 @@ Strings are compared with `.equals()`, which checks the letters. Here `departmen
 **`java Main.java`**
 
 ```
-=== Result: Nusrat Jahan ===
+=== Result: Sabbir Hossain Robin ===
 Marks       : 76
 Attendance  : 85%
 Exam        : allowed to sit for the final exam
@@ -430,7 +430,7 @@ Try changing `marks` to `82`, `63` and `35` and run again. Predict each output b
 === Example 1: Login ===
 typedUsername == savedUsername      : false
 typedUsername.equals(savedUsername) : true
-Login successful. Welcome, nusrat21!
+Login successful. Welcome, robin21!
 equals           : false
 equalsIgnoreCase : true
 

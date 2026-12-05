@@ -26,7 +26,7 @@ public class Main {
     public static void main(String[] args) {
 
         BankAccount rahim = new BankAccount("ACC-1001", "Rahim Uddin", 5000.0);
-        BankAccount nusrat = new BankAccount("ACC-1002", "Nusrat Jahan", 2000.0);
+        BankAccount robin = new BankAccount("ACC-1002", "Sabbir Hossain Robin", 2000.0);
 
         // STEP 1: A try block where nothing goes wrong
         // No exception is thrown, so the catch block is simply skipped.
@@ -44,7 +44,7 @@ public class Main {
         System.out.println();
         System.out.println("=== STEP 2: Not enough money ===");
         try {
-            nusrat.withdraw(3500.0);
+            robin.withdraw(3500.0);
             System.out.println("This line is skipped.");
         } catch (InsufficientBalanceException e) {
             System.out.println("Error: " + e.getMessage());
@@ -87,8 +87,8 @@ public class Main {
         System.out.println();
         System.out.println("=== STEP 5: Transfers (an exception travels up) ===");
         try {
-            transfer(rahim, nusrat, 1000.0);
-            transfer(nusrat, rahim, 10000.0);
+            transfer(rahim, robin, 1000.0);
+            transfer(robin, rahim, 10000.0);
             System.out.println("Both transfers done.");                // skipped
         } catch (InsufficientBalanceException e) {
             System.out.println("Transfer failed: " + e.getMessage());
@@ -99,7 +99,7 @@ public class Main {
         System.out.println();
         System.out.println("=== Summary ===");
         System.out.println(rahim.getHolderName() + "  : " + rahim.getBalance());
-        System.out.println(nusrat.getHolderName() + " : " + nusrat.getBalance());
+        System.out.println(robin.getHolderName() + " : " + robin.getBalance());
         System.out.println("The program ended normally: every exception was handled.");
     }
 }
@@ -135,16 +135,16 @@ public class Main {
  *       Card returned.
  *
  *     === STEP 5: Transfers (an exception travels up) ===
- *     Transferring 1000.0 from Rahim Uddin to Nusrat Jahan...
+ *     Transferring 1000.0 from Rahim Uddin to Sabbir Hossain Robin...
  *     Rahim Uddin withdrew 1000.0. Balance: 1500.0
- *     Nusrat Jahan deposited 1000.0. Balance: 3000.0
+ *     Sabbir Hossain Robin deposited 1000.0. Balance: 3000.0
  *     Transfer complete.
- *     Transferring 10000.0 from Nusrat Jahan to Rahim Uddin...
+ *     Transferring 10000.0 from Sabbir Hossain Robin to Rahim Uddin...
  *     Transfer failed: Cannot withdraw 10000.0 from ACC-1002: balance is only 3000.0
  *
  *     === Summary ===
  *     Rahim Uddin  : 1500.0
- *     Nusrat Jahan : 3000.0
+ *     Sabbir Hossain Robin : 3000.0
  *     The program ended normally: every exception was handled.
  *
  *  (Everything above goes to normal output. Nothing is printed on the
@@ -191,7 +191,7 @@ public class Main {
  *     main(). In the second transfer, "Transferring 10000.0 ..." prints,
  *     then withdraw() throws, so "Transfer complete." and "Both transfers
  *     done." are skipped. Final balances: Rahim 5000 - 1000 - 1500 -
- *     1000 = 1500.0; Nusrat 2000 + 1000 = 3000.0.
+ *     1000 = 1500.0; Robin 2000 + 1000 = 3000.0.
  *     বাংলায়: STEP 5-এ exception withdraw() থেকে transfer() হয়ে main()-এ
  *     পৌঁছায়। দ্বিতীয় transfer-এ withdraw() throw করায় "Transfer complete."
  *     আর "Both transfers done." বাদ পড়ে।

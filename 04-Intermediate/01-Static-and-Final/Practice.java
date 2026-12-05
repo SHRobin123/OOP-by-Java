@@ -13,7 +13,7 @@ public class Practice {
 
         // ---------- Example 1: Student management ----------
         // A static counter gives every student a unique, final ID.
-        Student s1 = new Student("Nusrat Jahan", "CSE");
+        Student s1 = new Student("Sabbir Hossain Robin", "CSE");
         Student s2 = new Student("Arif Hossain", "EEE");
         Student s3 = new Student("Mitu Akter", "CSE");
 
@@ -101,7 +101,7 @@ public class Practice {
  *
  *     === Example 1: Student Registration ===
  *     University: Dhaka Science University
- *     STU-1 | Nusrat Jahan | CSE
+ *     STU-1 | Sabbir Hossain Robin | CSE
  *     STU-2 | Arif Hossain | EEE
  *     STU-3 | Mitu Akter | CSE
  *     Total students: 3

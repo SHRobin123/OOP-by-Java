@@ -32,7 +32,7 @@ public interface StockSubscriber {
  * =====================================================================
  *
  *  Nothing! WaitingCustomer implements backInStock(), and it prints:
- *       Email to Nusrat: "Wireless Earbuds" is back (20 left). Buy now!
+ *       Email to Robin: "Wireless Earbuds" is back (20 left). Buy now!
  *       Email to Mitu: "Wireless Earbuds" is back (20 left). Buy now!
  *
  * =====================================================================

@@ -22,7 +22,7 @@ public class Exercise1 {
         SuperFan mitu = new SuperFan("Mitu");
         tania.subscribe(new Follower("Sabbir"));
         tania.subscribe(mitu);
-        tania.subscribe(new KeywordWatcher("Nusrat", "java"));
+        tania.subscribe(new KeywordWatcher("Robin", "java"));
         System.out.println("Subscribers: " + tania.getSubscriberCount());
         System.out.println();
 
@@ -82,7 +82,7 @@ Subscribers: 3
 Tech With Tania published post #1: "Java records in 10 minutes"
   [Notification to Sabbir] Tech With Tania posted: Java records in 10 minutes
   [SuperFan Mitu] Liked and shared "Java records in 10 minutes" within seconds!
-  [Nusrat's java alert] Tech With Tania: Java records in 10 minutes
+  [Robin's java alert] Tech With Tania: Java records in 10 minutes
 Tech With Tania published post #2: "My desk setup tour"
   [Notification to Sabbir] Tech With Tania posted: My desk setup tour
   [SuperFan Mitu] Liked and shared "My desk setup tour" within seconds!
@@ -90,12 +90,12 @@ Tech With Tania published post #2: "My desk setup tour"
 Mitu unsubscribed. Subscribers: 2
 Tech With Tania published post #3: "Top 5 Java interview questions"
   [Notification to Sabbir] Tech With Tania posted: Top 5 Java interview questions
-  [Nusrat's java alert] Tech With Tania: Top 5 Java interview questions
+  [Robin's java alert] Tech With Tania: Top 5 Java interview questions
 ```
 
-**Explanation.** `SuperFan` and `KeywordWatcher` are two new **concrete observers**. `ContentCreator` keeps a `List<Observer>` and only ever calls `update(...)`, so it accepts any class that implements `Observer`, including classes written long after it. Each observer decides for itself what to do: `SuperFan` reacts to everything, while `KeywordWatcher` **filters** and stays silent for "My desk setup tour". The keyword is lowercased once in the constructor, and the title is lowercased in `update`, so "Java" and "java" both match. After `unsubscribe(mitu)`, the third post reaches only Sabbir and Nusrat. We kept the `SuperFan` in a variable (`mitu`) precisely so we could unsubscribe it later.
+**Explanation.** `SuperFan` and `KeywordWatcher` are two new **concrete observers**. `ContentCreator` keeps a `List<Observer>` and only ever calls `update(...)`, so it accepts any class that implements `Observer`, including classes written long after it. Each observer decides for itself what to do: `SuperFan` reacts to everything, while `KeywordWatcher` **filters** and stays silent for "My desk setup tour". The keyword is lowercased once in the constructor, and the title is lowercased in `update`, so "Java" and "java" both match. After `unsubscribe(mitu)`, the third post reaches only Sabbir and Robin. We kept the `SuperFan` in a variable (`mitu`) precisely so we could unsubscribe it later.
 
-> **বাংলায়:** `SuperFan` আর `KeywordWatcher` দুটো নতুন **concrete observer**। `ContentCreator` একটা `List<Observer>` রাখে আর শুধু `update(...)` কল করে, তাই `Observer` implement করা যেকোনো ক্লাসই সে মেনে নেয়, এমনকি তার অনেক পরে লেখা ক্লাসও। প্রত্যেক observer নিজেই ঠিক করে কী করবে: `SuperFan` সব পোস্টে সাড়া দেয়, আর `KeywordWatcher` **বেছে নেয়**, তাই "My desk setup tour"-এ চুপ থাকে। Keyword-টা constructor-এ একবারই ছোট হাতের করা হয়েছে, আর `update`-এ শিরোনামও ছোট হাতের করা হয়, তাই "Java" আর "java" দুটোই মেলে। `unsubscribe(mitu)`-এর পর তৃতীয় পোস্ট পৌঁছায় শুধু সাব্বির আর নুসরাতের কাছে। পরে unsubscribe করার জন্যই `SuperFan`-কে একটা ভেরিয়েবলে (`mitu`) রাখা হয়েছিল।
+> **বাংলায়:** `SuperFan` আর `KeywordWatcher` দুটো নতুন **concrete observer**। `ContentCreator` একটা `List<Observer>` রাখে আর শুধু `update(...)` কল করে, তাই `Observer` implement করা যেকোনো ক্লাসই সে মেনে নেয়, এমনকি তার অনেক পরে লেখা ক্লাসও। প্রত্যেক observer নিজেই ঠিক করে কী করবে: `SuperFan` সব পোস্টে সাড়া দেয়, আর `KeywordWatcher` **বেছে নেয়**, তাই "My desk setup tour"-এ চুপ থাকে। Keyword-টা constructor-এ একবারই ছোট হাতের করা হয়েছে, আর `update`-এ শিরোনামও ছোট হাতের করা হয়, তাই "Java" আর "java" দুটোই মেলে। `unsubscribe(mitu)`-এর পর তৃতীয় পোস্ট পৌঁছায় শুধু সাব্বির আর রবিনের কাছে। পরে unsubscribe করার জন্যই `SuperFan`-কে একটা ভেরিয়েবলে (`mitu`) রাখা হয়েছিল।
 
 ---
 
@@ -206,7 +206,7 @@ public class Exercise3 {
             }
         });
 
-        checkout.placeOrder("ORD-101", "Nusrat", 2450.0);
+        checkout.placeOrder("ORD-101", "Robin", 2450.0);
 
         checkout.removeListener(loyalty);
         System.out.println("(loyalty program ended)");
@@ -282,11 +282,11 @@ class LoyaltyProgram implements OrderListener {
 **Output**
 
 ```
-Order ORD-101 placed by Nusrat (2450.00 Tk)
-  [Email] Order ORD-101 confirmed. Thank you, Nusrat!
+Order ORD-101 placed by Robin (2450.00 Tk)
+  [Email] Order ORD-101 confirmed. Thank you, Robin!
   [Inventory] Items for ORD-101 reserved
   [Invoice] ORD-101 | 2450.00 Tk
-  [Loyalty] Nusrat earned 24 points
+  [Loyalty] Robin earned 24 points
   [Rider SMS] Big order ORD-101: bring a second bag
 (loyalty program ended)
 Order ORD-102 placed by Rafi (780.00 Tk)
@@ -458,7 +458,7 @@ public class Exercise5 {
             }
         };
 
-        watch.watch(new TargetPriceWatcher("Nusrat", 5000));
+        watch.watch(new TargetPriceWatcher("Robin", 5000));
         watch.watch(new TargetPriceWatcher("Tanvir", 5500));
         watch.watch(history);
         watch.watch(hotDeals);
@@ -471,7 +471,7 @@ public class Exercise5 {
         watch.setPrice(5400);       // Tanvir's target
         watch.setPrice(5400);       // no change: nobody is notified
         speaker.setPrice(2400);     // Mitu's target, and a 25% drop
-        watch.setPrice(4200);       // Nusrat's target, and a 22% drop
+        watch.setPrice(4200);       // Robin's target, and a 22% drop
         watch.setPrice(4800);       // the price goes UP again
 
         System.out.println();
@@ -598,7 +598,7 @@ Bluetooth Speaker: 3200.00 -> 2400.00 Tk
   [Alert to Mitu] Bluetooth Speaker is now 2400.00 Tk (your target: 2500.00)
   [HOT DEAL] Bluetooth Speaker is 25% cheaper: now 2400.00 Tk
 Smart Watch: 5400.00 -> 4200.00 Tk
-  [Alert to Nusrat] Smart Watch is now 4200.00 Tk (your target: 5000.00)
+  [Alert to Robin] Smart Watch is now 4200.00 Tk (your target: 5000.00)
   [HOT DEAL] Smart Watch is 22% cheaper: now 4200.00 Tk
 Smart Watch: 4200.00 -> 4800.00 Tk
 

@@ -142,7 +142,7 @@ public class Pair<K, V> {
     public V getValue() { return value; }
 }
 
-Pair<String, Double> cgpa = new Pair<>("Nusrat Jahan", 3.85);
+Pair<String, Double> cgpa = new Pair<>("Sabbir Hossain Robin", 3.85);
 Pair<Integer, String> order = new Pair<>(1001, "Delivered");
 ```
 
@@ -323,7 +323,7 @@ public class Pair<K, V> {
 ```
 
 ```java
-Pair<String, Double> cgpa = new Pair<>("Nusrat Jahan", 3.85);
+Pair<String, Double> cgpa = new Pair<>("Sabbir Hossain Robin", 3.85);
 double gpa = cgpa.getValue();
 int units = stock.getValue();
 ```
@@ -388,7 +388,7 @@ Box[3] x Box[1250.0] = 3750.0
 Is the empty box empty? true
 
 === STEP 4: Pair<K, V> ===
-Student CGPA : Nusrat Jahan = 3.85
+Student CGPA : Sabbir Hossain Robin = 3.85
 Stock        : Keyboard = 25
 Order status : 1001 = Delivered
 CGPA + 0.10 = 3.95, units - 5 = 20

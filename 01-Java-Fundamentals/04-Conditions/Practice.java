@@ -10,12 +10,12 @@ public class Practice {
     public static void main(String[] args) {
 
         // ---------- Example 1: Login check (.equals vs ==) ----------
-        String savedUsername = "nusrat21";
+        String savedUsername = "robin21";
         String savedPassword = "Java@2025";
 
         // Pretend the user typed these. new String(...) creates a brand-new
         // String object, exactly like Scanner does with keyboard input.
-        String typedUsername = new String("nusrat21");
+        String typedUsername = new String("robin21");
         String typedPassword = new String("Java@2025");
 
         System.out.println("=== Example 1: Login ===");
@@ -31,8 +31,8 @@ public class Practice {
         }
 
         // Email addresses ignore capital letters, so compare them with equalsIgnoreCase
-        String savedEmail = "nusrat@example.com";
-        String typedEmail = "Nusrat@Example.com";
+        String savedEmail = "robin@example.com";
+        String typedEmail = "Robin@Example.com";
         System.out.println("equals           : " + typedEmail.equals(savedEmail));
         System.out.println("equalsIgnoreCase : " + typedEmail.equalsIgnoreCase(savedEmail));
         System.out.println();
@@ -166,7 +166,7 @@ public class Practice {
  *     === Example 1: Login ===
  *     typedUsername == savedUsername      : false
  *     typedUsername.equals(savedUsername) : true
- *     Login successful. Welcome, nusrat21!
+ *     Login successful. Welcome, robin21!
  *     equals           : false
  *     equalsIgnoreCase : true
  *
@@ -209,7 +209,7 @@ public class Practice {
  *     আউটপুট একই।
  *
  *  2. Example 1: == prints false but .equals() prints true for the same
- *     text "nusrat21". == asks "is it the SAME object?", and
+ *     text "robin21". == asks "is it the SAME object?", and
  *     new String(...) made a new object, so no. .equals() asks
  *     "is the TEXT the same?", so yes. Always compare Strings with
  *     .equals(). That is why the login works.
@@ -218,7 +218,7 @@ public class Practice {
  *     true। String তুলনা করতে সবসময় .equals() ব্যবহার করো।
  *
  *  3. "equals           : false" but "equalsIgnoreCase : true":
- *     "Nusrat@Example.com" and "nusrat@example.com" differ only in capital
+ *     "Robin@Example.com" and "robin@example.com" differ only in capital
  *     letters. equals() counts N and n as different; equalsIgnoreCase()
  *     does not.
  *     বাংলায়: দুটো ইমেইলে পার্থক্য শুধু বড় আর ছোট হাতের অক্ষরে। equals()

@@ -313,11 +313,11 @@ We catch the factory's exception and show its message, so the program doesn't cr
 ```
 === STEP 1: Ask the factory for an EMAIL notification ===
 The factory returned: EmailNotification
-[EMAIL] To nusrat@example.com | Subject: Order update | Welcome! Your account is ready.
+[EMAIL] To robin@example.com | Subject: Order update | Welcome! Your account is ready.
 
 === STEP 2: Order shipped, notify every customer ===
 [SMS]   To 01711-000111 | Hi Rahim, order #1042 has been shipped. (39/160 chars)
-[EMAIL] To nusrat@example.com | Subject: Order update | Hi Nusrat, order #1042 has been shipped.
+[EMAIL] To robin@example.com | Subject: Order update | Hi Robin, order #1042 has been shipped.
 [PUSH]  To device-7731 | Hi Tanvir, order #1042 has been shipped.
 
 === STEP 3: Lowercase and extra spaces still work ===
@@ -456,11 +456,11 @@ There's also a third, very common style: **static factory methods** on the class
 
 **Do NOT use a Factory when:**
 
-- There's only **one** class and no choice to make. `new Student("Nusrat")` is perfectly clear.
+- There's only **one** class and no choice to make. `new Student("Robin")` is perfectly clear.
 - The factory would just wrap `new` with no decision and no rules. That's extra code with no benefit.
 - You're adding it "just in case" in a tiny program. Add a factory when the second or third type actually appears.
 
-> **বাংলায়:** **কখন Factory ব্যবহার করবে:** যখন কয়েকটা ক্লাস একই interface শেয়ার করে, আর **কোনটা** বানাতে হবে তা নির্ভর করে ডেটার ওপর (ইউজারের সেটিং, config ফাইল, ফাইলের এক্সটেনশন, মেনুর পছন্দ); যখন object বানানোর কিছু **নিয়ম** (ন্যূনতম জমা, ভিডিওর সর্বোচ্চ দৈর্ঘ্য) বা **সেটআপ** থাকে যা বারবার লেখা উচিত না; যখন ভবিষ্যতে নতুন টাইপ আসবে বলে মনে হয়; আর যখন চাও client কোড শুধু interface-এর ওপর নির্ভর করুক। **কখন ব্যবহার করবে না:** ক্লাস যদি **একটাই** হয় আর বাছাইয়ের কিছু না থাকে, তাহলে `new Student("Nusrat")`-ই যথেষ্ট পরিষ্কার; factory যদি কোনো সিদ্ধান্ত বা নিয়ম ছাড়া শুধু `new`-কে মুড়ে রাখে, তাহলে সেটা অকারণ বাড়তি কোড; আর ছোট প্রোগ্রামে "যদি লাগে" ভেবে আগেভাগে factory বানিয়ো না, দ্বিতীয় বা তৃতীয় টাইপ সত্যিই এলে তখন বানাও।
+> **বাংলায়:** **কখন Factory ব্যবহার করবে:** যখন কয়েকটা ক্লাস একই interface শেয়ার করে, আর **কোনটা** বানাতে হবে তা নির্ভর করে ডেটার ওপর (ইউজারের সেটিং, config ফাইল, ফাইলের এক্সটেনশন, মেনুর পছন্দ); যখন object বানানোর কিছু **নিয়ম** (ন্যূনতম জমা, ভিডিওর সর্বোচ্চ দৈর্ঘ্য) বা **সেটআপ** থাকে যা বারবার লেখা উচিত না; যখন ভবিষ্যতে নতুন টাইপ আসবে বলে মনে হয়; আর যখন চাও client কোড শুধু interface-এর ওপর নির্ভর করুক। **কখন ব্যবহার করবে না:** ক্লাস যদি **একটাই** হয় আর বাছাইয়ের কিছু না থাকে, তাহলে `new Student("Robin")`-ই যথেষ্ট পরিষ্কার; factory যদি কোনো সিদ্ধান্ত বা নিয়ম ছাড়া শুধু `new`-কে মুড়ে রাখে, তাহলে সেটা অকারণ বাড়তি কোড; আর ছোট প্রোগ্রামে "যদি লাগে" ভেবে আগেভাগে factory বানিয়ো না, দ্বিতীয় বা তৃতীয় টাইপ সত্যিই এলে তখন বানাও।
 
 ---
 

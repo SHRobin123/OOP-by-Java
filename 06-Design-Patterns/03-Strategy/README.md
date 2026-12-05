@@ -387,12 +387,12 @@ The subtotal is always 4500.00; only the discount column changes as we swap stra
 ```
 === Example 1: Grading Strategies ===
 CSE-1101 (letter grades)
-  Nusrat - 86.0 -> A+
+  Robin - 86.0 -> A+
   Tanvir - 72.5 -> A-
   Mitu - 58.0 -> B-
   Sabbir - 35.0 -> F
 CSE-1101 (pass/fail, pass mark 40)
-  Nusrat - 86.0 -> PASS
+  Robin - 86.0 -> PASS
   Tanvir - 72.5 -> PASS
   Mitu - 58.0 -> PASS
   Sabbir - 35.0 -> FAIL
@@ -402,9 +402,9 @@ Latest first (default):
   Rafi: Finished my Java lab! (12 likes, 5 min ago)
   Tanvir: New coding vlog is live (95 likes, 30 min ago)
   Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
-  Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+  Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
 Most liked first:
-  Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+  Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
   Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
   Tanvir: New coding vlog is live (95 likes, 30 min ago)
   Rafi: Finished my Java lab! (12 likes, 5 min ago)
@@ -412,7 +412,7 @@ Trending (likes per minute):
   Tanvir: New coding vlog is live (95 likes, 30 min ago)
   Rafi: Finished my Java lab! (12 likes, 5 min ago)
   Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
-  Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+  Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
 
 === Example 3: Interest Strategies ===
 Simple interest   | interest  24000.00 | you get 124000.00 Tk
@@ -420,10 +420,10 @@ Compound interest | interest  25971.20 | you get 125971.20 Tk
 Promo (+2000 Tk)  | interest  26000.00 | you get 126000.00 Tk
 
 === Example 4: Export Format Strategies ===
-JSON -> {"id": "261010159", "name": "Nusrat Jahan", "cgpa": 3.85}
-CSV -> 261010159,Nusrat Jahan,3.85
-TEXT -> Nusrat Jahan (261010159) has a CGPA of 3.85
-XML -> Nusrat Jahan (261010159) has a CGPA of 3.85
+JSON -> {"id": "261010159", "name": "Sabbir Hossain Robin", "cgpa": 3.85}
+CSV -> 261010159,Sabbir Hossain Robin,3.85
+TEXT -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
+XML -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
 ```
 
 In Example 2, the same four posts appear in three different orders: one feed, three sorting strategies. In Example 4, `XML` isn't in the map, so `getOrDefault` falls back to the `TEXT` strategy.

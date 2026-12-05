@@ -28,13 +28,13 @@ A creator on a social media app publishes a post. Several things must happen: ev
 ```java
 // BAD: the creator knows every follower and every tool by name
 public class ContentCreator {
-    private Follower nusrat = new Follower("Nusrat");
+    private Follower robin = new Follower("Robin");
     private Follower tanvir = new Follower("Tanvir");
     private PostAnalytics analytics = new PostAnalytics();
 
     public void publishPost(String postTitle) {
         System.out.println("New post: " + postTitle);
-        nusrat.showNotification(postTitle);
+        robin.showNotification(postTitle);
         tanvir.showNotification(postTitle);
         analytics.recordPost(postTitle);
         // Mitu followed today?   -> edit this class, add a line, recompile
@@ -198,7 +198,7 @@ public void notifyObservers(String postTitle) {
 
 ```java
 ContentCreator rafi = new ContentCreator("Rafi Codes");
-rafi.subscribe(new Follower("Nusrat"));
+rafi.subscribe(new Follower("Robin"));
 rafi.subscribe(new PostAnalytics());
 
 rafi.publishPost("Java Singleton explained in 5 minutes");   // ONE call, everyone hears
@@ -209,7 +209,7 @@ Who listens to whom is decided **outside** the subject, in the client. One `publ
 The flow of one post:
 
 ```
-Main                 ContentCreator                  Follower(Nusrat)   PostAnalytics
+Main                 ContentCreator                  Follower(Robin)    PostAnalytics
  |  publishPost(t)        |                                |                 |
  |----------------------->|  postCount++                   |                 |
  |                        |  notifyObservers(t)            |                 |
@@ -351,9 +351,9 @@ public void subscribe(Observer observer) {
 }
 ```
 
-`contains` checks whether this exact object is already in the list. If Nusrat presses "Follow" twice, she is still added only once, so she won't get double notifications. `return;` leaves the method early.
+`contains` checks whether this exact object is already in the list. If Robin presses "Follow" twice, Robin is still added only once, so there are no double notifications. `return;` leaves the method early.
 
-> **বাংলায়:** `contains` দেখে এই object-টা আগে থেকেই তালিকায় আছে কি না। নুসরাত দুবার "Follow" চাপলেও সে একবারই যোগ হয়, তাই দুবার নোটিফিকেশন পাবে না। `return;` মেথড থেকে আগেভাগেই বের হয়ে যায়।
+> **বাংলায়:** `contains` দেখে এই object-টা আগে থেকেই তালিকায় আছে কি না। রবিন দুবার "Follow" চাপলেও সে একবারই যোগ হয়, তাই দুবার নোটিফিকেশন পাবে না। `return;` মেথড থেকে আগেভাগেই বের হয়ে যায়।
 
 ---
 
@@ -435,12 +435,12 @@ Not a person at all, but the creator treats it exactly like a `Follower`, becaus
 **`Main.java`**
 
 ```java
-rafi.subscribe(nusrat);
+rafi.subscribe(robin);
 rafi.subscribe(tanvir);
 rafi.subscribe(mitu);
 rafi.subscribe(analytics);     // not a person, but it is an Observer too
-System.out.println("Nusrat presses Follow again...");
-rafi.subscribe(nusrat);        // must NOT cause double notifications
+System.out.println("Robin presses Follow again...");
+rafi.subscribe(robin);         // must NOT cause double notifications
 ```
 
 Four observers join. The fifth call is ignored by the `contains` check, so the count stays 4.
@@ -465,9 +465,9 @@ rafi.unsubscribe(tanvir);
 rafi.publishPost("Factory pattern with real examples");
 ```
 
-After Tanvir leaves, the next post reaches only Nusrat, Mitu and the analytics tool. The list changed **while the program was running**, with no code changes.
+After Tanvir leaves, the next post reaches only Robin, Mitu and the analytics tool. The list changed **while the program was running**, with no code changes.
 
-> **বাংলায়:** তানভীর চলে যাওয়ার পর পরের পোস্ট পৌঁছায় শুধু নুসরাত, মিতু আর analytics টুলের কাছে। তালিকাটা **প্রোগ্রাম চলার মাঝেই** বদলেছে, কোড না বদলেই।
+> **বাংলায়:** তানভীর চলে যাওয়ার পর পরের পোস্ট পৌঁছায় শুধু রবিন, মিতু আর analytics টুলের কাছে। তালিকাটা **প্রোগ্রাম চলার মাঝেই** বদলেছে, কোড না বদলেই।
 
 ---
 
@@ -509,13 +509,13 @@ The subject reports **everything**; each observer **filters** for itself. The ac
 Subscribers: 0
 
 === STEP 2: Followers subscribe ===
-Nusrat presses Follow again...
+Robin presses Follow again...
   (already subscribed: ignored)
 Subscribers: 4
 
 === STEP 3: Rafi posts ===
 Rafi Codes published post #1: "Java Singleton explained in 5 minutes"
-  [Notification to Nusrat] Rafi Codes posted: Java Singleton explained in 5 minutes
+  [Notification to Robin] Rafi Codes posted: Java Singleton explained in 5 minutes
   [Notification to Tanvir] Rafi Codes posted: Java Singleton explained in 5 minutes
   [Notification to Mitu] Rafi Codes posted: Java Singleton explained in 5 minutes
   [Analytics] recorded post #1 by Rafi Codes
@@ -525,7 +525,7 @@ Subscribers: 3
 
 === STEP 5: Rafi posts again ===
 Rafi Codes published post #2: "Factory pattern with real examples"
-  [Notification to Nusrat] Rafi Codes posted: Factory pattern with real examples
+  [Notification to Robin] Rafi Codes posted: Factory pattern with real examples
   [Notification to Mitu] Rafi Codes posted: Factory pattern with real examples
   [Analytics] recorded post #2 by Rafi Codes
 
@@ -552,7 +552,7 @@ WITHDRAW 60000.00 -> balance 12000.00
 === Example 2: Back-in-Stock Alerts ===
 Waiting for Wireless Earbuds: 2
 Wireless Earbuds restocked: 20 in stock
-  Email to Nusrat: "Wireless Earbuds" is back (20 left). Buy now!
+  Email to Robin: "Wireless Earbuds" is back (20 left). Buy now!
   Email to Mitu: "Wireless Earbuds" is back (20 left). Buy now!
 Waiting after the alerts: 0
 
@@ -583,7 +583,7 @@ These are the **real** messages printed by the Java compiler or the JVM (OpenJDK
 |---|---|---|---|
 | 1 | An observer unsubscribes itself inside `update()` while the subject loops over the **real** list | Sometimes: `Exception in thread "main" java.util.ConcurrentModificationException` … `at ContentCreator.notifyObservers(ContentCreator.java:41)`. Sometimes (if it was second-to-last in the list): **no error at all**, but the next observer is **silently skipped** | Loop over a copy: `for (Observer o : new ArrayList<>(observers))` |
 | 2 | The list is declared but never created: `private List<Observer> observers;` | `Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.util.List.contains(Object)" because "this.observers" is null` | `private List<Observer> observers = new ArrayList<>();` |
-| 3 | Subscribing `null` (e.g. `Follower nusrat = null;` then `subscribe(nusrat)`) | Nothing at first; later, at the next post: `java.lang.NullPointerException: Cannot invoke "Observer.update(String, String)" because "<local3>" is null` (`<local3>` is the loop variable) | Reject `null` in `subscribe`: `if (observer == null) return;` or `Objects.requireNonNull(observer);` |
+| 3 | Subscribing `null` (e.g. `Follower robin = null;` then `subscribe(robin)`) | Nothing at first; later, at the next post: `java.lang.NullPointerException: Cannot invoke "Observer.update(String, String)" because "<local3>" is null` (`<local3>` is the loop variable) | Reject `null` in `subscribe`: `if (observer == null) return;` or `Objects.requireNonNull(observer);` |
 | 4 | The class has an `update` method but forgot `implements Observer` | `incompatible types: Teacher cannot be converted to Observer` (with `java Main.java`: `method subscribe in class ContentCreator cannot be applied to given types; … reason: argument mismatch; Teacher cannot be converted to Observer`) | Add `implements Observer` to the class |
 | 5 | Wrong `update` signature: `update(String postTitle)` | `Teacher is not abstract and does not override abstract method update(String,String) in Observer` and `method does not override or implement a method from a supertype` | Copy the exact signature from the interface; always write `@Override` |
 | 6 | VS Code auto-adds `import java.util.Observer;` | `Teacher is not abstract and does not override abstract method update(Observable,Object) in Observer` and `warning: [deprecation] Observer in java.util has been deprecated` | Delete the import. You want **this folder's** `Observer`, not the old one in `java.util` |
@@ -635,7 +635,7 @@ Both patterns use an **interface** and **composition** (one object holds another
 | How many plugged-in objects? | Exactly **one** at a time | **Zero, one or many** at once |
 | Direction | The context **asks** the strategy to do work, and uses the result | The subject **tells** the observers; it doesn't wait for an answer |
 | Return value | Usually returns something (`calculateDiscount` returns a `double`) | Usually `void` |
-| Example | `cart.setDiscountStrategy(new EidSaleDiscount())` | `rafi.subscribe(new Follower("Nusrat"))` |
+| Example | `cart.setDiscountStrategy(new EidSaleDiscount())` | `rafi.subscribe(new Follower("Robin"))` |
 
 > **বাংলায়:** দুটো pattern-ই **interface** আর **composition** ব্যবহার করে, তাই কাগজে দেখতে একই রকম লাগে, কিন্তু উদ্দেশ্য আলাদা। **Strategy** উত্তর দেয় "কাজটা **কীভাবে** করব?"; এক সময়ে ঠিক **একটা** strategy লাগানো থাকে, context তাকে কাজ করতে বলে আর ফলাফল ব্যবহার করে (যেমন `calculateDiscount` একটা `double` ফেরত দেয়)। **Observer** উত্তর দেয় "কিছু ঘটেছে, **কাদের** জানাতে হবে?"; একসাথে **শূন্য, এক বা অনেক** observer থাকতে পারে, subject শুধু জানিয়ে দেয়, উত্তরের অপেক্ষা করে না (মেথড সাধারণত `void`)।
 

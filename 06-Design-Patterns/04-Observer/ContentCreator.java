@@ -77,7 +77,7 @@ public class ContentCreator implements Subject {
  *  OUTPUT that THIS class produces (when  java Main.java  runs)
  * =====================================================================
  *
- *  rafi.subscribe(nusrat)  (the second time)  prints:
+ *  rafi.subscribe(robin)  (the second time)  prints:
  *       (already subscribed: ignored)
  *  rafi.publishPost("Java Singleton explained in 5 minutes")  prints:
  *     Rafi Codes published post #1: "Java Singleton explained in 5 minutes"
@@ -94,11 +94,11 @@ public class ContentCreator implements Subject {
  *
  *  1. Notification order = subscribe order. The observers sit in an
  *     ArrayList, and notifyObservers() walks it from the start. Post #1
- *     reaches Nusrat, Tanvir, Mitu, analytics; post #2 (Tanvir gone)
- *     reaches Nusrat, Mitu, analytics.
+ *     reaches Robin, Tanvir, Mitu, analytics; post #2 (Tanvir gone)
+ *     reaches Robin, Mitu, analytics.
  *     বাংলায়: যে ক্রমে subscribe, সেই ক্রমেই নোটিফিকেশন। observer-রা
  *     ArrayList-এ থাকে, আর notifyObservers() শুরু থেকে চলে। post #1 পায়
- *     Nusrat, Tanvir, Mitu, analytics; post #2 পায় Nusrat, Mitu, analytics।
+ *     Robin, Tanvir, Mitu, analytics; post #2 পায় Robin, Mitu, analytics।
  *
  *  2. publishPost() prints its own line BEFORE it calls
  *     notifyObservers(), so "published post #..." is always above the
@@ -107,9 +107,9 @@ public class ContentCreator implements Subject {
  *     কল করে, তাই "published post #..." সবসময় observer-দের লাইনের ওপরে।
  *
  *  3. The contains() check stops double follows. Remove it and Main
- *     shows "Subscribers: 5", and Nusrat gets post #1 twice (her second
+ *     shows "Subscribers: 5", and Robin gets post #1 twice (the second
  *     line comes last, after analytics).
  *     বাংলায়: contains() যাচাই দুবার follow আটকায়। এটা সরালে
- *     "Subscribers: 5" আসে, আর Nusrat post #1 দুবার পায় (দ্বিতীয়টা
+ *     "Subscribers: 5" আসে, আর Robin post #1 দুবার পায় (দ্বিতীয়টা
  *     analytics-এর পরে, একদম শেষে)।
  */

@@ -33,11 +33,11 @@ public class Practice {
         // email when it returns, then unsubscribes itself.
         System.out.println("=== Example 2: Back-in-Stock Alerts ===");
         ProductStock earbuds = new ProductStock("Wireless Earbuds", 0);
-        WaitingCustomer nusrat = new WaitingCustomer("Nusrat");
+        WaitingCustomer robin = new WaitingCustomer("Robin");
         WaitingCustomer rafi = new WaitingCustomer("Rafi");
         WaitingCustomer mitu = new WaitingCustomer("Mitu");
 
-        earbuds.notifyMe(nusrat);
+        earbuds.notifyMe(robin);
         earbuds.notifyMe(rafi);
         earbuds.notifyMe(mitu);
         earbuds.cancel(rafi);       // Rafi bought it somewhere else
@@ -89,7 +89,7 @@ public class Practice {
  *     === Example 2: Back-in-Stock Alerts ===
  *     Waiting for Wireless Earbuds: 2
  *     Wireless Earbuds restocked: 20 in stock
- *       Email to Nusrat: "Wireless Earbuds" is back (20 left). Buy now!
+ *       Email to Robin: "Wireless Earbuds" is back (20 left). Buy now!
  *       Email to Mitu: "Wireless Earbuds" is back (20 left). Buy now!
  *     Waiting after the alerts: 0
  *
@@ -125,13 +125,13 @@ public class Practice {
  *     দেয়; কোনটা দরকারি তা প্রত্যেক observer নিজে ঠিক করে।
  *     FraudDetector শুধু 50000 বা তার বেশি WITHDRAW-এ সাড়া দেয়।
  *
- *  3. Example 2: Rafi cancelled before the restock, so only Nusrat and
+ *  3. Example 2: Rafi cancelled before the restock, so only Robin and
  *     Mitu get emails (in the order they subscribed). The count drops
  *     from 2 to 0 because each customer calls cancel(this) itself.
  *     ProductStock loops over a COPY of the list; loop over the real
- *     list and Mitu is silently skipped (only Nusrat's email, then
+ *     list and Mitu is silently skipped (only Robin's email, then
  *     "Waiting after the alerts: 1"), with no error at all.
- *     বাংলায়: Example 2-এ Rafi রিস্টকের আগেই বাতিল করেছে, তাই শুধু Nusrat
+ *     বাংলায়: Example 2-এ Rafi রিস্টকের আগেই বাতিল করেছে, তাই শুধু Robin
  *     আর Mitu ইমেইল পায় (subscribe-এর ক্রমে)। প্রত্যেকে নিজেই
  *     cancel(this) কল করে, তাই সংখ্যা 2 থেকে 0। ProductStock লিস্টের
  *     কপির ওপর loop চালায়; আসল লিস্টের ওপর চালালে কোনো error ছাড়াই

@@ -67,11 +67,11 @@ public class MobileWallet implements Payable, Refundable {
  *  OUTPUT that THIS class produces (when  java Main.java  runs)
  * =====================================================================
  *
- *  nusratWallet.pay(2500.0)  prints:
+ *  robinWallet.pay(2500.0)  prints:
  *       Wallet 01700-000111 paid 2500.0 Tk. Balance left: 500.0
  *  printReceipt(2500.0)      (Payable's default version) prints:
  *       Receipt: 2500.0 Tk paid by Mobile wallet 01700-000111
- *  nusratWallet.pay(1000.0)  prints:
+ *  robinWallet.pay(1000.0)  prints:
  *       Refused: wallet balance is only 500.0 Tk.
  *  refund(500.0)             prints:
  *       Refunded 500.0 Tk to wallet 01700-000111. Balance: 1000.0

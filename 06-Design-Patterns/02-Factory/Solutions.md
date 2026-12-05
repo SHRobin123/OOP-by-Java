@@ -259,7 +259,7 @@ public class Exercise4 {
     public static void main(String[] args) {
         // Imagine these rows were read from a CSV file
         String[][] rows = {
-            {"student", "Nusrat"},
+            {"student", "Robin"},
             {"teacher", "Dr. Karim"},
             {"STUDENT", "Tanvir"},
             {"admin", "Registrar Office"},
@@ -362,7 +362,7 @@ class UserFactory {
 **Output**
 
 ```
-Student: Nusrat | can: view results, register courses
+Student: Robin | can: view results, register courses
 Teacher: Dr. Karim | can: view results, upload marks
 Student: Tanvir | can: view results, register courses
 Admin: Registrar Office | can: view results, upload marks, register courses, manage users

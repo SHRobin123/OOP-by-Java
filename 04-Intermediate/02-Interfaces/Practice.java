@@ -17,7 +17,7 @@ public class Practice {
         // ---------- Example 1: Social media (one class, two interfaces) ----------
         // A photo is Likeable AND Shareable; a comment is only Likeable.
         System.out.println("=== Example 1: Social Media Reactions ===");
-        PhotoPost photo = new PhotoPost("Nusrat", "Sunset at Cox's Bazar");
+        PhotoPost photo = new PhotoPost("Robin", "Sunset at Cox's Bazar");
         PostComment comment = new PostComment("Arif", "Beautiful!");
 
         // Both can be liked, so both fit in an array of Likeable
@@ -42,7 +42,7 @@ public class Practice {
         // publishResult() accepts ANY Notifier: email today, SMS today,
         // maybe a mobile-app notifier next year, without changing it.
         System.out.println("=== Example 2: Result Notifications ===");
-        String[] emails = { "nusrat@dsu.edu", "arif@dsu.edu" };
+        String[] emails = { "robin@dsu.edu", "arif@dsu.edu" };
         String[] phones = { "01711-000001", "01811-000002", "01911-000003" };
         publishResult(new EmailNotifier(), emails);
         publishResult(new SmsNotifier(), phones);
@@ -89,14 +89,14 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Social Media Reactions ===
- *     Nusrat's photo shared to Messenger
- *     Nusrat's photo shared to WhatsApp
- *     Photo by Nusrat "Sunset at Cox's Bazar": 3 likes, 2 shares
+ *     Robin's photo shared to Messenger
+ *     Robin's photo shared to WhatsApp
+ *     Photo by Robin "Sunset at Cox's Bazar": 3 likes, 2 shares
  *     Comment by Arif "Beautiful!": 2 likes
  *
  *     === Example 2: Result Notifications ===
  *     Sending via Email to 2 students:
- *       [Email] To: nusrat@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
+ *       [Email] To: robin@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
  *       [Email] To: arif@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
  *     Sending via SMS to 3 students:
  *       [SMS] 01711-000001: CSE 2nd semester results are published.

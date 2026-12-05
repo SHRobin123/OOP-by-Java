@@ -162,7 +162,7 @@ public class Exercise3 {
 
     public static void main(String[] args) {
         Course course = new Course("CSE-2101", 3);
-        String[] applicants = {"Nusrat", "", "Arif", "Mitu", "Rafi"};
+        String[] applicants = {"Robin", "", "Arif", "Mitu", "Rafi"};
 
         for (int i = 0; i < applicants.length; i++) {
             System.out.println("Enrolling \"" + applicants[i] + "\"...");
@@ -241,8 +241,8 @@ class Course {
 ### Output
 
 ```
-Enrolling "Nusrat"...
-  Nusrat enrolled in CSE-2101.
+Enrolling "Robin"...
+  Robin enrolled in CSE-2101.
   Seats left: 2
 Enrolling ""...
   Invalid name: Student name cannot be empty.
@@ -256,7 +256,7 @@ Enrolling "Mitu"...
 Enrolling "Rafi"...
   Registration failed: CSE-2101 is full (capacity 3).
   Seats left: 0
-Enrolled students: Nusrat, Arif, Mitu
+Enrolled students: Robin, Arif, Mitu
 ```
 
 ### Key idea
@@ -437,7 +437,7 @@ class WalletService {
 
     private final Wallet[] wallets = {
         new Wallet("01711000001", "Rahim", 8000.0),
-        new Wallet("01711000002", "Nusrat", 3000.0),
+        new Wallet("01711000002", "Robin", 3000.0),
         new Wallet("01711000003", "Tanvir", 500.0)
     };
 
@@ -486,7 +486,7 @@ class WalletService {
 
 ```
 Rahim (01711000001): 8000.0
-Nusrat (01711000002): 3000.0
+Robin (01711000002): 3000.0
 Tanvir (01711000003): 500.0
 
 === Processing transfers ===
@@ -494,7 +494,7 @@ Request 1: 01711000001 -> 01711000002, amount 1500.0
   OK
   Total money in the system: 11500.0
 Request 2: 01711000002 -> 01711000003, amount 5000.0
-  FAILED (money): Nusrat has only 4500.0. Missing: 500.0
+  FAILED (money): Robin has only 4500.0. Missing: 500.0
   Total money in the system: 11500.0
 Request 3: 01711000001 -> 01711000008, amount 300.0
   FAILED (account): No wallet with number 01711000008.
@@ -515,7 +515,7 @@ Request 7: 01711000003 -> 01711000001, amount 2000.0
 === Report ===
 Successful: 3, Failed: 4
 Rahim (01711000001): 8500.0
-Nusrat (01711000002): 500.0
+Robin (01711000002): 500.0
 Tanvir (01711000003): 2500.0
 ```
 

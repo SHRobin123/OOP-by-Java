@@ -14,13 +14,13 @@
 public class Exercise1 {
 
     public static void main(String[] args) {
-        String firstName = "  nusrat ";
-        String lastName = "JAHAN";
+        String firstName = "  sabbir ";
+        String lastName = "HOSSAIN";
         String studentId = "261010159";
 
         // 1. Clean the input: remove spaces, then fix the capital letters
-        String first = capitalize(firstName.strip());   // "Nusrat"
-        String last = capitalize(lastName.strip());     // "Jahan"
+        String first = capitalize(firstName.strip());   // "Sabbir"
+        String last = capitalize(lastName.strip());     // "Hossain"
         String fullName = first + " " + last;
 
         // 2. Cut pieces out of the ID with substring()
@@ -40,7 +40,7 @@ public class Exercise1 {
         System.out.println("Email length: " + email.length());
     }
 
-    // "nUSRAT" -> "Nusrat": first letter upper case, the rest lower case
+    // "sABBIR" -> "Sabbir": first letter upper case, the rest lower case
     public static String capitalize(String word) {
         return word.substring(0, 1).toUpperCase() + word.substring(1).toLowerCase();
     }
@@ -51,11 +51,11 @@ public class Exercise1 {
 
 ```
 ===== Student Account =====
-Full name : Nusrat Jahan
+Full name : Sabbir Hossain
 Batch     : 26
-Email     : nusrat.jahan.159@student.dsu.edu.bd
-Username  : nj159
-Email length: 35
+Email     : sabbir.hossain.159@student.dsu.edu.bd
+Username  : sh159
+Email length: 37
 ```
 
 ### Key idea

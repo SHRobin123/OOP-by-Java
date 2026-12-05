@@ -46,7 +46,7 @@ public class Main {
         System.out.println("Gmail account? : " + email.endsWith("@gmail.com"));
 
         System.out.println("Testing other usernames:");
-        String[] testNames = {"ab", "9lives", "rafi dev", "nusrat_jahan"};
+        String[] testNames = {"ab", "9lives", "rafi dev", "sabbir_hossain"};
         for (int i = 0; i < testNames.length; i++) {
             System.out.println("  \"" + testNames[i] + "\" -> " + UserValidator.checkUsername(testNames[i]));
         }
@@ -148,7 +148,7 @@ public class Main {
  *       "ab" -> too short (min 3 characters)
  *       "9lives" -> must start with a letter
  *       "rafi dev" -> cannot contain spaces
- *       "nusrat_jahan" -> OK
+ *       "sabbir_hossain" -> OK
  *     Testing other emails:
  *       "mitu@yahoo.com" -> true
  *       "mitu.yahoo.com" -> false

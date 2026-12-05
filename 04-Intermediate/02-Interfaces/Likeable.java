@@ -37,7 +37,7 @@ public interface Likeable {
  *  likeables[i].like() runs PhotoPost's like() or PostComment's like(),
  *  which only add 1 and print nothing. You see the result later, in
  *  the summary lines printed by those classes:
- *     Photo by Nusrat "Sunset at Cox's Bazar": 3 likes, 2 shares
+ *     Photo by Robin "Sunset at Cox's Bazar": 3 likes, 2 shares
  *     Comment by Arif "Beautiful!": 2 likes
  *  (getLikes() is not called in Practice.)
  *

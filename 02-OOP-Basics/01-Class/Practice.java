@@ -17,7 +17,7 @@ public class Practice {
         // With the Student class, each student is ONE value of type Student,
         // so a whole batch fits in one array and one loop handles them all.
         Student[] batch = {
-            new Student("Nusrat Jahan", "261010159", "CSE", 3.85),
+            new Student("Sabbir Hossain Robin", "261010159", "CSE", 3.85),
             new Student("Rafi Ahmed", "261010126", "CSE", 3.40),
             new Student("Tasnim Akter", "261010171", "CSE", 3.92)
         };
@@ -95,7 +95,7 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Many Students, One Class ===
- *     1. Nusrat Jahan (261010159) CGPA 3.85
+ *     1. Sabbir Hossain Robin (261010159) CGPA 3.85
  *     2. Rafi Ahmed (261010126) CGPA 3.4
  *     3. Tasnim Akter (261010171) CGPA 3.92
  *     Average CGPA: 3.723333333333333

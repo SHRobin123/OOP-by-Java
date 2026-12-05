@@ -31,7 +31,7 @@ Expected output (your numbers depend on your marks):
 ```
 === Department Report ===
 BBA : 1 student(s), average CGPA 3.38, top: Ayesha Siddiqua (3.38)
-CSE : 2 student(s), average CGPA 3.44, top: Nusrat Jahan (3.88)
+CSE : 2 student(s), average CGPA 3.44, top: Sabbir Hossain Robin (3.88)
 EEE : 2 student(s), average CGPA 3.32, top: Tanvir Ahmed (4.00)
 ```
 
@@ -162,7 +162,7 @@ A real result sheet shows each semester separately: the GPA of that semester, th
 Expected output (sketch):
 
 ```
-=== Semester-wise result: Nusrat Jahan (261010159) ===
+=== Semester-wise result: Sabbir Hossain Robin (261010159) ===
 Credit transfer (no semester)
    GED101  Bangladesh Studies             3.0   76  A
    GPA 3.75 | credits 3.0 | CGPA so far 3.75

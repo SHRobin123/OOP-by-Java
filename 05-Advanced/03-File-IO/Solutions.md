@@ -419,7 +419,7 @@ public class Exercise5 {
             StudentStore store1 = new StudentStore(FILE_NAME);
             ArrayList<Student> students = store1.load();
             System.out.println("Loaded: " + students.size());
-            students.add(new Student("S101", "Nusrat Jahan", 3.85));
+            students.add(new Student("S101", "Sabbir Hossain Robin", 3.85));
             students.add(new Student("S102", "Tanvir Hasan", 2.90));
             students.add(new Student("S103", "Farhana Akter", 3.40));
             store1.save(students);
@@ -491,14 +491,14 @@ Removed: Farhana Akter
 Added  : Rakib Hossain
 
 === Run 3 ===
-  Nusrat Jahan (S101), CGPA 3.85
+  Sabbir Hossain Robin (S101), CGPA 3.85
   Tanvir Hasan (S102), CGPA 3.15
   Rakib Hossain (S104), CGPA 3.5
 Average CGPA: 3.5
-Topper      : Nusrat Jahan
+Topper      : Sabbir Hossain Robin
 
 === class-roster.txt ===
-S101,Nusrat Jahan,3.85
+S101,Sabbir Hossain Robin,3.85
 S102,Tanvir Hasan,3.15
 S104,Rakib Hossain,3.5
 ```

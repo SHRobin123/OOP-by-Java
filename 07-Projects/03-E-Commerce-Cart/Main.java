@@ -99,9 +99,9 @@ public class Main {
         // ---------- 7. Polymorphism: three ways to pay ----------
         System.out.println("=== 7. Payment methods (polymorphism) ===");
         PaymentMethod rahimBkash = new BkashPayment("01712345678", 6000);
-        PaymentMethod nusratCard = new CardPayment("Nusrat Jahan", "4111 1111 1111 1111");
+        PaymentMethod robinCard = new CardPayment("Sabbir Hossain Robin", "4111 1111 1111 1111");
         PaymentMethod karimCod = new CashOnDelivery("House 12, Road 5, Dhanmondi, Dhaka");
-        List<PaymentMethod> methods = List.of(rahimBkash, nusratCard, karimCod);
+        List<PaymentMethod> methods = List.of(rahimBkash, robinCard, karimCod);
         for (PaymentMethod method : methods) {
             String when = method.isPrepaid() ? "pay now" : "pay at the door";
             System.out.printf("%-25s (%s)%n", method.getName(), when);
@@ -127,26 +127,26 @@ public class Main {
 
         // ---------- 9. Failed payments change nothing ----------
         System.out.println("=== 9. Checkout: failed payments leave everything unchanged ===");
-        Cart nusratCart = new Cart("Nusrat Jahan");
+        Cart robinCart = new Cart("Sabbir Hossain Robin");
         try {
-            nusratCart.addItem(shop.findProduct("P202"), 2);
-            nusratCart.addItem(shop.findProduct("P201"), 1);
+            robinCart.addItem(shop.findProduct("P202"), 2);
+            robinCart.addItem(shop.findProduct("P201"), 1);
         } catch (OutOfStockException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
-        nusratCart.printCart();
-        PaymentMethod nusratCod = new CashOnDelivery("Flat 3B, Zindabazar, Sylhet");
-        PaymentMethod[] attempts = { nusratCod, rahimBkash, nusratCard };   // tried in this order
+        robinCart.printCart();
+        PaymentMethod robinCod = new CashOnDelivery("Flat 3B, Zindabazar, Sylhet");
+        PaymentMethod[] attempts = { robinCod, rahimBkash, robinCard };     // tried in this order
         for (PaymentMethod attempt : attempts) {
             try {
-                Order order = shop.checkout(nusratCart, flat200, attempt);
+                Order order = shop.checkout(robinCart, flat200, attempt);
                 System.out.println("[OK] Paid with " + attempt.getName() + ".");
                 order.printReceipt();
                 break;   // paid: stop trying other methods
             } catch (PaymentFailedException e) {
                 System.out.println("[ERROR] " + attempt.getName() + ": " + e.getMessage());
                 System.out.println("        Saree stock is still " + shop.findProduct("P202").getStock()
-                        + ", cart still has " + nusratCart.getTotalQuantity() + " items.");
+                        + ", cart still has " + robinCart.getTotalQuantity() + " items.");
             } catch (OutOfStockException e) {
                 System.out.println("[ERROR] " + e.getMessage());
                 break;
@@ -169,7 +169,7 @@ public class Main {
             Order order = shop.checkout(karimCart, karimCod);  // overloaded checkout: no offer
             System.out.println("[OK] Karim checked out first.");
             order.printReceipt();
-            shop.checkout(sadiaCart, nusratCard);               // ...but now the stock is gone
+            shop.checkout(sadiaCart, robinCard);                // ...but now the stock is gone
         } catch (OutOfStockException e) {
             System.out.println("[ERROR] Sadia's checkout: " + e.getMessage());
         } catch (PaymentFailedException e) {
@@ -307,7 +307,7 @@ public class Main {
  *       (empty)
  *
  *     === 9. Checkout: failed payments leave everything unchanged ===
- *     Cart of Nusrat Jahan:
+ *     Cart of Sabbir Hossain Robin:
  *       P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
  *       P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
  *       Items: 3   Subtotal: Tk 14,650.00
@@ -317,7 +317,7 @@ public class Main {
  *             Saree stock is still 3, cart still has 3 items.
  *     [OK] Paid with Card **** **** **** 1111.
  *     ------------------------------------------------------------------
- *     Order ORD-1002   Customer: Nusrat Jahan
+ *     Order ORD-1002   Customer: Sabbir Hossain Robin
  *       P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
  *       P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
  *       Subtotal :  Tk  14,650.00
@@ -325,7 +325,7 @@ public class Main {
  *       Delivery :  free
  *       TOTAL    :  Tk  14,450.00
  *       Payment  :  Card **** **** **** 1111  [PAID]
- *       Note     :  Tk 14,450.00 charged to Nusrat Jahan's card **** **** **** 1111.
+ *       Note     :  Tk 14,450.00 charged to Sabbir Hossain Robin's card **** **** **** 1111.
  *     ------------------------------------------------------------------
  *
  *     === 10. Two customers, two smart watches left ===
@@ -352,9 +352,9 @@ public class Main {
  *       P103  Smart Watch               Electronics  Tk   4,500.00  stock: 5
  *
  *     === 12. Order history and sales summary ===
- *     ORD-1001  Rahim Uddin     5 items  Tk   4,416.00  PAID
- *     ORD-1002  Nusrat Jahan    3 items  Tk  14,450.00  PAID
- *     ORD-1003  Karim Traders   2 items  Tk   9,000.00  PAY ON DELIVERY
+ *     ORD-1001  Rahim Uddin             5 items  Tk   4,416.00  PAID
+ *     ORD-1002  Sabbir Hossain Robin    3 items  Tk  14,450.00  PAID
+ *     ORD-1003  Karim Traders           2 items  Tk   9,000.00  PAY ON DELIVERY
  *     Orders placed   : 3
  *     Total sales     : Tk 27,866.00
  *     Cash to collect : Tk 9,000.00

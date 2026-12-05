@@ -36,8 +36,8 @@ public interface Shareable {
  *  Shareable prints NOTHING: its methods have no body. The calls
  *  shareable.share("Messenger") and shareable.share("WhatsApp") run
  *  PhotoPost's share(), which prints:
- *     Nusrat's photo shared to Messenger
- *     Nusrat's photo shared to WhatsApp
+ *     Robin's photo shared to Messenger
+ *     Robin's photo shared to WhatsApp
  *  (getShares() is not called in Practice; the "2 shares" in the photo
  *  summary is read straight from PhotoPost's field.)
  *

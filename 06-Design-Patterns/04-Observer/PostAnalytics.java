@@ -55,7 +55,7 @@ public class PostAnalytics implements Observer {
  * =====================================================================
  *
  *  1. Its line is always the LAST one under each post, because it
- *     subscribed last (after Nusrat, Tanvir and Mitu).
+ *     subscribed last (after Robin, Tanvir and Mitu).
  *     বাংলায়: প্রতিটা পোস্টের নিচে এর লাইন সবসময় শেষে আসে, কারণ এটা
  *     সবার শেষে subscribe করেছে।
  *

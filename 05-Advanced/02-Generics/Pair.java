@@ -49,7 +49,7 @@ public class Pair<K, V> {
  * =====================================================================
  *
  *  Pair prints NOTHING itself. toString() returns key + " = " + value:
- *     Student CGPA : Nusrat Jahan = 3.85
+ *     Student CGPA : Sabbir Hossain Robin = 3.85
  *     Stock        : Keyboard = 25
  *     Order status : 1001 = Delivered
  *

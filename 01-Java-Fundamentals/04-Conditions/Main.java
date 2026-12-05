@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) {
 
         // Student data (in a real app this would come from a database or the keyboard)
-        String studentName = "Nusrat Jahan";
+        String studentName = "Sabbir Hossain Robin";
         String department = "CSE";
         int marks = 76;
         int attendance = 85;            // percentage
@@ -149,7 +149,7 @@ public class Main {
  *  OUTPUT   (run from this folder:  java Main.java)
  * =====================================================================
  *
- *     === Result: Nusrat Jahan ===
+ *     === Result: Sabbir Hossain Robin ===
  *     Marks       : 76
  *     Attendance  : 85%
  *     Exam        : allowed to sit for the final exam

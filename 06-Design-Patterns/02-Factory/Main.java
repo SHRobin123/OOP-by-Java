@@ -24,15 +24,15 @@ public class Main {
         System.out.println("=== STEP 1: Ask the factory for an EMAIL notification ===");
         Notification welcome = NotificationFactory.create("EMAIL");
         System.out.println("The factory returned: " + welcome.getClass().getSimpleName());
-        welcome.send("nusrat@example.com", "Welcome! Your account is ready.");
+        welcome.send("robin@example.com", "Welcome! Your account is ready.");
         System.out.println();
 
         // STEP 2: Each customer chose a channel in their settings.
         // ONE loop handles every channel: no if/else and no "new" here.
         System.out.println("=== STEP 2: Order shipped, notify every customer ===");
-        String[] names    = {"Rahim", "Nusrat", "Tanvir"};
+        String[] names    = {"Rahim", "Robin", "Tanvir"};
         String[] channels = {"SMS", "EMAIL", "PUSH"};
-        String[] contacts = {"01711-000111", "nusrat@example.com", "device-7731"};
+        String[] contacts = {"01711-000111", "robin@example.com", "device-7731"};
 
         for (int i = 0; i < names.length; i++) {
             Notification notification = NotificationFactory.create(channels[i]);
@@ -66,11 +66,11 @@ public class Main {
  *
  *     === STEP 1: Ask the factory for an EMAIL notification ===
  *     The factory returned: EmailNotification
- *     [EMAIL] To nusrat@example.com | Subject: Order update | Welcome! Your account is ready.
+ *     [EMAIL] To robin@example.com | Subject: Order update | Welcome! Your account is ready.
  *
  *     === STEP 2: Order shipped, notify every customer ===
  *     [SMS]   To 01711-000111 | Hi Rahim, order #1042 has been shipped. (39/160 chars)
- *     [EMAIL] To nusrat@example.com | Subject: Order update | Hi Nusrat, order #1042 has been shipped.
+ *     [EMAIL] To robin@example.com | Subject: Order update | Hi Robin, order #1042 has been shipped.
  *     [PUSH]  To device-7731 | Hi Tanvir, order #1042 has been shipped.
  *
  *     === STEP 3: Lowercase and extra spaces still work ===

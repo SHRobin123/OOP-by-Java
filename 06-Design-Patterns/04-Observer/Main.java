@@ -21,7 +21,7 @@ public class Main {
         // STEP 1: Create the subject and the observers
         System.out.println("=== STEP 1: Create the creator and the observers ===");
         ContentCreator rafi = new ContentCreator("Rafi Codes");
-        Follower nusrat = new Follower("Nusrat");
+        Follower robin = new Follower("Robin");
         Follower tanvir = new Follower("Tanvir");
         Follower mitu = new Follower("Mitu");
         PostAnalytics analytics = new PostAnalytics();
@@ -30,12 +30,12 @@ public class Main {
 
         // STEP 2: Observers subscribe (follow)
         System.out.println("=== STEP 2: Followers subscribe ===");
-        rafi.subscribe(nusrat);
+        rafi.subscribe(robin);
         rafi.subscribe(tanvir);
         rafi.subscribe(mitu);
         rafi.subscribe(analytics);     // not a person, but it is an Observer too
-        System.out.println("Nusrat presses Follow again...");
-        rafi.subscribe(nusrat);        // must NOT cause double notifications
+        System.out.println("Robin presses Follow again...");
+        rafi.subscribe(robin);         // must NOT cause double notifications
         System.out.println("Subscribers: " + rafi.getSubscriberCount());
         System.out.println();
 
@@ -70,13 +70,13 @@ public class Main {
  *     Subscribers: 0
  *
  *     === STEP 2: Followers subscribe ===
- *     Nusrat presses Follow again...
+ *     Robin presses Follow again...
  *       (already subscribed: ignored)
  *     Subscribers: 4
  *
  *     === STEP 3: Rafi posts ===
  *     Rafi Codes published post #1: "Java Singleton explained in 5 minutes"
- *       [Notification to Nusrat] Rafi Codes posted: Java Singleton explained in 5 minutes
+ *       [Notification to Robin] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Notification to Tanvir] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Notification to Mitu] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Analytics] recorded post #1 by Rafi Codes
@@ -86,7 +86,7 @@ public class Main {
  *
  *     === STEP 5: Rafi posts again ===
  *     Rafi Codes published post #2: "Factory pattern with real examples"
- *       [Notification to Nusrat] Rafi Codes posted: Factory pattern with real examples
+ *       [Notification to Robin] Rafi Codes posted: Factory pattern with real examples
  *       [Notification to Mitu] Rafi Codes posted: Factory pattern with real examples
  *       [Analytics] recorded post #2 by Rafi Codes
  *
@@ -97,12 +97,12 @@ public class Main {
  *  IMPORTANT NOTES
  * =====================================================================
  *
- *  1. Observers are notified IN THE ORDER THEY SUBSCRIBED: Nusrat,
+ *  1. Observers are notified IN THE ORDER THEY SUBSCRIBED: Robin,
  *     Tanvir, Mitu, then analytics. ContentCreator keeps them in an
  *     ArrayList and its for-each loop walks it from the start. Had
  *     analytics subscribed first, its line would come first.
  *     বাংলায়: Observer-রা যে ক্রমে subscribe করেছে সেই ক্রমেই খবর পায়:
- *     Nusrat, Tanvir, Mitu, তারপর analytics। ContentCreator তাদের একটা
+ *     Robin, Tanvir, Mitu, তারপর analytics। ContentCreator তাদের একটা
  *     ArrayList-এ রাখে আর for-each loop শুরু থেকে চলে। analytics আগে
  *     subscribe করলে তার লাইন আগে আসত।
  *
@@ -116,13 +116,13 @@ public class Main {
  *     notifyObservers() কল করে। দুই স্পেস দিয়ে শুরু লাইনগুলো observer-রা
  *     ছাপে, Main নয়।
  *
- *  3. Nusrat follows twice, but subscribe() checks contains() first: it
+ *  3. Robin follows twice, but subscribe() checks contains() first: it
  *     prints "(already subscribed: ignored)", the count stays 4, and
- *     Nusrat gets each post only once. Without that check you would see
- *     "Subscribers: 5" and a second Nusrat line at the END of STEP 3.
- *     বাংলায়: Nusrat দুবার Follow চাপে, কিন্তু subscribe() আগে contains()
+ *     Robin gets each post only once. Without that check you would see
+ *     "Subscribers: 5" and a second Robin line at the END of STEP 3.
+ *     বাংলায়: Robin দুবার Follow চাপে, কিন্তু subscribe() আগে contains()
  *     দেখে নেয়; তাই "(already subscribed: ignored)" আসে, সংখ্যা 4-ই থাকে।
- *     এই যাচাই না থাকলে "Subscribers: 5" আসত, আর STEP 3-এর শেষে Nusrat
+ *     এই যাচাই না থাকলে "Subscribers: 5" আসত, আর STEP 3-এর শেষে Robin
  *     আরেকবার নোটিফিকেশন পেত।
  *
  *  4. After unsubscribe(tanvir) the count is 3, and STEP 5 has no Tanvir

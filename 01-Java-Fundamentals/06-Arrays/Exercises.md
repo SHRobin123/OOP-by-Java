@@ -158,12 +158,12 @@ public class Exercise4 {
 Use this data:
 
 ```java
-String[] students = {"Rahim", "Karim", "Nusrat", "Tania"};
+String[] students = {"Rahim", "Karim", "Robin", "Tania"};
 String[] subjects = {"Math", "Physics", "Chemistry", "Java"};
 int[][] marks = {
     {78, 85, 62, 90},     // Rahim
     {92, 88, 79, 95},     // Karim
-    {65, 70, 58, 72},     // Nusrat
+    {65, 70, 58, 72},     // Robin
     {88, 91, 84, 79}      // Tania
 };
 ```
@@ -179,7 +179,7 @@ Sample run (the user typed `Tania`):
 ===== Result Sheet =====
 Rahim : total 315, average 78.75, grade A
 Karim : total 354, average 88.5, grade A+
-Nusrat : total 265, average 66.25, grade B
+Robin : total 265, average 66.25, grade B
 Tania : total 342, average 85.5, grade A+
 
 ===== Subject Toppers =====

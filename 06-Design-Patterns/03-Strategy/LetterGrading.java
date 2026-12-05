@@ -45,7 +45,7 @@ public class LetterGrading implements GradingStrategy {
  *
  *  Nothing! grade() RETURNS "A+", "A-", "B-" and "F" for 86, 72.5, 58
  *  and 35. ResultSheet prints them at the end of the lines:
- *       Nusrat - 86.0 -> A+
+ *       Robin - 86.0 -> A+
  *       Tanvir - 72.5 -> A-
  *       Mitu - 58.0 -> B-
  *       Sabbir - 35.0 -> F

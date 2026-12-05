@@ -53,7 +53,7 @@ public class Practice {
         // ---------- Example 2: Student management (custom UNCHECKED exception) ----------
         // The teacher typed two impossible marks. setMarks() refuses them.
         System.out.println("=== Example 2: Entering marks ===");
-        String[] names = {"Nusrat", "Arif", "Mitu"};
+        String[] names = {"Robin", "Arif", "Mitu"};
         int[] enteredMarks = {88, 105, -5};
         for (int i = 0; i < names.length; i++) {
             Student student = new Student(names[i]);
@@ -156,7 +156,7 @@ public class Practice {
  *     NullPointerException: nickname is null, so it has no length()
  *
  *     === Example 2: Entering marks ===
- *     Nusrat: 88 saved
+ *     Robin: 88 saved
  *     Rejected -> Marks for Arif must be between 0 and 100, but got 105
  *     Rejected -> Marks for Mitu must be between 0 and 100, but got -5
  *
@@ -215,9 +215,9 @@ public class Practice {
  *     ArithmeticException হয়; double হলে exception হয় না, ফল আসে NaN।
  *
  *  3. Example 2: the try/catch is INSIDE the loop, so after Arif is
- *     rejected the loop goes on to Mitu. Only Nusrat's 88 is saved.
+ *     rejected the loop goes on to Mitu. Only Robin's 88 is saved.
  *     বাংলায়: try/catch লুপের ভেতরে, তাই Arif বাতিল হওয়ার পরেও লুপ Mitu-তে
- *     যায়। শুধু Nusrat-এর 88 সংরক্ষণ হয়।
+ *     যায়। শুধু Robin-এর 88 সংরক্ষণ হয়।
  *
  *  4. Example 3: "stock now" appears after EVERY order because it is in
  *     finally. The stock only drops when buy() succeeds: Keyboard

@@ -160,7 +160,7 @@ public class FoodOrder {
 public class Exercise3 {
 
     public static void main(String[] args) {
-        FoodOrder order1 = new FoodOrder(101, "Nusrat", "Chicken Biryani", 280.0, 2);
+        FoodOrder order1 = new FoodOrder(101, "Robin", "Chicken Biryani", 280.0, 2);
         FoodOrder order2 = new FoodOrder(102, "Rafi", "Beef Burger", 350.0, 1);
         FoodOrder order3 = new FoodOrder(103, "Tasnim", "Mango Lassi", 120.0, 3);
 
@@ -177,7 +177,7 @@ public class Exercise3 {
 **Output:**
 
 ```
-Order #101 | Nusrat | Chicken Biryani x2 | Total: 560.0 Tk | Delivered: false
+Order #101 | Robin | Chicken Biryani x2 | Total: 560.0 Tk | Delivered: false
 Order #102 | Rafi | Beef Burger x1 | Total: 350.0 Tk | Delivered: false
 Order #103 | Tasnim | Mango Lassi x3 | Total: 360.0 Tk | Delivered: false
 Order #102 delivered to Rafi.
@@ -283,7 +283,7 @@ public class Exercise5 {
 
     public static void main(String[] args) {
         StudentRecord[] students = {
-            new StudentRecord("Nusrat", "261010159", 85, 78, 92),
+            new StudentRecord("Robin", "261010159", 85, 78, 92),
             new StudentRecord("Rafi", "261010126", 62, 70, 57),
             new StudentRecord("Tasnim", "261010171", 91, 88, 94),
             new StudentRecord("Arif", "261010188", 45, 52, 41)     // the 4th student: one line
@@ -309,7 +309,7 @@ public class Exercise5 {
 **Output:**
 
 ```
-Nusrat (261010159) | OOP 85, Math 78, Physics 92 | Average 85.0 | Grade A
+Robin (261010159) | OOP 85, Math 78, Physics 92 | Average 85.0 | Grade A
 Rafi (261010126) | OOP 62, Math 70, Physics 57 | Average 63.0 | Grade C
 Tasnim (261010171) | OOP 91, Math 88, Physics 94 | Average 91.0 | Grade A
 Arif (261010188) | OOP 45, Math 52, Physics 41 | Average 46.0 | Grade F

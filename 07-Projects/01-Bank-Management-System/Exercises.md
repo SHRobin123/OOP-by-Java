@@ -73,11 +73,11 @@ A customer rarely wants the whole history. They ask: "Show me only my withdrawal
    - `double total(Account account, TransactionType type)`: the sum of the amounts of that type.
    - `List<Transaction> search(Account account, String keyword)`: transactions whose note contains the keyword, **ignoring case**. A blank keyword → `IllegalArgumentException`.
    - `void printMiniStatement(Account account, int n)`: a header, the last `n` lines, then "Money in" (deposits + interest), "Money out" (withdrawals) and the balance.
-2. In `Exercise2.java`, open a savings account for Nusrat Jahan (Tk 20,000) and run these transactions in order:
+2. In `Exercise2.java`, open a savings account for Sabbir Hossain Robin (Tk 20,000) and run these transactions in order:
    - deposit 30,000 `"Salary for November"`; withdraw 2,500 `"ATM withdrawal"`; withdraw 1,200 `"Electricity bill"`;
    - one month of interest with `bank.addMonthlyInterestToAll()`;
    - deposit 30,000 `"Salary for December"`; withdraw 5,000 `"ATM withdrawal"`; withdraw 850 `"Internet bill"`.
-3. Then print: all withdrawals, the three totals, the result of searching `"SALARY"`, how many transactions match `"bill"`, a mini statement of the last 3, the size of `lastN(nusrat, 20)`, and the error from `lastN(nusrat, 0)`.
+3. Then print: all withdrawals, the three totals, the result of searching `"SALARY"`, how many transactions match `"bill"`, a mini statement of the last 3, the size of `lastN(robin, 20)`, and the error from `lastN(robin, 0)`.
 
 Expected output:
 
@@ -95,7 +95,7 @@ Search "SALARY":
   T0006  DEPOSIT     Tk  30,000.00  balance Tk  76,531.50  Salary for December
 Search "bill": 2 transactions
 
---- Mini statement: ACC-1001, Nusrat Jahan (last 3) ---
+--- Mini statement: ACC-1001, Sabbir Hossain Robin (last 3) ---
 T0006  DEPOSIT     Tk  30,000.00  balance Tk  76,531.50  Salary for December
 T0007  WITHDRAWAL  Tk   5,000.00  balance Tk  71,531.50  ATM withdrawal
 T0008  WITHDRAWAL  Tk     850.00  balance Tk  70,681.50  Internet bill
@@ -109,7 +109,7 @@ Last 20 (only 8 exist): 8 transactions
 
 > **বাংলায়:** কাস্টমার সাধারণত পুরো ইতিহাস দেখতে চায় না; জানতে চায় "শুধু আমার উত্তোলনগুলো দেখাও", "কত বেতন এসেছে?", "শেষ তিনটি লেনদেন কী ছিল?"। এই টুলগুলো বানাও। `StatementTools` হবে একটি **utility ক্লাস**: কনস্ট্রাক্টর `private` (কেউ এর অবজেক্ট বানাতে পারবে না), আর সব মেথড `static`। ধরন অনুযায়ী ফিল্টার, শেষ `n`টি লেনদেন, ধরন অনুযায়ী মোট অঙ্ক, নোটে কোনো শব্দ খোঁজা (বড়-ছোট হাতের অক্ষর উপেক্ষা করে), আর একটি মিনি স্টেটমেন্ট প্রিন্ট করার মেথড লেখো। `n` শূন্য বা ঋণাত্মক হলে, বা খোঁজার শব্দ খালি হলে `IllegalArgumentException` ছোড়ো।
 >
-> `Exercise2.java`-তে নুসরাতের অ্যাকাউন্টে ওপরের লেনদেনগুলো ক্রমানুসারে চালাও (মাঝে একবার মাসিক সুদ), তারপর সব ফলাফল প্রিন্ট করে আউটপুটের সাথে মিলিয়ে নাও। ইঙ্গিত: enum তুলনায় `==` নিরাপদ; `lastN`-এর জন্য `subList` আর `Math.max` কাজে লাগবে; আর `search`-এ নোট আর শব্দ দুটোকেই ছোট হাতের অক্ষরে রূপান্তর করে তারপর `contains` ব্যবহার করো।
+> `Exercise2.java`-তে রবিনের অ্যাকাউন্টে ওপরের লেনদেনগুলো ক্রমানুসারে চালাও (মাঝে একবার মাসিক সুদ), তারপর সব ফলাফল প্রিন্ট করে আউটপুটের সাথে মিলিয়ে নাও। ইঙ্গিত: enum তুলনায় `==` নিরাপদ; `lastN`-এর জন্য `subList` আর `Math.max` কাজে লাগবে; আর `search`-এ নোট আর শব্দ দুটোকেই ছোট হাতের অক্ষরে রূপান্তর করে তারপর `contains` ব্যবহার করো।
 
 ---
 
@@ -125,7 +125,7 @@ Customers want to send money from one account to another in the same bank. The g
    4. Withdraw from the sender with the note `"Transfer to ACC-…"`.
    5. Deposit into the receiver with the note `"Transfer from ACC-…"`, and count the transfer.
 3. `int getCompletedTransfers()`.
-4. In `Exercise3.java`, open Rahim (savings, Tk 5,000), Nusrat (savings, Tk 20,000) and Karim Traders (current, Tk 15,000). Print the balances and remember `bank.getTotalBalance()`. Then try these transfers, printing `[OK]` or the error for each:
+4. In `Exercise3.java`, open Rahim (savings, Tk 5,000), Robin (savings, Tk 20,000) and Karim Traders (current, Tk 15,000). Print the balances and remember `bank.getTotalBalance()`. Then try these transfers, printing `[OK]` or the error for each:
    - ACC-1001 → ACC-1002, Tk 3,000
    - ACC-1001 → ACC-1002, Tk 1,500 (Rahim must keep Tk 1,000)
    - `acc-1003` → ACC-1001, Tk 20,000 (Karim uses his overdraft)
@@ -137,9 +137,9 @@ Customers want to send money from one account to another in the same bank. The g
 Expected output:
 
 ```
-ACC-1001  Savings  Rahim Uddin        Tk    5,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   20,000.00
-ACC-1003  Current  Karim Traders      Tk   15,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   20,000.00
+ACC-1003  Current  Karim Traders          Tk   15,000.00
 Transfer Tk 3,000.00 from ACC-1001 to ACC-1002: [OK]
 Transfer Tk 1,500.00 from ACC-1001 to ACC-1002: [ERROR] Cannot withdraw Tk 1,500.00 from ACC-1001. Available to withdraw: Tk 1,000.00
 Transfer Tk 20,000.00 from acc-1003 to ACC-1001: [OK]
@@ -147,9 +147,9 @@ Transfer Tk 1,000.00 from ACC-1002 to ACC-9999: [ERROR] No account found with nu
 Transfer Tk 500.00 from ACC-1002 to acc-1002: [ERROR] Cannot transfer to the same account.
 Transfer Tk -100.00 from ACC-1002 to ACC-1001: [ERROR] Transfer amount must be greater than zero.
 
-ACC-1001  Savings  Rahim Uddin        Tk   22,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   23,000.00
-ACC-1003  Current  Karim Traders      Tk   -5,000.00
+ACC-1001  Savings  Rahim Uddin            Tk   22,000.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   23,000.00
+ACC-1003  Current  Karim Traders          Tk   -5,000.00
 Total before: Tk 40,000.00 | Total after: Tk 40,000.00
 Completed transfers: 2
 
@@ -184,10 +184,10 @@ An ATM has its own rules on top of the account's rules: it only gives out Tk 500
      4. call `account.withdraw(amount, "ATM withdrawal (" + location + ")")`;
      5. only **after** that succeeds, add the amount to today's total.
    - `double getRemainingToday(String accountNumber)`, `void startNewDay()` (clears the map and counts the day), `int getDay()`, `String getLocation()`.
-3. In `Exercise4.java`, open savings accounts for Nusrat (Tk 50,000) and Rahim (Tk 5,000), create an ATM in `"Dhanmondi"`, and write a helper `tryWithdraw(atm, number, amount)` with **one `catch` block per kind of problem**, printing `[LIMIT]`, `[BALANCE]` or `[ERROR]`. Then:
-   - Day 1: Nusrat 7,500; Nusrat 1,250; `acc-1001` 15,000; Nusrat 12,500; Rahim 4,500; `ACC-7777` 1,000; then print how much Rahim can still take today.
-   - Day 2: Nusrat 5,000.
-   - Print Nusrat's statement.
+3. In `Exercise4.java`, open savings accounts for Robin (Tk 50,000) and Rahim (Tk 5,000), create an ATM in `"Dhanmondi"`, and write a helper `tryWithdraw(atm, number, amount)` with **one `catch` block per kind of problem**, printing `[LIMIT]`, `[BALANCE]` or `[ERROR]`. Then:
+   - Day 1: Robin 7,500; Robin 1,250; `acc-1001` 15,000; Robin 12,500; Rahim 4,500; `ACC-7777` 1,000; then print how much Rahim can still take today.
+   - Day 2: Robin 5,000.
+   - Print Robin's statement.
 
 Expected output:
 
@@ -215,7 +215,7 @@ Statement of ACC-1001:
 
 > **বাংলায়:** ATM-এর নিজের কিছু নিয়ম আছে, অ্যাকাউন্টের নিয়মের ওপরে: এটা শুধু Tk 500 আর Tk 1,000-এর নোট দেয়, আর প্রতিটি অ্যাকাউন্ট দিনে সর্বোচ্চ Tk 20,000 তুলতে পারে (সংখ্যাগুলো বানানো)। দৈনিক সীমার জন্য একটি **নিজের checked exception** `DailyLimitExceededException` বানাও, আর `AtmMachine` ক্লাসে একটি `HashMap` রাখো, যেখানে প্রতিটি অ্যাকাউন্ট **আজ** কত তুলেছে তা থাকবে। `withdraw()`-এর ধাপগুলো এই ক্রমে: অঙ্ক 500-এর গুণিতক কিনা যাচাই, অ্যাকাউন্ট খোঁজা (map-এর key হবে অ্যাকাউন্টের নিজের নম্বর, যাতে `acc-1001` আর `ACC-1001` একই সীমা শেয়ার করে), দৈনিক সীমা যাচাই, অ্যাকাউন্ট থেকে উত্তোলন, আর উত্তোলন **সফল হওয়ার পরেই** আজকের হিসাবে যোগ করা।
 >
-> `Exercise4.java`-তে প্রতিটি সমস্যার জন্য **আলাদা `catch` ব্লক** দিয়ে একটি helper মেথড লেখো, তারপর ওপরের দুই দিনের ঘটনাগুলো চালাও। খেয়াল করো, রহিমের ব্যর্থ উত্তোলন তার দৈনিক সীমা থেকে কিছুই কাটেনি, আর নতুন দিনে নুসরাত আবার পুরো সীমা ফিরে পেয়েছে। ইঙ্গিত: `getOrDefault(key, 0.0)` নতুন অ্যাকাউন্টের জন্য `0.0` দেয়; আর দুটি checked exception-এর `catch` ব্লক `IllegalArgumentException`-এর **আগে** রাখো।
+> `Exercise4.java`-তে প্রতিটি সমস্যার জন্য **আলাদা `catch` ব্লক** দিয়ে একটি helper মেথড লেখো, তারপর ওপরের দুই দিনের ঘটনাগুলো চালাও। খেয়াল করো, রহিমের ব্যর্থ উত্তোলন তার দৈনিক সীমা থেকে কিছুই কাটেনি, আর নতুন দিনে রবিন আবার পুরো সীমা ফিরে পেয়েছে। ইঙ্গিত: `getOrDefault(key, 0.0)` নতুন অ্যাকাউন্টের জন্য `0.0` দেয়; আর দুটি checked exception-এর `catch` ব্লক `IllegalArgumentException`-এর **আগে** রাখো।
 
 ---
 
@@ -232,13 +232,13 @@ A **fixed deposit (FD)** locks your money for a fixed term in return for a highe
 7. `isMatured()` (months held ≥ term), `getMonthsLeft()`, `getTermMonths()`, `getInterestEarned()`.
 8. `double breakEarly()`: closes the FD before maturity and returns what the customer receives. Throw `IllegalStateException` if it has already matured (then there's no penalty, just withdraw) or was already broken. Otherwise unlock it, withdraw the interest earned with the note `"Penalty: interest lost"`, then withdraw the rest with `"FD broken early"`. `withdraw()` declares a checked exception that **can't** happen here: handle it inside the method so that callers of `breakEarly()` don't need a `try`/`catch`.
 9. In `Exercise5.java`:
-   1. Open Rahim's savings account (Tk 20,000) through the bank, then add an FD for Nusrat Jahan (Tk 100,000, 3 months) and one for Karim Traders (Tk 50,000, 6 months) with `addAccount`.
+   1. Open Rahim's savings account (Tk 20,000) through the bank, then add an FD for Sabbir Hossain Robin (Tk 100,000, 3 months) and one for Karim Traders (Tk 50,000, 6 months) with `addAccount`.
    2. Show that an FD of Tk 5,000, and an FD with a 5-month term, are refused, and that `Account.getTotalAccountsOpened()` is still 3.
    3. Try `bank.withdraw("ACC-1002", 1000)`: it must fail, because the money is locked.
-   4. Run `bank.addMonthlyInterestToAll()` four times; after each run, print what the bank paid and how many months Nusrat's FD has left.
-   5. Nusrat's FD has matured: withdraw her whole balance with the **normal** `withdraw()`.
+   4. Run `bank.addMonthlyInterestToAll()` four times; after each run, print what the bank paid and how many months Robin's FD has left.
+   5. Robin's FD has matured: withdraw the whole balance with the **normal** `withdraw()`.
    6. Karim breaks his FD early.
-   7. Try to break Nusrat's (matured) FD: must be refused.
+   7. Try to break Robin's (matured) FD: must be refused.
    8. Print Karim's statement and the list of all accounts.
 
 Expected output:
@@ -249,12 +249,12 @@ Expected output:
 Accounts opened: 3 (the refused FDs did not use up a number)
 [ERROR] Cannot withdraw Tk 1,000.00 from ACC-1002. Available to withdraw: Tk 0.00
 
-Month 1: bank paid Tk 1,225.00 | Nusrat's FD: 2 month(s) left, matured: false
-Month 2: bank paid Tk 1,233.94 | Nusrat's FD: 1 month(s) left, matured: false
-Month 3: bank paid Tk 1,242.94 | Nusrat's FD: 0 month(s) left, matured: true
-Month 4: bank paid Tk 485.01 | Nusrat's FD: 0 month(s) left, matured: true
+Month 1: bank paid Tk 1,225.00 | Robin's FD: 2 month(s) left, matured: false
+Month 2: bank paid Tk 1,233.94 | Robin's FD: 1 month(s) left, matured: false
+Month 3: bank paid Tk 1,242.94 | Robin's FD: 0 month(s) left, matured: true
+Month 4: bank paid Tk 485.01 | Robin's FD: 0 month(s) left, matured: true
 
-[OK] Nusrat collected Tk 102,266.92 (interest earned: Tk 2,266.92)
+[OK] Robin collected Tk 102,266.92 (interest earned: Tk 2,266.92)
 Karim breaks his FD early. Interest he loses: Tk 1,516.96
 [OK] Karim received Tk 50,000.00
 [ERROR] ACC-1002 has already matured. Withdraw normally: there is no penalty.
@@ -268,12 +268,12 @@ Statement of ACC-1003 (Karim's FD):
   T0016  WITHDRAWAL  Tk   1,516.96  balance Tk  50,000.00  Penalty: interest lost
   T0017  WITHDRAWAL  Tk  50,000.00  balance Tk       0.00  FD broken early
 
-ACC-1001  Savings  Rahim Uddin        Tk   20,403.01
-ACC-1002  Fixed    Nusrat Jahan       Tk        0.00
-ACC-1003  Fixed    Karim Traders      Tk        0.00
+ACC-1001  Savings  Rahim Uddin            Tk   20,403.01
+ACC-1002  Fixed    Sabbir Hossain Robin   Tk        0.00
+ACC-1003  Fixed    Karim Traders          Tk        0.00
 ```
 
-**Check the numbers:** in month 1 the bank pays Rahim 20,000 × 6% ÷ 12 = 100, Nusrat 100,000 × 9% ÷ 12 = 750, and Karim 50,000 × 9% ÷ 12 = 375, total 1,225. In month 4 Nusrat's FD has matured and earns nothing, so the total drops.
+**Check the numbers:** in month 1 the bank pays Rahim 20,000 × 6% ÷ 12 = 100, Robin 100,000 × 9% ÷ 12 = 750, and Karim 50,000 × 9% ÷ 12 = 375, total 1,225. In month 4 Robin's FD has matured and earns nothing, so the total drops.
 
 **Think about it:** `Account.deposit()` is `final`, so your FD can't stop someone from depositing more money into it after it opens. If you were allowed to change `Account` (Option A), how would you let a subclass refuse deposits, without letting it skip the checks in `deposit()`? Answer in a comment.
 

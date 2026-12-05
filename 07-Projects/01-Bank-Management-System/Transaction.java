@@ -95,10 +95,10 @@ public class Transaction {
  *
  *  1. Why the gaps (T0001, T0004, T0006, T0011)? nextId is static, so
  *     ONE counter numbers the transactions of ALL accounts. The missing
- *     numbers belong to Nusrat, Karim and Sadia. A refused withdrawal
+ *     numbers belong to Robin, Karim and Sadia. A refused withdrawal
  *     creates no Transaction, so it uses no number.
  *     বাংলায়: nextId static, তাই সব অ্যাকাউন্টের লেনদেন একটাই কাউন্টারে
- *     গোনা হয়। মাঝের নম্বরগুলো নুসরাত, করিম আর সাদিয়ার লেনদেন।
+ *     গোনা হয়। মাঝের নম্বরগুলো রবিন, করিম আর সাদিয়ার লেনদেন।
  *
  *  2. "T%04d" pads the number with zeros to 4 digits (1 -> T0001).
  *     "%-10s" puts the type on the left of a 10-character space, so the

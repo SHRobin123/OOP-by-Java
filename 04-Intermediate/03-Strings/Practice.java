@@ -28,14 +28,14 @@ public class Practice {
 
         // ---------- Example 2: Student management: names ----------
         // Fix the capital letters, build initials, then sort names with compareTo().
-        String rawName = "  nUSRAT jahan MITU ";
-        String[] parts = rawName.strip().split(" ");             // ["nUSRAT", "jahan", "MITU"]
+        String rawName = "  sABBIR hossain ROBIN ";
+        String[] parts = rawName.strip().split(" ");             // ["sABBIR", "hossain", "ROBIN"]
         StringBuilder initials = new StringBuilder();
 
         for (int i = 0; i < parts.length; i++) {
             String first = parts[i].substring(0, 1).toUpperCase();   // "N"
             String rest = parts[i].substring(1).toLowerCase();       // "usrat"
-            parts[i] = first + rest;                                  // "Nusrat"
+            parts[i] = first + rest;                                  // "Sabbir"
             initials.append(parts[i].charAt(0));
         }
         String fullName = String.join(" ", parts);                   // glue the parts with spaces
@@ -46,13 +46,13 @@ public class Practice {
         System.out.println("Initials  : " + initials);
 
         // compareTo(): negative = comes BEFORE, 0 = same, positive = comes AFTER
-        System.out.println("\"Arif\".compareTo(\"Nusrat\") = " + "Arif".compareTo("Nusrat"));
-        System.out.println("\"Nusrat\".compareTo(\"Arif\") = " + "Nusrat".compareTo("Arif"));
+        System.out.println("\"Arif\".compareTo(\"Robin\") = " + "Arif".compareTo("Robin"));
+        System.out.println("\"Robin\".compareTo(\"Arif\") = " + "Robin".compareTo("Arif"));
         System.out.println("\"Mitu\".compareTo(\"Mitu\")   = " + "Mitu".compareTo("Mitu"));
         System.out.println("\"Rafi\".compareTo(\"Rafiq\")  = " + "Rafi".compareTo("Rafiq"));
 
         // Simple bubble sort: swap two neighbours when they are in the wrong order
-        String[] students = {"Rafi", "Arif", "Nusrat", "Mitu"};
+        String[] students = {"Rafi", "Arif", "Robin", "Mitu"};
         for (int pass = 0; pass < students.length - 1; pass++) {
             for (int i = 0; i < students.length - 1 - pass; i++) {
                 if (students[i].compareTo(students[i + 1]) > 0) {
@@ -179,14 +179,14 @@ public class Practice {
  *     Balance     : 15250.50 Tk
  *
  *     === Example 2: Student Names ===
- *     Raw input : [  nUSRAT jahan MITU ]
- *     Full name : Nusrat Jahan Mitu
- *     Initials  : NJM
- *     "Arif".compareTo("Nusrat") = -13
- *     "Nusrat".compareTo("Arif") = 13
+ *     Raw input : [  sABBIR hossain ROBIN ]
+ *     Full name : Sabbir Hossain Robin
+ *     Initials  : SHR
+ *     "Arif".compareTo("Robin") = -17
+ *     "Robin".compareTo("Arif") = 17
  *     "Mitu".compareTo("Mitu")   = 0
  *     "Rafi".compareTo("Rafiq")  = -1
- *     Sorted    : Arif, Mitu, Nusrat, Rafi
+ *     Sorted    : Arif, Mitu, Rafi, Robin
  *
  *     === Example 3: Shop Receipt ===
  *     Invoice: INV-00042
@@ -227,13 +227,13 @@ public class Practice {
  *     নেয় 0, 1, 2; শেষের ইনডেক্স (3) বাদ যায়। %.2f সবসময় দুই দশমিক
  *     দেখায়, তাই 15250.50।
  *
- *  2. Example 2, compareTo(): 'A' is 65 and 'N' is 78, so
- *     "Arif".compareTo("Nusrat") = 65 - 78 = -13 (Arif comes first).
+ *  2. Example 2, compareTo(): 'A' is 65 and 'R' is 82, so
+ *     "Arif".compareTo("Robin") = 65 - 82 = -17 (Arif comes first).
  *     "Rafi" vs "Rafiq": the first 4 characters are the same, so Java
  *     returns the difference in length: 4 - 5 = -1. Only the SIGN
  *     matters: negative = before, 0 = same, positive = after.
  *     বাংলায়: compareTo() প্রথম অমিল অক্ষরের মানের পার্থক্য দেয়
- *     (65 - 78 = -13)। "Rafi" আর "Rafiq"-এর প্রথম 4 অক্ষর একই, তাই
+ *     (65 - 82 = -17)। "Rafi" আর "Rafiq"-এর প্রথম 4 অক্ষর একই, তাই
  *     দৈর্ঘ্যের পার্থক্য 4 - 5 = -1। আসল কথা চিহ্নটা: ঋণাত্মক মানে আগে,
  *     ধনাত্মক মানে পরে।
  *

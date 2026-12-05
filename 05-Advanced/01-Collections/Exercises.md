@@ -186,7 +186,7 @@ Build a mini student management system that uses a **list, a map and a set toget
 
    | ID | Name | Department | CGPA |
    |---|---|---|---|
-   | S101 | Nusrat Jahan | CSE | 3.85 |
+   | S101 | Sabbir Hossain Robin | CSE | 3.85 |
    | S102 | Tanvir Hasan | EEE | 1.80 |
    | S103 | Farhana Akter | CSE | 3.40 |
    | S104 | Rakib Hossain | BBA | 2.95 |
@@ -204,7 +204,7 @@ Your output should end like this:
 
 ```
 === Final List ===
-S101 | Nusrat Jahan | CSE | 3.85
+S101 | Sabbir Hossain Robin | CSE | 3.85
 S103 | Farhana Akter | CSE | 3.4
 S104 | Rakib Hossain | BBA | 2.95
 S105 | Sadia Islam | EEE | 3.65

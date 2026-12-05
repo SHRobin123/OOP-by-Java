@@ -120,10 +120,10 @@ public class Order {
     }
 
     // One line for order lists, e.g.
-    // ORD-1001  Rahim Uddin      5 items  Tk   4,416.00  PAID
+    // ORD-1001  Rahim Uddin             5 items  Tk   4,416.00  PAID
     @Override
     public String toString() {
-        return String.format("%s  %-14s %2d items  Tk %,10.2f  %s",
+        return String.format("%s  %-22s %2d items  Tk %,10.2f  %s",
                 orderId, customerName, getItemCount(), getTotal(), getStatus());
     }
 
@@ -175,7 +175,7 @@ public class Order {
  *     ------------------------------------------------------------------
  *  order.printReceipt()  (section 9, ORD-1002) prints:
  *     ------------------------------------------------------------------
- *     Order ORD-1002   Customer: Nusrat Jahan
+ *     Order ORD-1002   Customer: Sabbir Hossain Robin
  *       P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
  *       P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
  *       Subtotal :  Tk  14,650.00
@@ -183,7 +183,7 @@ public class Order {
  *       Delivery :  free
  *       TOTAL    :  Tk  14,450.00
  *       Payment  :  Card **** **** **** 1111  [PAID]
- *       Note     :  Tk 14,450.00 charged to Nusrat Jahan's card **** **** **** 1111.
+ *       Note     :  Tk 14,450.00 charged to Sabbir Hossain Robin's card **** **** **** 1111.
  *     ------------------------------------------------------------------
  *  order.printReceipt()  (section 10, ORD-1003) prints:
  *     ------------------------------------------------------------------
@@ -197,9 +197,9 @@ public class Order {
  *       Note     :  Please pay Tk 9,000.00 in cash at: House 12, Road 5, Dhanmondi, Dhaka.
  *     ------------------------------------------------------------------
  *  toString() gives one line per order (section 12):
- *     ORD-1001  Rahim Uddin     5 items  Tk   4,416.00  PAID
- *     ORD-1002  Nusrat Jahan    3 items  Tk  14,450.00  PAID
- *     ORD-1003  Karim Traders   2 items  Tk   9,000.00  PAY ON DELIVERY
+ *     ORD-1001  Rahim Uddin             5 items  Tk   4,416.00  PAID
+ *     ORD-1002  Sabbir Hossain Robin    3 items  Tk  14,450.00  PAID
+ *     ORD-1003  Karim Traders           2 items  Tk   9,000.00  PAY ON DELIVERY
  *
  *  In  java Practice.java,  checkout and option 9 call the same methods.
  *

@@ -283,7 +283,7 @@ public class Exercise5 {
         BankAccount[] accounts = {
             new BankAccount("Rahim Uddin", 1001),
             new BankAccount("Karim Hossain", 1002),
-            new BankAccount("Nusrat Jahan", 1003),
+            new BankAccount("Sabbir Hossain Robin", 1003),
             new BankAccount("Tania Akter", 1004)
         };
 
@@ -326,7 +326,7 @@ public class Exercise5 {
         //   +------------+     +--|---+--|---+--|---+--|---+
         //   | richest   -+--+     |      |      |      |
         //   +------------+  |     v      v      v      v
-        //                   |   Rahim  Karim Nusrat  Tania   4 BankAccount objects
+        //                   |   Rahim  Karim Robin   Tania   4 BankAccount objects
         //                   |            ^
         //                   +------------+
     }
@@ -338,13 +338,13 @@ public class Exercise5 {
 ```
 Rahim Uddin deposited 5000.0 Tk. Balance: 5000.0 Tk
 Karim Hossain deposited 12000.0 Tk. Balance: 12000.0 Tk
-Nusrat Jahan deposited 8000.0 Tk. Balance: 8000.0 Tk
+Sabbir Hossain Robin deposited 8000.0 Tk. Balance: 8000.0 Tk
 Tania Akter deposited 3000.0 Tk. Balance: 3000.0 Tk
 Richest: Karim Hossain with 12000.0 Tk
 Karim Hossain deposited 1200.0 Tk. Balance: 13200.0 Tk
 Account 1001 | Rahim Uddin | Balance: 5000.0 Tk
 Account 1002 | Karim Hossain | Balance: 13200.0 Tk
-Account 1003 | Nusrat Jahan | Balance: 8000.0 Tk
+Account 1003 | Sabbir Hossain Robin | Balance: 8000.0 Tk
 Account 1004 | Tania Akter | Balance: 3000.0 Tk
 ```
 

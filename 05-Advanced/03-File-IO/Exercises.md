@@ -165,7 +165,7 @@ Make a `StudentStore` class that saves and loads students, then prove the data s
    - `ArrayList<Student> load() throws IOException`: reads every non-blank line into a `Student`. If the file **doesn't exist yet**, catch `FileNotFoundException`, print `(No saved data yet: starting with an empty list)` and return an **empty** list;
    - `void save(ArrayList<Student> list) throws IOException`: writes the whole list, replacing the old contents.
 3. In `Exercise5.java`, use the file `class-roster.txt`. First delete it with `Files.deleteIfExists(...)` so the demo always starts clean. Then simulate three runs of an app, each with a **new** `StudentStore` object:
-   - **Run 1:** load (empty), add S101 Nusrat Jahan 3.85, S102 Tanvir Hasan 2.90, S103 Farhana Akter 3.40, save.
+   - **Run 1:** load (empty), add S101 Sabbir Hossain Robin 3.85, S102 Tanvir Hasan 2.90, S103 Farhana Akter 3.40, save.
    - **Run 2:** load (3 students), change Tanvir's CGPA to 3.15 (`Student` has no setter, so replace the object with `set`), remove Farhana, add S104 Rakib Hossain 3.50, save.
    - **Run 3:** load again, print each student, the average CGPA and the topper.
 4. Finally print the raw contents of `class-roster.txt` with `Files.readAllLines`.
@@ -185,14 +185,14 @@ Removed: Farhana Akter
 Added  : Rakib Hossain
 
 === Run 3 ===
-  Nusrat Jahan (S101), CGPA 3.85
+  Sabbir Hossain Robin (S101), CGPA 3.85
   Tanvir Hasan (S102), CGPA 3.15
   Rakib Hossain (S104), CGPA 3.5
 Average CGPA: 3.5
-Topper      : Nusrat Jahan
+Topper      : Sabbir Hossain Robin
 
 === class-roster.txt ===
-S101,Nusrat Jahan,3.85
+S101,Sabbir Hossain Robin,3.85
 S102,Tanvir Hasan,3.15
 S104,Rakib Hossain,3.5
 ```

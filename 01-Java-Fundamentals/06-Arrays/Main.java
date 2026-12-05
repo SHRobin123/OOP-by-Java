@@ -17,7 +17,7 @@ public class Main {
 
         // STEP 1: Create arrays with values
         // names[i] and marks[i] belong to the SAME student (same index).
-        String[] names = {"Rahim", "Karim", "Nusrat", "Tania", "Sabbir"};
+        String[] names = {"Rahim", "Karim", "Robin", "Tania", "Sabbir"};
         int[] marks = {78, 92, 65, 88, 71};
 
         // STEP 2: Index and length
@@ -98,7 +98,7 @@ public class Main {
         int[][] table = {
             {78, 85, 90},     // row 0: Rahim
             {92, 88, 79},     // row 1: Karim
-            {65, 70, 58}      // row 2: Nusrat
+            {65, 70, 58}      // row 2: Robin
         };
 
         System.out.println();
@@ -131,7 +131,7 @@ public class Main {
  *     === STEP 3: Result sheet ===
  *     1. Rahim : 78
  *     2. Karim : 92
- *     3. Nusrat : 65
+ *     3. Robin : 65
  *     4. Tania : 92
  *     5. Sabbir : 71
  *
@@ -139,7 +139,7 @@ public class Main {
  *     Total   : 398
  *     Average : 79.6
  *     Highest : 92 (Karim)
- *     Lowest  : 65 (Nusrat)
+ *     Lowest  : 65 (Robin)
  *
  *     === STEP 6: Linear search ===
  *     71 was scored by Sabbir (index 4)
@@ -152,7 +152,7 @@ public class Main {
  *     Subjects: [Math, Physics, Java]
  *     Rahim : 78 85 90  -> total 253
  *     Karim : 92 88 79  -> total 259
- *     Nusrat : 65 70 58  -> total 193
+ *     Robin : 65 70 58  -> total 193
  *     Karim's Java mark: 79
  *
  * =====================================================================

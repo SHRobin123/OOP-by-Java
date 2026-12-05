@@ -177,10 +177,10 @@ public class Bank {
  *  addMonthlyInterestToAll() returns 287.5:
  *     [OK] Interest paid this month: Tk 287.50 (current accounts earn none)
  *  getAccountsSortedByBalance() decides this order (section 9):
- *     ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
- *     ACC-1003  Current  Karim Traders      Tk   12,000.00
- *     ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
- *     ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ *     ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ *     ACC-1003  Current  Karim Traders          Tk   12,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ *     ACC-1004  Savings  Sadia Islam            Tk    3,015.00
  *  countByType(...) and getTotalBalance() give:
  *     Savings accounts : 3
  *     Current accounts : 1

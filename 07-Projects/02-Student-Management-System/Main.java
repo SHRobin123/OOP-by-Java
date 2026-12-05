@@ -44,12 +44,12 @@ public class Main {
         // ---------- 3. Students (inheritance: Student extends Person) ----------
         System.out.println("=== 3. Admitting students ===");
         StudentManager manager = new StudentManager();
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
         Student rahim = new Student("261010160", "Rahim Uddin", "Rahim@Example.com", "cse");
         Student tanvir = new Student("261020011", "Tanvir Ahmed", "tanvir@example.com", "EEE");
         Student farhana = new Student("261010171", "Farhana Akter", "farhana@example.com", "CSE");
         Student sadia = new Student("261020025", "Sadia Islam", "sadia@example.com", "EEE");
-        manager.addStudent(nusrat);
+        manager.addStudent(robin);
         manager.addStudent(rahim);
         manager.addStudent(tanvir);
         manager.addStudent(farhana);
@@ -64,10 +64,10 @@ public class Main {
 
         // ---------- 4. Enrolment and marks ----------
         System.out.println("=== 4. Enrolment and marks ===");
-        nusrat.enroll(cse101, 85);
-        nusrat.enroll(cse102, 92);
-        nusrat.enroll(mat101, 78);
-        nusrat.enroll(phy101, 74);
+        robin.enroll(cse101, 85);
+        robin.enroll(cse102, 92);
+        robin.enroll(mat101, 78);
+        robin.enroll(phy101, 74);
 
         rahim.enroll(cse101, 68);
         rahim.enroll(cse102, 80);
@@ -97,7 +97,7 @@ public class Main {
 
         // ---------- 5. One transcript ----------
         System.out.println("=== 5. Transcript ===");
-        System.out.println(nusrat.getTranscript());
+        System.out.println(robin.getTranscript());
         System.out.println();
 
         // ---------- 6. Marks re-check: setter with validation ----------
@@ -135,7 +135,7 @@ public class Main {
         }
         System.out.println("Top 3:");
         for (Student s : manager.topStudents(3)) {
-            System.out.printf("   %-14s %.2f%n", s.getName(), s.calculateCgpa());
+            System.out.printf("   %-22s %.2f%n", s.getName(), s.calculateCgpa());
         }
         System.out.printf("Average CGPA: %.2f%n", manager.averageCgpa());
         System.out.println("Students with an F:");
@@ -159,12 +159,12 @@ public class Main {
             System.out.println("[ERROR] " + e.getMessage());
         }
         try {
-            manager.addStudent(new Student("261010159", "Another Nusrat", "another@example.com", "CSE"));
+            manager.addStudent(new Student("261010159", "Another Robin", "another@example.com", "CSE"));
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
         try {
-            nusrat.enroll(cse101, 70);
+            robin.enroll(cse101, 70);
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
@@ -174,18 +174,18 @@ public class Main {
             System.out.println("[ERROR] " + e.getMessage());
         }
         try {
-            nusrat.setEmail("nusrat.example.com");
+            robin.setEmail("robin.example.com");
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
         // (c) read-only list: we cannot change the enrolments from outside
         try {
-            nusrat.getEnrollments().clear();
+            robin.getEnrollments().clear();
         } catch (UnsupportedOperationException e) {
             System.out.println("[ERROR] getEnrollments() is read-only: " + e.getClass().getSimpleName());
         }
         System.out.println("Farhana's CGPA is still " + farhana.calculateCgpa()
-                + " and Nusrat still has " + nusrat.getCourseCount() + " courses.");
+                + " and Robin still has " + robin.getCourseCount() + " courses.");
         System.out.println();
 
         // ---------- 11. Save to a file and load it back ----------
@@ -266,14 +266,14 @@ public class Main {
  *
  *     === 3. Admitting students ===
  *     [OK] Added 5 students.
- *     Person variable, Student object -> 261010160  Rahim Uddin       CSE    0.0 cr  CGPA 0.00
+ *     Person variable, Student object -> 261010160  Rahim Uddin             CSE    0.0 cr  CGPA 0.00
  *     person.getRole() -> Student
  *
  *     === 4. Enrolment and marks ===
  *     [OK] 19 enrolments recorded.
  *
  *     === 5. Transcript ===
- *     Transcript of Nusrat Jahan (ID 261010159, CSE)
+ *     Transcript of Sabbir Hossain Robin (ID 261010159, CSE)
  *     Code    Course                         Cr.  Marks  Gr    GP
  *     CSE101  Structured Programming         3.0     85  A+  4.00
  *     CSE102  Structured Programming Lab     1.5     92  A+  4.00
@@ -286,65 +286,64 @@ public class Main {
  *     After : Rahim Uddin has CGPA 2.86, failed a course: false
  *
  *     === 7. All students ===
- *        261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
- *        261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
- *        261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
- *        261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
- *        261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+ *        261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+ *        261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+ *        261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+ *        261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+ *        261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
  *
  *     === 8. Search and filter ===
  *     Name contains "AH" (case-insensitive):
- *        261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
- *        261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
- *        261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
+ *        261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+ *        261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
  *     Department "eee":
- *        261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
- *        261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+ *        261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+ *        261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
  *
  *     === 9. Sorting and statistics ===
  *     Merit list (CGPA high -> low):
- *     1. 261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
- *     2. 261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
- *     3. 261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
- *     4. 261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
- *     5. 261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+ *     1. 261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+ *     2. 261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+ *     3. 261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+ *     4. 261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+ *     5. 261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
  *     Alphabetical:
  *        Farhana Akter
- *        Nusrat Jahan
  *        Rahim Uddin
+ *        Sabbir Hossain Robin
  *        Sadia Islam
  *        Tanvir Ahmed
  *     Top 3:
- *        Farhana Akter  3.93
- *        Tanvir Ahmed   3.81
- *        Nusrat Jahan   3.79
+ *        Farhana Akter          3.93
+ *        Tanvir Ahmed           3.81
+ *        Sabbir Hossain Robin   3.79
  *     Average CGPA: 3.23
  *     Students with an F:
- *        261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+ *        261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
  *
  *     === 10. Handled errors ===
  *     [ERROR] No student found with ID 261099999.
  *     [ERROR] Marks must be between 0 and 100, got 105.
  *     [ERROR] A student with ID 261010159 already exists.
- *     [ERROR] Nusrat Jahan is already enrolled in CSE101.
+ *     [ERROR] Sabbir Hossain Robin is already enrolled in CSE101.
  *     [ERROR] Student ID can only contain digits: 26101O200
- *     [ERROR] Invalid e-mail address: nusrat.example.com
+ *     [ERROR] Invalid e-mail address: robin.example.com
  *     [ERROR] getEnrollments() is read-only: UnsupportedOperationException
- *     Farhana's CGPA is still 3.93 and Nusrat still has 4 courses.
+ *     Farhana's CGPA is still 3.93 and Robin still has 4 courses.
  *
  *     === 11. Save and load (file I/O) ===
  *     [OK] Saved 5 students to students-demo.txt
  *     The file has 24 lines. The first 4:
- *        STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+ *        STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
  *        ENROLL|CSE101|Structured Programming|3.0|85
  *        ENROLL|CSE102|Structured Programming Lab|1.5|92
  *        ENROLL|MAT101|Differential Calculus|3.0|78
  *     [OK] Loaded 5 students into a new StudentManager:
- *        261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
- *        261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
- *        261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
- *        261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
- *        261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+ *        261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+ *        261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+ *        261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+ *        261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+ *        261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
  *     Same CGPA after loading? true
  *     Same object? false
  *     [OK] Demo file students-demo.txt deleted.
@@ -367,7 +366,7 @@ public class Main {
  *     ভেরিয়েবলের টাইপ Person হলেও আসল অবজেক্ট Student, তাই Student-এর
  *     মেথডই চলে (polymorphism)।
  *
- *  3. CGPA = sum of (grade point x credits) / total credits. Nusrat:
+ *  3. CGPA = sum of (grade point x credits) / total credits. Robin:
  *     (4.00x3 + 4.00x1.5 + 3.75x3 + 3.50x3) / 10.5 = 39.75 / 10.5 =
  *     3.7857..., rounded to 3.79. Section 6: Rahim's PHY101 goes from 38
  *     (F, 0.00) to 41 (D, 2.00), so 24 / 10.5 = 2.29 becomes
@@ -376,10 +375,11 @@ public class Main {
  *     নম্বর বদলালে CGPA নিজে থেকেই নতুন হিসাব হয়, কারণ এটা জমা রাখা হয়
  *     না, প্রতিবার নম্বর থেকে গোনা হয়।
  *
- *  4. Section 8: "AH" finds Nusrat JAHan, RAHim and Tanvir AHmed. The
- *     search ignores upper/lower case and matches any part of the name.
+ *  4. Section 8: "AH" finds RAHim Uddin and Tanvir AHmed. The search
+ *     ignores upper/lower case and matches any part of the name.
+ *     "Sabbir Hossain Robin" has no "ah", so it is not in the list.
  *     বাংলায়: সার্চ বড়-ছোট হাতের পার্থক্য দেখে না আর নামের যেকোনো অংশ
- *     মেলায়, তাই "AH" দিয়ে তিনজন আসে।
+ *     মেলায়, তাই "AH" দিয়ে দুজন আসে। রবিনের নামে "ah" নেই, তাই সে আসে না।
  *
  *  5. Section 10: seven errors are handled, and still nothing changed:
  *     validation happens BEFORE anything is stored. "26101O200" contains

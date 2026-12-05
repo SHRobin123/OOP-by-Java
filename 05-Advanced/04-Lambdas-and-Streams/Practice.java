@@ -66,7 +66,7 @@ public class Practice {
 
         // List.of(...) builds a fixed (unchangeable) list in one line
         List<Student> students = List.of(
-                new Student("Nusrat Jahan", "CSE", 3.92),
+                new Student("Sabbir Hossain Robin", "CSE", 3.92),
                 new Student("Tanvir Hasan", "EEE", 3.45),
                 new Student("Farhana Akter", "CSE", 3.78),
                 new Student("Rakib Hossain", "BBA", 3.92),
@@ -112,9 +112,9 @@ public class Practice {
         System.out.println("=== Example 3: Post Statistics ===");
 
         List<Post> posts = List.of(
-                new Post("nusrat.codes", "Finished my first Java project!", 240, 18),
+                new Post("robin.codes", "Finished my first Java project!", 240, 18),
                 new Post("rahim_dev", "Streams make loops so short", 95, 30),
-                new Post("nusrat.codes", "Exam tomorrow, wish me luck", 60, 2),
+                new Post("robin.codes", "Exam tomorrow, wish me luck", 60, 2),
                 new Post("tanvir99", "Lambdas explained in 1 minute", 180, 50),
                 new Post("rahim_dev", "Coffee + code", 35, 1));
 
@@ -232,10 +232,10 @@ public class Practice {
  *
  *     === Example 2: Top Students ===
  *     Top 3:
- *       Nusrat Jahan (CSE, 3.92)
  *       Rakib Hossain (BBA, 3.92)
+ *       Sabbir Hossain Robin (CSE, 3.92)
  *       Mehedi Hasan (EEE, 3.88)
- *     CSE students (A-Z) : [Farhana Akter, Nusrat Jahan, Sadia Islam]
+ *     CSE students (A-Z) : [Farhana Akter, Sabbir Hossain Robin, Sadia Islam]
  *     CSE average CGPA   : 3.62
  *     Dean's list (3.75+): 4
  *     Anyone with 4.00?  : false
@@ -245,9 +245,9 @@ public class Practice {
  *     === Example 3: Post Statistics ===
  *     Total likes      : 610
  *     Average likes    : 122.0
- *     Most liked       : nusrat.codes: "Finished my first Java project!" (240 likes, 18 shares)
+ *     Most liked       : robin.codes: "Finished my first Java project!" (240 likes, 18 shares)
  *     Viral (100+)     : [Finished my first Java project!, Lambdas explained in 1 minute]
- *     Authors          : [nusrat.codes, rahim_dev, tanvir99]
+ *     Authors          : [rahim_dev, robin.codes, tanvir99]
  *     Best engagement  : Lambdas explained in 1 minute
  *
  *     === Example 4: Method References ===
@@ -278,8 +278,9 @@ public class Practice {
  *     বাংলায়: একই মেথড, কিন্তু প্রতিবার আলাদা lambda দেওয়ায় আলাদা ফল।
  *     int 2500 double প্যারামিটারে গিয়ে 2500.0 হয়ে যায়।
  *
- *  2. Example 2: Nusrat and Rakib both have 3.92. thenComparing(
- *     Student::getName) breaks the tie A to Z, so Nusrat comes first.
+ *  2. Example 2: Rakib and Robin both have 3.92. thenComparing(
+ *     Student::getName) breaks the tie A to Z: "Rakib Hossain" starts
+ *     with R and "Sabbir Hossain Robin" with S, so Rakib comes first.
  *     CSE average = (3.92 + 3.78 + 3.15) / 3 = 3.6166..., shown as 3.62.
  *     The EEE names are NOT sorted (there is no sorted() in that
  *     stream), so they keep the list order: Tanvir Hasan, Mehedi Hasan.

@@ -97,14 +97,14 @@ You're building part of a food delivery app. Every order has:
 
 | ID | Customer | Item | Price | Quantity |
 |---|---|---|---|---|
-| 101 | Nusrat | Chicken Biryani | 280.0 | 2 |
+| 101 | Robin | Chicken Biryani | 280.0 | 2 |
 | 102 | Rafi | Beef Burger | 350.0 | 1 |
 | 103 | Tasnim | Mango Lassi | 120.0 | 3 |
 
 Expected output:
 
 ```
-Order #101 | Nusrat | Chicken Biryani x2 | Total: 560.0 Tk | Delivered: false
+Order #101 | Robin | Chicken Biryani x2 | Total: 560.0 Tk | Delivered: false
 Order #102 | Rafi | Beef Burger x1 | Total: 350.0 Tk | Delivered: false
 Order #103 | Tasnim | Mango Lassi x3 | Total: 360.0 Tk | Delivered: false
 Order #102 delivered to Rafi.
@@ -181,7 +181,7 @@ Here is a program written **without** a class. It works, but it's exactly the me
 ```java
 public class Exercise5 {
     public static void main(String[] args) {
-        String name1 = "Nusrat";
+        String name1 = "Robin";
         String id1 = "261010159";
         int oop1 = 85, math1 = 78, physics1 = 92;
 
@@ -216,7 +216,7 @@ Rewrite it with a class:
 Expected output:
 
 ```
-Nusrat (261010159) | OOP 85, Math 78, Physics 92 | Average 85.0 | Grade A
+Robin (261010159) | OOP 85, Math 78, Physics 92 | Average 85.0 | Grade A
 Rafi (261010126) | OOP 62, Math 70, Physics 57 | Average 63.0 | Grade C
 Tasnim (261010171) | OOP 91, Math 88, Physics 94 | Average 91.0 | Grade A
 Arif (261010188) | OOP 45, Math 52, Physics 41 | Average 46.0 | Grade F

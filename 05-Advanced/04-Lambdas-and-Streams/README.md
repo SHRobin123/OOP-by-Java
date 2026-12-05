@@ -546,10 +546,10 @@ greeting.get()         : Assalamu Alaikum!
 
 === Example 2: Top Students ===
 Top 3:
-  Nusrat Jahan (CSE, 3.92)
   Rakib Hossain (BBA, 3.92)
+  Sabbir Hossain Robin (CSE, 3.92)
   Mehedi Hasan (EEE, 3.88)
-CSE students (A-Z) : [Farhana Akter, Nusrat Jahan, Sadia Islam]
+CSE students (A-Z) : [Farhana Akter, Sabbir Hossain Robin, Sadia Islam]
 CSE average CGPA   : 3.62
 Dean's list (3.75+): 4
 Anyone with 4.00?  : false
@@ -559,9 +559,9 @@ EEE students       : Tanvir Hasan, Mehedi Hasan
 === Example 3: Post Statistics ===
 Total likes      : 610
 Average likes    : 122.0
-Most liked       : nusrat.codes: "Finished my first Java project!" (240 likes, 18 shares)
+Most liked       : robin.codes: "Finished my first Java project!" (240 likes, 18 shares)
 Viral (100+)     : [Finished my first Java project!, Lambdas explained in 1 minute]
-Authors          : [nusrat.codes, rahim_dev, tanvir99]
+Authors          : [rahim_dev, robin.codes, tanvir99]
 Best engagement  : Lambdas explained in 1 minute
 
 === Example 4: Method References ===
@@ -580,13 +580,13 @@ Owner of AC-102  : Karim
 Owner of AC-999  : No such account
 ```
 
-**Why is Nusrat before Rakib?** Both have 3.92. `.reversed()` puts the highest CGPA first, and `.thenComparing(Student::getName)` breaks the tie alphabetically.
+**Why is Rakib before Robin?** Both have 3.92. `.reversed()` puts the highest CGPA first, and `.thenComparing(Student::getName)` breaks the tie alphabetically: "Rakib Hossain" starts with R, "Sabbir Hossain Robin" with S.
 
-**Why is "most liked" different from "best engagement"?** Nusrat's post has more likes (240), but Tanvir's has many more shares: 180 + 2 × 50 = 280 beats 240 + 2 × 18 = 276.
+**Why is "most liked" different from "best engagement"?** Robin's post has more likes (240), but Tanvir's has many more shares: 180 + 2 × 50 = 280 beats 240 + 2 × 18 = 276.
 
 **Where did Jabbar go?** His balance was 0, so `removeIf` deleted his account before the interest and sorting steps.
 
-> **বাংলায়:** Nusrat আর Rakib দুজনেরই CGPA 3.92; `.reversed()` বেশি CGPA আগে আনে, আর সমান হলে `.thenComparing(Student::getName)` নামের বর্ণানুক্রমে ঠিক করে, তাই Nusrat আগে। "সবচেয়ে বেশি লাইক" আর "সেরা engagement" আলাদা, কারণ Nusrat-এর পোস্টে লাইক বেশি (240) হলেও Tanvir-এর পোস্ট অনেক বেশি share হয়েছে: 180 + 2 × 50 = 280, যা 240 + 2 × 18 = 276-এর চেয়ে বেশি। আর Jabbar-এর ব্যালেন্স ছিল 0, তাই interest আর sort-এর আগেই `removeIf` তার অ্যাকাউন্ট মুছে দিয়েছে।
+> **বাংলায়:** Rakib আর Robin দুজনেরই CGPA 3.92; `.reversed()` বেশি CGPA আগে আনে, আর সমান হলে `.thenComparing(Student::getName)` নামের বর্ণানুক্রমে ঠিক করে। "Rakib Hossain" শুরু হয় R দিয়ে আর "Sabbir Hossain Robin" S দিয়ে, তাই Rakib আগে। "সবচেয়ে বেশি লাইক" আর "সেরা engagement" আলাদা, কারণ Robin-এর পোস্টে লাইক বেশি (240) হলেও Tanvir-এর পোস্ট অনেক বেশি share হয়েছে: 180 + 2 × 50 = 280, যা 240 + 2 × 18 = 276-এর চেয়ে বেশি। আর Jabbar-এর ব্যালেন্স ছিল 0, তাই interest আর sort-এর আগেই `removeIf` তার অ্যাকাউন্ট মুছে দিয়েছে।
 
 ---
 

@@ -38,7 +38,7 @@ public interface Subject {
  *  Nothing! It only promises subscribe(), unsubscribe() and
  *  notifyObservers(). ContentCreator implements them, and its
  *  notifyObservers() is what makes the observers' lines appear, e.g.:
- *       [Notification to Nusrat] Rafi Codes posted: Factory pattern with real examples
+ *       [Notification to Robin] Rafi Codes posted: Factory pattern with real examples
  *
  * =====================================================================
  *  IMPORTANT NOTES

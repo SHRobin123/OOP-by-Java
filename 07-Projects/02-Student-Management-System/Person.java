@@ -99,9 +99,9 @@ public abstract class Person {
  *  person.getRole() runs Student's version (polymorphism):
  *     person.getRole() -> Student
  *  Printing  person  runs Student's toString(), NOT Person's:
- *     Person variable, Student object -> 261010160  Rahim Uddin       CSE    0.0 cr  CGPA 0.00
+ *     Person variable, Student object -> 261010160  Rahim Uddin             CSE    0.0 cr  CGPA 0.00
  *  validateEmail() (through setEmail) refuses a bad address, section 10:
- *     [ERROR] Invalid e-mail address: nusrat.example.com
+ *     [ERROR] Invalid e-mail address: robin.example.com
  *
  * =====================================================================
  *  IMPORTANT NOTES
@@ -119,7 +119,7 @@ public abstract class Person {
  *     বাংলায়: abstract ক্লাসের অবজেক্ট বানানো যায় না।
  *
  *  3. Through a Person variable you can call only Person's methods.
- *     Person p = nusrat; p.getStudentId();  gives:
+ *     Person p = robin; p.getStudentId();   gives:
  *         error: cannot find symbol
  *           symbol:   method getStudentId()
  *           location: variable p of type Person

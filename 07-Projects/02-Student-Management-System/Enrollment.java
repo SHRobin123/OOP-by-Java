@@ -79,7 +79,7 @@ public class Enrollment {
  *
  *  Enrollment prints NOTHING itself. Its toString() gives one
  *  transcript row; Student.getTranscript() collects them, and Main
- *  prints Nusrat's rows (section 5):
+ *  prints Robin's rows (section 5):
  *     CSE101  Structured Programming         3.0     85  A+  4.00
  *     CSE102  Structured Programming Lab     1.5     92  A+  4.00
  *     MAT101  Differential Calculus          3.0     78  A   3.75

@@ -22,7 +22,7 @@ public class Main {
         // STEP 2: A SavingsAccount
         // Watch the order: the PARENT constructor runs first (because of super(...)),
         // then the child constructor finishes.
-        SavingsAccount savings = new SavingsAccount("SA-2001", "Nusrat Jahan", 10000, 4.0);
+        SavingsAccount savings = new SavingsAccount("SA-2001", "Sabbir Hossain Robin", 10000, 4.0);
 
         // STEP 3: A CurrentAccount: a second child of the same parent
         CurrentAccount current = new CurrentAccount("CA-3001", "Karim Traders", 50000, "Karim Traders Ltd.");
@@ -71,7 +71,7 @@ public class Main {
  *
  *     === Creating accounts ===
  *       [Account constructor] AC-1001 created for Rahim Uddin
- *       [Account constructor] SA-2001 created for Nusrat Jahan
+ *       [Account constructor] SA-2001 created for Sabbir Hossain Robin
  *       [SavingsAccount constructor] interest rate 4.0%
  *       [Account constructor] CA-3001 created for Karim Traders
  *       [CurrentAccount constructor] business: Karim Traders Ltd.
@@ -79,7 +79,7 @@ public class Main {
  *     === Inherited methods ===
  *     SA-2001: deposited 2000.0, balance 12000.0
  *     CA-3001: deposited 15000.0, balance 65000.0
- *     Savings holder: Nusrat Jahan
+ *     Savings holder: Sabbir Hossain Robin
  *
  *     === Child-only methods ===
  *     SA-2001: interest 480.0 added, balance 12480.0
@@ -96,7 +96,7 @@ public class Main {
  *     Balance      : 200.0
  *     ---
  *     Account No.  : SA-2001
- *     Holder       : Nusrat Jahan
+ *     Holder       : Sabbir Hossain Robin
  *     Balance      : 10480.0
  *     Interest rate: 4.0%
  *     ---

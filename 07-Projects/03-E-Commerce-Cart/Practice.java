@@ -444,7 +444,7 @@ public class Practice {
  *     9. My orders      0. Exit
  *     Choose an option: 9
  *
- *     ORD-1001  Rahim Uddin     2 items  Tk   5,050.00  PAID
+ *     ORD-1001  Rahim Uddin             2 items  Tk   5,050.00  PAID
  *     Total spent: Tk 5,050.00
  *
  *     ----- Menu (cart: 0 items) -----

@@ -88,8 +88,8 @@ public class Student {
  *  OUTPUT that THIS class produces (when  java Main.java  runs)
  * =====================================================================
  *
- *  new Student("Nusrat Jahan", "261010159", "EEE", 3.85)  prints:
- *       [4-parameter constructor] all fields set for Nusrat Jahan
+ *  new Student("Sabbir Hossain Robin", "261010159", "EEE", 3.85)  prints:
+ *       [4-parameter constructor] all fields set for Sabbir Hossain Robin
  *
  *  new Student("Rahim Uddin", "261010160")  prints:
  *       [4-parameter constructor] all fields set for Rahim Uddin

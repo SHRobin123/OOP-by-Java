@@ -60,7 +60,7 @@ public class Post {
  * =====================================================================
  *
  *  Post prints NOTHING itself. Only ONE line uses its toString():
- *     Most liked       : nusrat.codes: "Finished my first Java project!" (240 likes, 18 shares)
+ *     Most liked       : robin.codes: "Finished my first Java project!" (240 likes, 18 shares)
  *
  *  The other lines use the getters through method references:
  *  getLikes() (Post::getLikes) for the sum, the average and the filter:
@@ -70,7 +70,7 @@ public class Post {
  *     Viral (100+)     : [Finished my first Java project!, Lambdas explained in 1 minute]
  *     Best engagement  : Lambdas explained in 1 minute
  *  getAuthor() (Post::getAuthor) for the author list:
- *     Authors          : [nusrat.codes, rahim_dev, tanvir99]
+ *     Authors          : [rahim_dev, robin.codes, tanvir99]
  *  getShares() is used only inside the engagement score, so no shares
  *  number is printed on its own.
  *

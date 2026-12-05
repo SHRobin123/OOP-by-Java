@@ -90,7 +90,7 @@ public class Account {
  *
  *  The constructor prints once for EVERY account, child accounts too:
  *       [Account constructor] AC-1001 created for Rahim Uddin
- *       [Account constructor] SA-2001 created for Nusrat Jahan
+ *       [Account constructor] SA-2001 created for Sabbir Hossain Robin
  *       [Account constructor] CA-3001 created for Karim Traders
  *
  *  deposit() (inherited by savings and current) prints:
@@ -108,8 +108,8 @@ public class Account {
  *     Holder       : Rahim Uddin
  *     Balance      : 200.0
  *
- *  getHolderName() prints nothing; it returns "Nusrat Jahan", and Main
- *  prints "Savings holder: Nusrat Jahan".
+ *  getHolderName() prints nothing; it returns "Sabbir Hossain Robin", and Main
+ *  prints "Savings holder: Sabbir Hossain Robin".
  *
  * =====================================================================
  *  IMPORTANT NOTES

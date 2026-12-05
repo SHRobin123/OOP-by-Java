@@ -21,7 +21,7 @@
 Imagine you're writing software for your university's student office. For one student you need a name, an ID, a department and a CGPA. With what you know so far, that's four variables:
 
 ```java
-String student1Name = "Nusrat Jahan";
+String student1Name = "Sabbir Hossain Robin";
 String student1Id = "261010159";
 String student1Department = "CSE";
 double student1Cgpa = 3.85;
@@ -34,13 +34,13 @@ Now do the same for 100 students: **400 loose variables**. And the problems don'
 - Adding one new piece of data (say, a phone number) means adding 100 more variables.
 - The actions (print a student, check a scholarship) live far away from the data they use.
 
-Arrays help a little (`String[] names; double[] cgpas;`), but then you must keep several arrays in exactly the same order forever. Sort one and forget the others, and Nusrat suddenly has Rafi's CGPA.
+Arrays help a little (`String[] names; double[] cgpas;`), but then you must keep several arrays in exactly the same order forever. Sort one and forget the others, and Robin suddenly has Rafi's CGPA.
 
 A **class** solves this. It lets you create your own type, `Student`, that keeps the **data** (name, ID, department, CGPA) and the **behaviour** (show info, check scholarship) together in one place. Then one student is one value of type `Student`, and 100 students are 100 `Student` objects.
 
 > **বাংলায়:** ধরো, তুমি তোমার ইউনিভার্সিটির স্টুডেন্ট অফিসের জন্য একটি সফটওয়্যার বানাচ্ছ। একজন স্টুডেন্টের জন্য লাগবে নাম, আইডি, ডিপার্টমেন্ট আর CGPA, অর্থাৎ চারটি ভেরিয়েবল। ১০০ জন স্টুডেন্ট হলে লাগবে **৪০০টি আলাদা ভেরিয়েবল**! সমস্যা এখানেই শেষ না। `student1Name` আর `student1Cgpa` যে একই স্টুডেন্টের, জাভা তা জানে না; শুধু তুমি জানো। প্রত্যেক স্টুডেন্টের তথ্য প্রিন্ট করতে একই `println` লাইনগুলো বারবার কপি করতে হয়। নতুন একটি তথ্য (যেমন ফোন নম্বর) যোগ করতে চাইলে আরও ১০০টি ভেরিয়েবল লাগে। আর ডেটা থাকে এক জায়গায়, কাজগুলো (তথ্য দেখানো, স্কলারশিপ চেক করা) থাকে আরেক জায়গায়।
 >
-> Array দিয়ে কিছুটা সামলানো যায়, কিন্তু তখন কয়েকটি array সবসময় হুবহু একই ক্রমে রাখতে হয়। একটা sort করে বাকিগুলোর কথা ভুলে গেলেই Nusrat-এর পাশে চলে আসবে Rafi-র CGPA। **ক্লাস** এই সমস্যার সমাধান। ক্লাস দিয়ে তুমি নিজের একটি টাইপ বানাতে পারো, যেমন `Student`, যেখানে **ডেটা** (নাম, আইডি, ডিপার্টমেন্ট, CGPA) আর **আচরণ** (তথ্য দেখানো, স্কলারশিপ চেক করা) এক জায়গায় একসাথে থাকে। তখন একজন স্টুডেন্ট মানে একটি `Student` অবজেক্ট, আর ১০০ জন মানে ১০০টি `Student` অবজেক্ট।
+> Array দিয়ে কিছুটা সামলানো যায়, কিন্তু তখন কয়েকটি array সবসময় হুবহু একই ক্রমে রাখতে হয়। একটা sort করে বাকিগুলোর কথা ভুলে গেলেই Robin-এর পাশে চলে আসবে Rafi-র CGPA। **ক্লাস** এই সমস্যার সমাধান। ক্লাস দিয়ে তুমি নিজের একটি টাইপ বানাতে পারো, যেমন `Student`, যেখানে **ডেটা** (নাম, আইডি, ডিপার্টমেন্ট, CGPA) আর **আচরণ** (তথ্য দেখানো, স্কলারশিপ চেক করা) এক জায়গায় একসাথে থাকে। তখন একজন স্টুডেন্ট মানে একটি `Student` অবজেক্ট, আর ১০০ জন মানে ১০০টি `Student` অবজেক্ট।
 
 ---
 
@@ -78,7 +78,7 @@ A class is also a **new data type** that you create yourself. Java already has t
 
 ```java
 int age = 20;                    // a built-in type
-String name = "Nusrat";          // a type from Java's library
+String name = "Robin";           // a type from Java's library
 Student s1 = new Student(...);   // YOUR OWN type
 ```
 
@@ -179,7 +179,7 @@ This is exactly how you work in class (`Car.java` + `BasicClass.java`):
 // Main.java
 public class Main {
     public static void main(String[] args) {
-        Student s1 = new Student("Nusrat Jahan", 3.85);
+        Student s1 = new Student("Sabbir Hossain Robin", 3.85);
         s1.showInfo();
     }
 }
@@ -198,10 +198,10 @@ When you run `java Main.java`, Java sees that `Main` uses `Student`, finds `Stud
 Once the class exists, `new` builds objects from it, and the **dot** (`.`) lets you use an object's fields and methods:
 
 ```java
-Student nusrat = new Student("Nusrat Jahan", 3.85);   // build one student
-Student rafi = new Student("Rafi Ahmed", 3.40);       // build another one
+Student robin = new Student("Sabbir Hossain Robin", 3.85);   // build one student
+Student rafi = new Student("Rafi Ahmed", 3.40);              // build another one
 
-nusrat.showInfo();      // Nusrat Jahan has CGPA 3.85
+robin.showInfo();       // Sabbir Hossain Robin has CGPA 3.85
 rafi.showInfo();        // Rafi Ahmed has CGPA 3.4
 ```
 
@@ -264,9 +264,9 @@ void showInfo() {
 }
 ```
 
-A **method**. `void` means it doesn't give back a value; it just does something (here, it prints). Inside the class it uses `name`, `id` … directly, with no dot. *Whose* name? **The student the method was called on**: `nusrat.showInfo()` prints Nusrat's data, `rafi.showInfo()` prints Rafi's.
+A **method**. `void` means it doesn't give back a value; it just does something (here, it prints). Inside the class it uses `name`, `id` … directly, with no dot. *Whose* name? **The student the method was called on**: `robin.showInfo()` prints Robin's data, `rafi.showInfo()` prints Rafi's.
 
-> **বাংলায়:** এটা একটি **method**। `void` মানে এটি কোনো মান ফেরত দেয় না, শুধু একটা কাজ করে (এখানে প্রিন্ট করে)। ক্লাসের ভেতরে এটি `name`, `id` … সরাসরি ব্যবহার করে, কোনো ডট লাগে না। কিন্তু *কার* নাম? **যে স্টুডেন্টের ওপর মেথডটি call করা হয়েছে, তার।** `nusrat.showInfo()` দেখাবে Nusrat-এর তথ্য, `rafi.showInfo()` দেখাবে Rafi-র।
+> **বাংলায়:** এটা একটি **method**। `void` মানে এটি কোনো মান ফেরত দেয় না, শুধু একটা কাজ করে (এখানে প্রিন্ট করে)। ক্লাসের ভেতরে এটি `name`, `id` … সরাসরি ব্যবহার করে, কোনো ডট লাগে না। কিন্তু *কার* নাম? **যে স্টুডেন্টের ওপর মেথডটি call করা হয়েছে, তার।** `robin.showInfo()` দেখাবে Robin-এর তথ্য, `rafi.showInfo()` দেখাবে Rafi-র।
 
 ---
 
@@ -301,27 +301,27 @@ The **Main class**: the class that holds the `main` method, where the program st
 ---
 
 ```java
-Student nusrat = new Student("Nusrat Jahan", "261010159", "CSE", 3.85);
+Student robin = new Student("Sabbir Hossain Robin", "261010159", "CSE", 3.85);
 ```
 
 **The most important line in this lesson.** Read it in three pieces:
 
 - `new Student(...)` builds a new student object. The constructor puts the four values into its fields, **in the same order** as the constructor's parameters: name, ID, department, CGPA.
-- `Student nusrat` declares a variable named `nusrat` whose **type is `Student`**: our own class, used exactly like `int` or `String`.
-- `=` stores the new student in `nusrat`, so we can use it later. (What exactly is stored? That's in 02-Object.)
+- `Student robin` declares a variable named `robin` whose **type is `Student`**: our own class, used exactly like `int` or `String`.
+- `=` stores the new student in `robin`, so we can use it later. (What exactly is stored? That's in 02-Object.)
 
-> **বাংলায়:** **এই লাইনটাই আজকের মূল বিষয়।** তিন ভাগে পড়ো। `new Student(...)` একটি নতুন স্টুডেন্ট অবজেক্ট বানায়; constructor চারটি মান তার field-এ রেখে দেয়, **constructor-এর parameter-এর ক্রম অনুযায়ী**: নাম, আইডি, ডিপার্টমেন্ট, CGPA। `Student nusrat` মানে `nusrat` নামে একটি ভেরিয়েবল, যার **টাইপ হলো `Student`**: আমাদের নিজের ক্লাস, ঠিক `int` বা `String`-এর মতো করে ব্যবহার হচ্ছে। আর `=` নতুন স্টুডেন্টটিকে `nusrat`-এ রেখে দেয়, যাতে পরে ব্যবহার করা যায়। (ঠিক কী রাখা হয়, সেটা 02-Object-এ দেখবে।)
+> **বাংলায়:** **এই লাইনটাই আজকের মূল বিষয়।** তিন ভাগে পড়ো। `new Student(...)` একটি নতুন স্টুডেন্ট অবজেক্ট বানায়; constructor চারটি মান তার field-এ রেখে দেয়, **constructor-এর parameter-এর ক্রম অনুযায়ী**: নাম, আইডি, ডিপার্টমেন্ট, CGPA। `Student robin` মানে `robin` নামে একটি ভেরিয়েবল, যার **টাইপ হলো `Student`**: আমাদের নিজের ক্লাস, ঠিক `int` বা `String`-এর মতো করে ব্যবহার হচ্ছে। আর `=` নতুন স্টুডেন্টটিকে `robin`-এ রেখে দেয়, যাতে পরে ব্যবহার করা যায়। (ঠিক কী রাখা হয়, সেটা 02-Object-এ দেখবে।)
 
 ---
 
 ```java
-nusrat.showInfo();
+robin.showInfo();
 rafi.showInfo();
 ```
 
-The dot means "this object's …". `nusrat.showInfo()` reads as "Nusrat, show your info". Same method, two different outputs.
+The dot means "this object's …". `robin.showInfo()` reads as "Robin, show your info". Same method, two different outputs.
 
-> **বাংলায়:** ডট মানে "এই অবজেক্টের …"। `nusrat.showInfo()` পড়বে এভাবে: "Nusrat, তোমার তথ্য দেখাও।" মেথড একটাই, কিন্তু আউটপুট দুই রকম।
+> **বাংলায়:** ডট মানে "এই অবজেক্টের …"। `robin.showInfo()` পড়বে এভাবে: "Robin, তোমার তথ্য দেখাও।" মেথড একটাই, কিন্তু আউটপুট দুই রকম।
 
 ---
 
@@ -329,9 +329,9 @@ The dot means "this object's …". `nusrat.showInfo()` reads as "Nusrat, show yo
 rafi.cgpa = 3.80;
 ```
 
-Changes **one field of one object**. Rafi's CGPA becomes 3.8; Nusrat's stays 3.85. This is what "each object has its own data" means.
+Changes **one field of one object**. Rafi's CGPA becomes 3.8; Robin's stays 3.85. This is what "each object has its own data" means.
 
-> **বাংলায়:** এখানে **একটি অবজেক্টের একটি field** বদলানো হচ্ছে। Rafi-র CGPA হয়ে যায় 3.8, কিন্তু Nusrat-এর থাকে 3.85-ই। "প্রতিটি অবজেক্টের নিজস্ব ডেটা" কথাটির মানে এটাই।
+> **বাংলায়:** এখানে **একটি অবজেক্টের একটি field** বদলানো হচ্ছে। Rafi-র CGPA হয়ে যায় 3.8, কিন্তু Robin-এর থাকে 3.85-ই। "প্রতিটি অবজেক্টের নিজস্ব ডেটা" কথাটির মানে এটাই।
 
 ---
 
@@ -339,7 +339,7 @@ Changes **one field of one object**. Rafi's CGPA becomes 3.8; Nusrat's stays 3.8
 
 ```
 === Student 1 ===
-Name       : Nusrat Jahan
+Name       : Sabbir Hossain Robin
 ID         : 261010159
 Department : CSE
 CGPA       : 3.85
@@ -351,14 +351,14 @@ Department : CSE
 CGPA       : 3.4
 
 === What they do ===
-Nusrat Jahan is studying Java OOP.
+Sabbir Hossain Robin is studying Java OOP.
 Rafi Ahmed is studying Java OOP.
-Nusrat Jahan gets a merit scholarship.
+Sabbir Hossain Robin gets a merit scholarship.
 Rafi Ahmed needs a CGPA of 3.75 for a scholarship.
 
 === After Rafi's new result ===
 Rafi Ahmed gets a merit scholarship.
-Nusrat's CGPA is still 3.85
+Robin's CGPA is still 3.85
 ```
 
 **Why `3.4` and not `3.40`?** `cgpa` is a `double`, and Java drops trailing zeros when it prints a `double` (you saw `1200.50` print as `1200.5` in 01-Variables). The same thing happens to `3.80`, which is stored as `3.8`.
@@ -378,18 +378,18 @@ These are the **real** messages Java prints.
 | 1 | File name and public class name differ: `public class student` inside `Student.java` | `class student is public, should be declared in a file named student.java` | Make them identical, capitals included: `public class Student` in `Student.java` |
 | 2 | Two public classes in one file | `class Course is public, should be declared in a file named Course.java` | Put each class in its own file |
 | 3 | Capital C in the keyword: `public Class Student {` | `class, interface, annotation type, enum, record, method or field expected` | Keywords are all lowercase: `class` |
-| 4 | Different capital letters when using the class: `student s = new student("Nusrat");` | `cannot find symbol … symbol: class student` | Use the exact name: `Student` |
+| 4 | Different capital letters when using the class: `student s = new student("Robin");` | `cannot find symbol … symbol: class student` | Use the exact name: `Student` |
 | 5 | A statement written directly in the class body, e.g. `System.out.println("Hello");` under the fields | `<identifier> expected` | Statements belong inside a method (or a constructor) |
-| 6 | A return type on the constructor: `void Student(String n) { … }` | When you call `new Student("Nusrat")`: `constructor Student in class Student cannot be applied to given types;` | A constructor has **no** return type, not even `void` |
+| 6 | A return type on the constructor: `void Student(String n) { … }` | When you call `new Student("Robin")`: `constructor Student in class Student cannot be applied to given types;` | A constructor has **no** return type, not even `void` |
 | 7 | One `}` too many, so the class closes early | `class, interface, annotation type, enum, record, method or field expected` | Count your braces; use VS Code's **Format Document** so the indentation shows where each block ends |
 | 8 | Running the model class: `java Student.java` | `error: can't find main(String[]) or main() method in class: Student` | Run the Main class: `java Main.java` |
 | 9 | Copying NetBeans' `package basicclass;` line into these folders | `error: end of path to source file does not match its package name basicclass: Main.java` | Delete the `package` line |
 
-**Why mistake 6 is sneaky:** with `void` in front, `Student(...)` is no longer a constructor; it's an ordinary method that happens to have the class's name. The class then has no constructor that takes a name, so `new Student("Nusrat")` fails.
+**Why mistake 6 is sneaky:** with `void` in front, `Student(...)` is no longer a constructor; it's an ordinary method that happens to have the class's name. The class then has no constructor that takes a name, so `new Student("Robin")` fails.
 
 > **বাংলায়:** সবচেয়ে বেশি যে ভুলগুলো হয়: ফাইলের নাম আর public ক্লাসের নাম না মেলা (বড়-ছোট হাতের অক্ষরসহ মিলতে হবে); এক ফাইলে দুটি public ক্লাস রাখা; `class`-এর বদলে `Class` লেখা; ক্লাস ব্যবহারের সময় নামের বানানে বা বড়-ছোট অক্ষরে গরমিল; মেথডের বাইরে, সরাসরি ক্লাসের বডিতে স্টেটমেন্ট লেখা; constructor-এর সামনে `void` লেখা; একটা `}` বেশি দিয়ে ক্লাস আগেই বন্ধ করে ফেলা; `main` ছাড়া model class রান করার চেষ্টা; আর NetBeans থেকে `package` লাইন কপি করে আনা।
 >
-> ৬ নম্বর ভুলটা সবচেয়ে চালাক: সামনে `void` বসালে `Student(...)` আর constructor থাকে না, ক্লাসের নামে একটা সাধারণ মেথড হয়ে যায়। তখন নাম নেয় এমন কোনো constructor ক্লাসে থাকে না, তাই `new Student("Nusrat")` কাজ করে না।
+> ৬ নম্বর ভুলটা সবচেয়ে চালাক: সামনে `void` বসালে `Student(...)` আর constructor থাকে না, ক্লাসের নামে একটা সাধারণ মেথড হয়ে যায়। তখন নাম নেয় এমন কোনো constructor ক্লাসে থাকে না, তাই `new Student("Robin")` কাজ করে না।
 
 ---
 
@@ -402,12 +402,12 @@ These are the **real** messages Java prints.
 | What it is | A blueprint / template | A real thing built from the blueprint |
 | How many | Written once | As many as you need |
 | Created with | The `class` keyword | The `new` keyword |
-| Data | *Describes* the fields (`String name;`) | *Holds* actual values (`name` is `"Nusrat Jahan"`) |
-| Example | `Student` | `nusrat`, `rafi` |
+| Data | *Describes* the fields (`String name;`) | *Holds* actual values (`name` is `"Sabbir Hossain Robin"`) |
+| Example | `Student` | `robin`, `rafi` |
 
 The full comparison (with memory) is in 02-Object.
 
-> **বাংলায়:** ক্লাস হলো নকশা, একবার লেখা হয়, `class` keyword দিয়ে; এটি শুধু বলে কী কী field থাকবে। অবজেক্ট হলো সেই নকশা থেকে বানানো আসল জিনিস, যত খুশি বানানো যায়, `new` দিয়ে; এর field-এ আসল মান থাকে (যেমন `name`-এ `"Nusrat Jahan"`)। মেমরিসহ পূর্ণ তুলনা 02-Object-এ।
+> **বাংলায়:** ক্লাস হলো নকশা, একবার লেখা হয়, `class` keyword দিয়ে; এটি শুধু বলে কী কী field থাকবে। অবজেক্ট হলো সেই নকশা থেকে বানানো আসল জিনিস, যত খুশি বানানো যায়, `new` দিয়ে; এর field-এ আসল মান থাকে (যেমন `name`-এ `"Sabbir Hossain Robin"`)। মেমরিসহ পূর্ণ তুলনা 02-Object-এ।
 
 ### Constructor vs Method
 
@@ -477,12 +477,12 @@ This leaves `.class` files in the folder; you can delete them afterwards.
 
 Every OOP topic from here on builds on this one:
 
-- **02-Object:** what `new` really does, what a variable like `nusrat` actually stores, what happens in memory, `null`, and the Main class in detail.
+- **02-Object:** what `new` really does, what a variable like `robin` actually stores, what happens in memory, `null`, and the Main class in detail.
 - **03-Attributes:** fields in depth: default values, instance vs local variables, and a first look at `static`.
 - **04-Methods** and **05-Constructors:** the other two parts of the class anatomy.
 - **03-Four-Pillars / 01-Encapsulation:** right now anyone can write `rafi.cgpa = 4.0;` from any class. Your fields have no access modifier, just like your class code. In Encapsulation you'll make them `private` and control changes with getters and setters.
 
-> **বাংলায়:** সামনের সব OOP টপিক এই টপিকের ওপর দাঁড়িয়ে। **02-Object**-এ শিখবে `new` আসলে কী করে, `nusrat`-এর মতো ভেরিয়েবলে আসলে কী জমা থাকে, মেমরিতে কী ঘটে, `null` কী, আর Main class বিস্তারিত। **03-Attributes**-এ field নিয়ে গভীরে: default value, instance বনাম local variable, আর `static`-এর প্রথম পরিচয়। **04-Methods** আর **05-Constructors**-এ ক্লাসের বাকি দুটি অংশ। আর **Encapsulation**-এ: এখন যেকোনো ক্লাস থেকে `rafi.cgpa = 4.0;` লিখে ফেলা যায়, কারণ তোমার field-গুলোর সামনে কোনো access modifier নেই (ক্লাসের কোডের মতোই)। সেখানে field-গুলো `private` করে getter আর setter দিয়ে পরিবর্তন নিয়ন্ত্রণ করতে শিখবে।
+> **বাংলায়:** সামনের সব OOP টপিক এই টপিকের ওপর দাঁড়িয়ে। **02-Object**-এ শিখবে `new` আসলে কী করে, `robin`-এর মতো ভেরিয়েবলে আসলে কী জমা থাকে, মেমরিতে কী ঘটে, `null` কী, আর Main class বিস্তারিত। **03-Attributes**-এ field নিয়ে গভীরে: default value, instance বনাম local variable, আর `static`-এর প্রথম পরিচয়। **04-Methods** আর **05-Constructors**-এ ক্লাসের বাকি দুটি অংশ। আর **Encapsulation**-এ: এখন যেকোনো ক্লাস থেকে `rafi.cgpa = 4.0;` লিখে ফেলা যায়, কারণ তোমার field-গুলোর সামনে কোনো access modifier নেই (ক্লাসের কোডের মতোই)। সেখানে field-গুলো `private` করে getter আর setter দিয়ে পরিবর্তন নিয়ন্ত্রণ করতে শিখবে।
 
 ---
 

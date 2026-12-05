@@ -19,7 +19,7 @@ public class Main {
         // STEP 1: The parameterized constructor
         // A complete, valid student in ONE line. (In 04-Methods this took four lines.)
         System.out.println("=== STEP 1: new Student(name, id, department, cgpa) ===");
-        Student nusrat = new Student("Nusrat Jahan", "261010159", "EEE", 3.85);
+        Student robin = new Student("Sabbir Hossain Robin", "261010159", "EEE", 3.85);
 
         // STEP 2: The 2-parameter constructor
         // It chains to the 4-parameter constructor with this(...).
@@ -36,7 +36,7 @@ public class Main {
         // STEP 4: Every object is ready to use immediately
         System.out.println();
         System.out.println("=== STEP 4: The three students ===");
-        nusrat.showInfo();
+        robin.showInfo();
         System.out.println();
         rahim.showInfo();
         System.out.println();
@@ -58,7 +58,7 @@ public class Main {
  * =====================================================================
  *
  *     === STEP 1: new Student(name, id, department, cgpa) ===
- *       [4-parameter constructor] all fields set for Nusrat Jahan
+ *       [4-parameter constructor] all fields set for Sabbir Hossain Robin
  *
  *     === STEP 2: new Student(name, id) ===
  *       [4-parameter constructor] all fields set for Rahim Uddin
@@ -70,7 +70,7 @@ public class Main {
  *       [no-arg constructor] placeholder record created
  *
  *     === STEP 4: The three students ===
- *     Name       : Nusrat Jahan
+ *     Name       : Sabbir Hossain Robin
  *     ID         : 261010159
  *     Department : EEE
  *     CGPA       : 3.85
@@ -124,12 +124,12 @@ public class Main {
  *     ক্রম no-arg -> 2 -> 4, কিন্তু মেসেজ আসে উল্টো ক্রমে:
  *     4 -> 2 -> no-arg।
  *
- *  4. Where the values come from: Nusrat gave all four values (EEE,
+ *  4. Where the values come from: Robin gave all four values (EEE,
  *     3.85). Rahim gave only name and ID, so the 2-parameter
  *     constructor added "CSE" and 0.0. The placeholder got "Unknown"
  *     and "000000000" from the no-arg one, then "CSE" and 0.0. The ID
  *     keeps its zeros because it is a String; an int would drop them.
- *     বাংলায়: Nusrat চারটা মানই দিয়েছে। Rahim শুধু নাম আর ID দিয়েছে,
+ *     বাংলায়: Robin চারটা মানই দিয়েছে। Rahim শুধু নাম আর ID দিয়েছে,
  *     তাই "CSE" আর 0.0 এসেছে 2-parameter কনস্ট্রাক্টর থেকে। ID
  *     "000000000" String, তাই শূন্যগুলো থাকে; int হলে মুছে যেত।
  *

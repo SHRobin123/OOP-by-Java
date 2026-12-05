@@ -24,22 +24,22 @@ Your university gives every student a locker that can hold **one item**.
    - `take()`: returns the item **and empties the locker** (sets `item` to `null`);
    - `isEmpty()`: `true` when `item` is `null`;
    - `getOwner()`.
-2. In `Exercise1.java`, create a `Locker<String>` for Nusrat holding `"Java: The Complete Reference"` and a `Locker<Double>` for Rahim holding `2500.0`.
+2. In `Exercise1.java`, create a `Locker<String>` for Robin holding `"Java: The Complete Reference"` and a `Locker<Double>` for Rahim holding `2500.0`.
 3. Print whether each is empty, take both items out (no casts!), add 500 to Rahim's cash, and check again.
 4. Add a commented-out line that tries `bookLocker.store(100);` and, next to it, the compiler error it gives.
 
 Expected output:
 
 ```
-Nusrat's locker empty? false
+Robin's locker empty? false
 Rahim's locker empty?  false
-Nusrat took: Java: The Complete Reference
-Nusrat's locker empty? true
+Robin took: Java: The Complete Reference
+Robin's locker empty? true
 Rahim took: 2500.0 (after adding 500: 3000.0)
 Rahim's locker empty?  true
 ```
 
-> **বাংলায়:** তোমার বিশ্ববিদ্যালয় প্রত্যেক স্টুডেন্টকে একটা লকার দেয়, যেখানে **একটা জিনিস** রাখা যায়। `Locker.java` ফাইলে একটা generic ক্লাস `Locker<T>` লেখো: owner আর item field, owner-এর নাম নেয় এমন constructor, `store`, `take` (জিনিসটা ফেরত দেবে **আর লকার খালি করবে**), `isEmpty` আর `getOwner`। তারপর Nusrat-এর জন্য একটা `Locker<String>` (বই) আর Rahim-এর জন্য একটা `Locker<Double>` (টাকা) বানিয়ে ব্যবহার করো, cast ছাড়াই। শেষে কমেন্টে `bookLocker.store(100);` লিখে পাশে কম্পাইলার কী error দেয় সেটা লেখো।
+> **বাংলায়:** তোমার বিশ্ববিদ্যালয় প্রত্যেক স্টুডেন্টকে একটা লকার দেয়, যেখানে **একটা জিনিস** রাখা যায়। `Locker.java` ফাইলে একটা generic ক্লাস `Locker<T>` লেখো: owner আর item field, owner-এর নাম নেয় এমন constructor, `store`, `take` (জিনিসটা ফেরত দেবে **আর লকার খালি করবে**), `isEmpty` আর `getOwner`। তারপর Robin-এর জন্য একটা `Locker<String>` (বই) আর Rahim-এর জন্য একটা `Locker<Double>` (টাকা) বানিয়ে ব্যবহার করো, cast ছাড়াই। শেষে কমেন্টে `bookLocker.store(100);` লিখে পাশে কম্পাইলার কী error দেয় সেটা লেখো।
 
 ---
 
@@ -66,7 +66,7 @@ public class Exercise2 {
         names.add(25);                     // meant to add the name "Karim"
 
         String firstPrice = firstItem(prices);
-        Pair<String> student = new Pair<>("Nusrat", 3.85);
+        Pair<String> student = new Pair<>("Robin", 3.85);
 
         System.out.println("First price: " + firstPrice);
         System.out.println("First name : " + firstItem(names));
@@ -82,7 +82,7 @@ When it's fixed, it should print:
 First price: 450.0
 First name : Rahim
 Names      : [Rahim, Karim]
-Student    : Nusrat = 3.85
+Student    : Robin = 3.85
 ```
 
 **Tip:** one of the bugs only shows up after you've fixed the others.

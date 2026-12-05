@@ -17,13 +17,13 @@ public class Main {
         // STEP 1: Create three payment methods
         // Each class has signed the Payable contract in its own way.
         CreditCard rahimCard = new CreditCard("Rahim Uddin", "4321", 20000.0);
-        MobileWallet nusratWallet = new MobileWallet("01700-000111", 3000.0);
+        MobileWallet robinWallet = new MobileWallet("01700-000111", 3000.0);
         CashOnDelivery tanvirCash = new CashOnDelivery();
 
         // STEP 2: One array of the INTERFACE type holds all three
         // The checkout only knows "this is something Payable".
         // Java calls the right pay() for each object (polymorphism).
-        Payable[] methods = { rahimCard, nusratWallet, tanvirCash };
+        Payable[] methods = { rahimCard, robinWallet, tanvirCash };
 
         System.out.println("=== Order 1: three customers each pay 2500.0 Tk ===");
         for (int i = 0; i < methods.length; i++) {
@@ -36,10 +36,10 @@ public class Main {
 
         // STEP 3: The same call can give a different result
         System.out.println();
-        System.out.println("=== Order 2: Nusrat pays 1000.0 Tk ===");
-        System.out.println(nusratWallet.getMethodName() + ":");
-        if (nusratWallet.pay(1000.0)) {        // only 500.0 left: refused
-            nusratWallet.printReceipt(1000.0);
+        System.out.println("=== Order 2: Robin pays 1000.0 Tk ===");
+        System.out.println(robinWallet.getMethodName() + ":");
+        if (robinWallet.pay(1000.0)) {         // only 500.0 left: refused
+            robinWallet.printReceipt(1000.0);
         }
 
         // STEP 4: The interface's constant and static method
@@ -57,7 +57,7 @@ public class Main {
         // Adding tanvirCash here would be a compile error.
         System.out.println();
         System.out.println("=== Refunds (allowed within " + Refundable.REFUND_DAYS + " days) ===");
-        Refundable[] refundables = { rahimCard, nusratWallet };
+        Refundable[] refundables = { rahimCard, robinWallet };
         for (int i = 0; i < refundables.length; i++) {
             refundables[i].refund(500.0);
         }
@@ -93,7 +93,7 @@ public class Main {
  *       Order confirmed. The delivery person will collect 2500.0 Tk.
  *       Receipt: 2500.0 Tk, to be paid in cash at the door
  *
- *     === Order 2: Nusrat pays 1000.0 Tk ===
+ *     === Order 2: Robin pays 1000.0 Tk ===
  *     Mobile wallet 01700-000111:
  *       Refused: wallet balance is only 500.0 Tk.
  *

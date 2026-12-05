@@ -255,7 +255,7 @@ You can't create an object of an interface, but you **can** use an interface as 
 
 ```java
 Payable p = new CreditCard("Rahim Uddin", "4321", 20000.0);   // variable
-Payable[] methods = { rahimCard, nusratWallet, tanvirCash };   // array
+Payable[] methods = { rahimCard, robinWallet, tanvirCash };    // array
 
 public static void publishResult(Notifier notifier, String[] recipients) { … }   // parameter
 ```
@@ -403,7 +403,7 @@ public class CashOnDelivery implements Payable {
 ---
 
 ```java
-Payable[] methods = { rahimCard, nusratWallet, tanvirCash };
+Payable[] methods = { rahimCard, robinWallet, tanvirCash };
 ```
 
 **The most important line in this lesson.** One array of the **interface type** holds three objects of three different classes. The loop below doesn't know or care which class each one is.
@@ -436,7 +436,7 @@ The constant and the static method are used through the **interface name**, with
 ---
 
 ```java
-Refundable[] refundables = { rahimCard, nusratWallet };
+Refundable[] refundables = { rahimCard, robinWallet };
 ```
 
 The **same** `rahimCard` object that sat in the `Payable` array now sits in a `Refundable` array: one object, two "views". Putting `tanvirCash` here would be a compile error, because `CashOnDelivery` never signed `Refundable`.
@@ -482,7 +482,7 @@ Cash on delivery:
   Order confirmed. The delivery person will collect 2500.0 Tk.
   Receipt: 2500.0 Tk, to be paid in cash at the door
 
-=== Order 2: Nusrat pays 1000.0 Tk ===
+=== Order 2: Robin pays 1000.0 Tk ===
 Mobile wallet 01700-000111:
   Refused: wallet balance is only 500.0 Tk.
 
@@ -507,24 +507,24 @@ Credit card ****4321 belongs to Rahim Uddin
 
 **Why is the cash receipt worded differently?** The card and the wallet use the **default** `printReceipt()` from `Payable`; `CashOnDelivery` **overrides** it. The loop calls the same method on all three.
 
-**Why was Nusrat's second payment refused?** The wallet's own `pay()` checks its balance: after paying 2500.0 out of 3000.0, only 500.0 was left. The interface only promises that `pay()` *exists*; each class decides what it does.
+**Why was Robin's second payment refused?** The wallet's own `pay()` checks its balance: after paying 2500.0 out of 3000.0, only 500.0 was left. The interface only promises that `pay()` *exists*; each class decides what it does.
 
 > **বাংলায়:** **ক্যাশের রসিদের লেখা আলাদা কেন?** কার্ড আর ওয়ালেট `Payable`-এর **default** `printReceipt()` ব্যবহার করে, কিন্তু `CashOnDelivery` এটা **override** করেছে। loop কিন্তু তিনজনের ওপর একই method ডেকেছে।
 >
-> **নুসরাতের দ্বিতীয় পেমেন্ট কেন বাতিল হলো?** ওয়ালেটের নিজের `pay()` ব্যালেন্স যাচাই করে: 3000.0 থেকে 2500.0 দেওয়ার পর বাকি ছিল মাত্র 500.0। interface শুধু প্রতিশ্রুতি দেয় যে `pay()` *আছে*; সেটা আসলে কী করবে, তা প্রতিটি class নিজে ঠিক করে।
+> **রবিনের দ্বিতীয় পেমেন্ট কেন বাতিল হলো?** ওয়ালেটের নিজের `pay()` ব্যালেন্স যাচাই করে: 3000.0 থেকে 2500.0 দেওয়ার পর বাকি ছিল মাত্র 500.0। interface শুধু প্রতিশ্রুতি দেয় যে `pay()` *আছে*; সেটা আসলে কী করবে, তা প্রতিটি class নিজে ঠিক করে।
 
 ### `java Practice.java`
 
 ```
 === Example 1: Social Media Reactions ===
-Nusrat's photo shared to Messenger
-Nusrat's photo shared to WhatsApp
-Photo by Nusrat "Sunset at Cox's Bazar": 3 likes, 2 shares
+Robin's photo shared to Messenger
+Robin's photo shared to WhatsApp
+Photo by Robin "Sunset at Cox's Bazar": 3 likes, 2 shares
 Comment by Arif "Beautiful!": 2 likes
 
 === Example 2: Result Notifications ===
 Sending via Email to 2 students:
-  [Email] To: nusrat@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
+  [Email] To: robin@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
   [Email] To: arif@dsu.edu | Subject: Notice | CSE 2nd semester results are published.
 Sending via SMS to 3 students:
   [SMS] 01711-000001: CSE 2nd semester results are published.

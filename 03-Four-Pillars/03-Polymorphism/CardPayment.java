@@ -55,10 +55,10 @@ public class CardPayment extends Payment {
  *     [Card]  Rahim: 2000.0 Tk charged to card ****4821 (bank fee 30.0 Tk)
  *
  *  Part 3, processPayment(payments[0], 1200.0)  prints:
- *     [Card]  Nusrat: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
+ *     [Card]  Robin: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
  *
  *  Part 5, card.getLastFourDigits() returns "1234", and Main prints:
- *     Card on file for Nusrat: ****1234
+ *     Card on file for Robin: ****1234
  *
  * =====================================================================
  *  IMPORTANT NOTES

@@ -54,7 +54,7 @@ public class Exercise1 {
     public static void main(String[] args) {
 
         // A locker for a book (String) and a locker for cash (Double)
-        Locker<String> bookLocker = new Locker<>("Nusrat");
+        Locker<String> bookLocker = new Locker<>("Robin");
         Locker<Double> cashLocker = new Locker<>("Rahim");
 
         bookLocker.store("Java: The Complete Reference");
@@ -81,10 +81,10 @@ public class Exercise1 {
 **Output**
 
 ```
-Nusrat's locker empty? false
+Robin's locker empty? false
 Rahim's locker empty?  false
-Nusrat took: Java: The Complete Reference
-Nusrat's locker empty? true
+Robin took: Java: The Complete Reference
+Robin's locker empty? true
 Rahim took: 2500.0 (after adding 500: 3000.0)
 Rahim's locker empty?  true
 ```
@@ -119,7 +119,7 @@ public class Exercise2 {
         names.add("Karim");                               // FIX 3: a list of String only accepts Strings
 
         double firstPrice = firstItem(prices);            // FIX 4: firstItem(prices) returns a Double, not a String
-        Pair<String, Double> student = new Pair<>("Nusrat", 3.85);   // FIX 5: Pair needs TWO type arguments
+        Pair<String, Double> student = new Pair<>("Robin", 3.85);    // FIX 5: Pair needs TWO type arguments
 
         System.out.println("First price: " + firstPrice);
         System.out.println("First name : " + firstItem(names));
@@ -135,7 +135,7 @@ public class Exercise2 {
 First price: 450.0
 First name : Rahim
 Names      : [Rahim, Karim]
-Student    : Nusrat = 3.85
+Student    : Robin = 3.85
 ```
 
 **The five fixes, and what Java really said:**

@@ -59,13 +59,13 @@ public class ResultSheet {
  *
  *  sheet.print("letter grades")             (LetterGrading)   prints:
  *     CSE-1101 (letter grades)
- *       Nusrat - 86.0 -> A+
+ *       Robin - 86.0 -> A+
  *       Tanvir - 72.5 -> A-
  *       Mitu - 58.0 -> B-
  *       Sabbir - 35.0 -> F
  *  sheet.print("pass/fail, pass mark 40")   (PassFailGrading) prints:
  *     CSE-1101 (pass/fail, pass mark 40)
- *       Nusrat - 86.0 -> PASS
+ *       Robin - 86.0 -> PASS
  *       Tanvir - 72.5 -> PASS
  *       Mitu - 58.0 -> PASS
  *       Sabbir - 35.0 -> FAIL

@@ -92,10 +92,10 @@ public class Student {
  *  s1.setName("Sifat Hasan") prints nothing (accepted)
  *  s1.info()                 prints:
  *     Name: Sifat Hasan | ID: 261010159 | CGPA: 3.8
- *  new Student("Nusrat", "261010160", -1.0)   prints:
- *     Invalid CGPA -1.0 for Nusrat. It must be between 0.0 and 4.0.
+ *  new Student("Robin", "261010160", -1.0)   prints:
+ *     Invalid CGPA -1.0 for Robin. It must be between 0.0 and 4.0.
  *  s2.info()                 prints:
- *     Name: Nusrat | ID: 261010160 | CGPA: 0.0
+ *     Name: Robin | ID: 261010160 | CGPA: 0.0
  *
  *  s2.getId() prints nothing. It returns "261010160", and Practice
  *  prints "Read-only ID: 261010160".
@@ -105,16 +105,16 @@ public class Student {
  * =====================================================================
  *
  *  1. The constructor sets name BEFORE it calls setCgpa(cgpa). That is
- *     why the message says "for Nusrat". If setCgpa(cgpa) came first,
+ *     why the message says "for Robin". If setCgpa(cgpa) came first,
  *     name would still be null and the line would read
  *     "Invalid CGPA -1.0 for null. ..." (tested). Order matters.
  *     বাংলায়: constructor আগে name সেট করে, তারপর setCgpa() ডাকে; তাই
- *     মেসেজে "for Nusrat" আসে। ক্রম উল্টো হলে name তখনও null থাকত, আর
+ *     মেসেজে "for Robin" আসে। ক্রম উল্টো হলে name তখনও null থাকত, আর
  *     ছাপা হতো "for null"।
  *
  *  2. A setter that prints nothing means SUCCESS. Only a rejected value
  *     prints a line, and the old value is kept (3.8 stays 3.8, and
- *     Nusrat keeps the default 0.0).
+ *     Robin keeps the default 0.0).
  *     বাংলায়: setter কিছু না ছাপলে বুঝবে মান গ্রহণ হয়েছে। বাতিল হলে
  *     শুধু মেসেজ ছাপে, আর আগের মানই থেকে যায়।
  *

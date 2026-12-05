@@ -275,8 +275,8 @@ String line = String.join(" ", tags);                  // "#java #oop"
 Real results from this computer:
 
 ```java
-"Arif".compareTo("Nusrat")   // -13   'A' (65) - 'N' (78)
-"Nusrat".compareTo("Arif")   //  13
+"Arif".compareTo("Robin")    // -17   'A' (65) - 'R' (82)
+"Robin".compareTo("Arif")    //  17
 "Mitu".compareTo("Mitu")     //   0
 "Rafi".compareTo("Rafiq")    //  -1   all letters match, "Rafi" is 1 shorter
 "Zara".compareTo("apple")    //  -7   capital 'Z' (90) comes before small 'a' (97)!
@@ -373,7 +373,7 @@ System.out.printf("Total: %.2f Tk%n", 2484.0);
 | `split(s)` | `"a,b,c".split(",")` | `["a", "b", "c"]` |
 | `String.join(sep, …)` | `String.join("-", "01", "12", "2026")` | `"01-12-2026"` |
 | `equals(s)` / `equalsIgnoreCase(s)` | `"Rafi".equalsIgnoreCase("RAFI")` | `true` |
-| `compareTo(s)` | `"Arif".compareTo("Nusrat")` | `-13` |
+| `compareTo(s)` | `"Arif".compareTo("Robin")` | `-17` |
 | `String.format(…)` | `String.format("%05d", 42)` | `"00042"` |
 
 > **বাংলায়:** এই টেবিলটা হলো এই টপিকের সব গুরুত্বপূর্ণ method-এর এক জায়গায় সারসংক্ষেপ। পরীক্ষার আগে বা কোড লেখার সময় কোন method কী ফেরত দেয় ভুলে গেলে এখানে চোখ বুলিয়ে নাও।
@@ -586,7 +586,7 @@ Testing other usernames:
   "ab" -> too short (min 3 characters)
   "9lives" -> must start with a letter
   "rafi dev" -> cannot contain spaces
-  "nusrat_jahan" -> OK
+  "sabbir_hossain" -> OK
 Testing other emails:
   "mitu@yahoo.com" -> true
   "mitu.yahoo.com" -> false
@@ -639,14 +639,14 @@ Branch code : 205
 Balance     : 15250.50 Tk
 
 === Example 2: Student Names ===
-Raw input : [  nUSRAT jahan MITU ]
-Full name : Nusrat Jahan Mitu
-Initials  : NJM
-"Arif".compareTo("Nusrat") = -13
-"Nusrat".compareTo("Arif") = 13
+Raw input : [  sABBIR hossain ROBIN ]
+Full name : Sabbir Hossain Robin
+Initials  : SHR
+"Arif".compareTo("Robin") = -17
+"Robin".compareTo("Arif") = 17
 "Mitu".compareTo("Mitu")   = 0
 "Rafi".compareTo("Rafiq")  = -1
-Sorted    : Arif, Mitu, Nusrat, Rafi
+Sorted    : Arif, Mitu, Rafi, Robin
 
 === Example 3: Shop Receipt ===
 Invoice: INV-00042

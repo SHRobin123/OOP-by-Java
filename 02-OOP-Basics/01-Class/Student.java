@@ -77,17 +77,17 @@ public class Student {
  *  OUTPUT that THIS class produces (when  java Main.java  runs)
  * =====================================================================
  *
- *  nusrat.showInfo() prints:
- *     Name       : Nusrat Jahan
+ *  robin.showInfo() prints:
+ *     Name       : Sabbir Hossain Robin
  *     ID         : 261010159
  *     Department : CSE
  *     CGPA       : 3.85
  *
- *  nusrat.study() prints:
- *     Nusrat Jahan is studying Java OOP.
+ *  robin.study() prints:
+ *     Sabbir Hossain Robin is studying Java OOP.
  *
  *  checkScholarship() prints ONE of two lines, depending on the CGPA:
- *     Nusrat Jahan gets a merit scholarship.               (cgpa 3.85)
+ *     Sabbir Hossain Robin gets a merit scholarship.       (cgpa 3.85)
  *     Rafi Ahmed needs a CGPA of 3.75 for a scholarship.   (cgpa 3.4)
  *
  *  The full output is at the bottom of Main.java.
@@ -105,7 +105,7 @@ public class Student {
  *
  *  2. The constructor has the same name as the class and NO return type.
  *     If you write "void Student(...)", it becomes an ordinary method,
- *     and  new Student("Nusrat Jahan", "261010159", "CSE", 3.85)
+ *     and  new Student("Sabbir Hossain Robin", "261010159", "CSE", 3.85)
  *     stops compiling:
  *         error: constructor Student in class Student cannot be applied to given types;
  *     বাংলায়: কনস্ট্রাক্টরের নাম ক্লাসের নামের মতোই, আর এর কোনো return

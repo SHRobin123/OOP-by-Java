@@ -170,8 +170,8 @@ public class Cart {
  *  rahimCart.printCart()  (after checkout, section 8) prints:
  *     Cart of Rahim Uddin:
  *       (empty)
- *  nusratCart.printCart()  (section 9) prints:
- *     Cart of Nusrat Jahan:
+ *  robinCart.printCart()  (section 9) prints:
+ *     Cart of Sabbir Hossain Robin:
  *       P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
  *       P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
  *       Items: 3   Subtotal: Tk 14,650.00

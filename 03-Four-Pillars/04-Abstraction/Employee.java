@@ -73,7 +73,7 @@ public abstract class Employee {
  *
  *  The constructor prints a line for EVERY employee (each child calls
  *  super(...)). In Main:
- *       [Employee constructor] E-101 Nusrat Jahan
+ *       [Employee constructor] E-101 Sabbir Hossain Robin
  *       [Employee constructor] E-102 Arif Hossain
  *       [Employee constructor] E-103 Karim Uddin
  *  and in Practice, Example 3:
@@ -82,7 +82,7 @@ public abstract class Employee {
  *       [Employee constructor] E-203 Sajid Khan
  *
  *  printPaySlip() (Main only) prints 3 lines per employee, for example:
- *     Pay slip for Nusrat Jahan (E-101)
+ *     Pay slip for Sabbir Hossain Robin (E-101)
  *       Type   : Full-time
  *       Salary : 61500.0 Tk
  *  The first line uses this class's fields. "Full-time" and 61500.0

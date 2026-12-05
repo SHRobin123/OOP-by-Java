@@ -16,14 +16,14 @@ public class Main {
         // "new Student(...)" builds one student; the values in the
         // brackets are handed to the constructor.
         // (You'll study objects properly in the next topic: 02-Object.)
-        Student nusrat = new Student("Nusrat Jahan", "261010159", "CSE", 3.85);
+        Student robin = new Student("Sabbir Hossain Robin", "261010159", "CSE", 3.85);
         Student rafi = new Student("Rafi Ahmed", "261010126", "CSE", 3.40);
 
         // STEP 2: Ask each student to show its own data.
         // The SAME method prints DIFFERENT values, because each
         // student has its own name, id, department and cgpa.
         System.out.println("=== Student 1 ===");
-        nusrat.showInfo();
+        robin.showInfo();
 
         System.out.println();
         System.out.println("=== Student 2 ===");
@@ -32,19 +32,19 @@ public class Main {
         // STEP 3: Call the other methods (the behaviour).
         System.out.println();
         System.out.println("=== What they do ===");
-        nusrat.study();
+        robin.study();
         rafi.study();
-        nusrat.checkScholarship();
+        robin.checkScholarship();
         rafi.checkScholarship();
 
         // STEP 4: Change one field of ONE student.
-        // Only rafi's cgpa changes; nusrat is not affected.
+        // Only rafi's cgpa changes; robin is not affected.
         rafi.cgpa = 3.80;
 
         System.out.println();
         System.out.println("=== After Rafi's new result ===");
         rafi.checkScholarship();
-        System.out.println("Nusrat's CGPA is still " + nusrat.cgpa);
+        System.out.println("Robin's CGPA is still " + robin.cgpa);
     }
 }
 
@@ -54,7 +54,7 @@ public class Main {
  * =====================================================================
  *
  *     === Student 1 ===
- *     Name       : Nusrat Jahan
+ *     Name       : Sabbir Hossain Robin
  *     ID         : 261010159
  *     Department : CSE
  *     CGPA       : 3.85
@@ -66,14 +66,14 @@ public class Main {
  *     CGPA       : 3.4
  *
  *     === What they do ===
- *     Nusrat Jahan is studying Java OOP.
+ *     Sabbir Hossain Robin is studying Java OOP.
  *     Rafi Ahmed is studying Java OOP.
- *     Nusrat Jahan gets a merit scholarship.
+ *     Sabbir Hossain Robin gets a merit scholarship.
  *     Rafi Ahmed needs a CGPA of 3.75 for a scholarship.
  *
  *     === After Rafi's new result ===
  *     Rafi Ahmed gets a merit scholarship.
- *     Nusrat's CGPA is still 3.85
+ *     Robin's CGPA is still 3.85
  *
  * =====================================================================
  *  IMPORTANT NOTES
@@ -95,15 +95,15 @@ public class Main {
  *     বাংলায়: double শেষের বাড়তি শূন্য মনে রাখে না, তাই 3.40 লিখলেও
  *     ছাপা হয় 3.4।
  *
- *  3. The SAME method prints DIFFERENT values. nusrat.showInfo() and
+ *  3. The SAME method prints DIFFERENT values. robin.showInfo() and
  *     rafi.showInfo() run the same code, but each one uses its OWN
  *     fields (name, id, department, cgpa).
  *     বাংলায়: একই মেথড, কিন্তু আলাদা অবজেক্টে কল করলে প্রত্যেকে
  *     নিজের ফিল্ডের মান ব্যবহার করে, তাই আউটপুট আলাদা হয়।
  *
  *  4. "rafi.cgpa = 3.80;" changes ONLY Rafi. That is why Rafi now gets
- *     the scholarship, while Nusrat's CGPA is still 3.85.
- *     বাংলায়: শুধু rafi-র cgpa বদলেছে; nusrat-এর ওপর কোনো প্রভাব নেই।
+ *     the scholarship, while Robin's CGPA is still 3.85.
+ *     বাংলায়: শুধু rafi-র cgpa বদলেছে; robin-এর ওপর কোনো প্রভাব নেই।
  *
  *  5. System.out.println() with nothing inside prints an empty line.
  *     That is where the blank lines between the sections come from.

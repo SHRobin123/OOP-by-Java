@@ -102,10 +102,10 @@ Inside a method, you use a field just by its name: `balance`, not `rahimAccount.
 
 ```java
 rahimAccount.showDetails();    // inside the method, balance means Rahim's balance
-nusratAccount.showDetails();   // inside the method, balance means Nusrat's balance
+robinAccount.showDetails();    // inside the method, balance means Robin's balance
 ```
 
-> **বাংলায়:** মেথডের ভেতরে ফিল্ড ব্যবহার করতে শুধু নাম লিখলেই হয়: `balance`, `rahimAccount.balance` নয়। তাহলে কার balance? যে অবজেক্টের ওপর মেথডটি **কল করা হয়েছে**, তার। `rahimAccount.showDetails()` লিখলে ভেতরের `balance` মানে Rahim-এর ব্যালেন্স, আর `nusratAccount.showDetails()` লিখলে Nusrat-এর।
+> **বাংলায়:** মেথডের ভেতরে ফিল্ড ব্যবহার করতে শুধু নাম লিখলেই হয়: `balance`, `rahimAccount.balance` নয়। তাহলে কার balance? যে অবজেক্টের ওপর মেথডটি **কল করা হয়েছে**, তার। `rahimAccount.showDetails()` লিখলে ভেতরের `balance` মানে Rahim-এর ব্যালেন্স, আর `robinAccount.showDetails()` লিখলে Robin-এর।
 
 ### 4.2 Parameters: giving the method information
 
@@ -152,15 +152,15 @@ boolean withdraw(double amount) { ... }   // does a job AND reports whether it w
 Use `void` when the caller only wants the job done. Use a return type when the caller needs an **answer**: a number to calculate with, or `true`/`false` to make a decision:
 
 ```java
-boolean ok = nusratAccount.withdraw(8000.0);
+boolean ok = robinAccount.withdraw(8000.0);
 if (ok) {
     System.out.println("Take your money!");
 }
 ```
 
-You are also allowed to **ignore** a returned value: `nusratAccount.withdraw(500.0);` on its own line is legal. The answer is simply thrown away.
+You are also allowed to **ignore** a returned value: `robinAccount.withdraw(500.0);` on its own line is legal. The answer is simply thrown away.
 
-> **বাংলায়:** কলার যদি শুধু কাজটা করিয়ে নিতে চায়, তাহলে `void` ব্যবহার করো। আর কলারের যদি একটা **উত্তর** দরকার হয়, যেমন হিসাব করার জন্য একটি সংখ্যা বা সিদ্ধান্ত নেওয়ার জন্য `true`/`false`, তাহলে return type দাও। ফেরত আসা মান ব্যবহার না করাও বৈধ: `nusratAccount.withdraw(500.0);` আলাদা লাইনে লিখলে কোনো error হবে না, উত্তরটা শুধু ফেলে দেওয়া হবে।
+> **বাংলায়:** কলার যদি শুধু কাজটা করিয়ে নিতে চায়, তাহলে `void` ব্যবহার করো। আর কলারের যদি একটা **উত্তর** দরকার হয়, যেমন হিসাব করার জন্য একটি সংখ্যা বা সিদ্ধান্ত নেওয়ার জন্য `true`/`false`, তাহলে return type দাও। ফেরত আসা মান ব্যবহার না করাও বৈধ: `robinAccount.withdraw(500.0);` আলাদা লাইনে লিখলে কোনো error হবে না, উত্তরটা শুধু ফেলে দেওয়া হবে।
 
 ### 4.5 Same method, different objects
 
@@ -168,12 +168,12 @@ Every object has its **own copy of the fields**, but the method's code is writte
 
 ```java
 rahimAccount.deposit(1500.0);    // Rahim:  5000.0 -> 6500.0
-nusratAccount.deposit(3000.0);   // Nusrat: 2000.0 -> 5000.0   (Rahim's balance is untouched)
+robinAccount.deposit(3000.0);    // Robin: 2000.0 -> 5000.0   (Rahim's balance is untouched)
 ```
 
 It's the same with your `VirtualPet`: `pet1.feed()` makes only `pet1` less hungry. `pet2` stays as hungry as before.
 
-> **বাংলায়:** প্রতিটি অবজেক্টের ফিল্ডের **নিজস্ব কপি** থাকে, কিন্তু মেথডের কোড ক্লাসে **একবারই** লেখা হয়। মেথড কল করলে সেটা ডটের আগে লেখা অবজেক্টের ওপর কাজ করে। তাই `rahimAccount.deposit(1500.0)` শুধু Rahim-এর ব্যালেন্স বাড়ায়, Nusrat-এর ব্যালেন্সে হাত দেয় না। তোমার `VirtualPet`-এও একই ব্যাপার: `pet1.feed()` শুধু `pet1`-এর ক্ষুধা কমায়, `pet2` আগের মতোই ক্ষুধার্ত থাকে।
+> **বাংলায়:** প্রতিটি অবজেক্টের ফিল্ডের **নিজস্ব কপি** থাকে, কিন্তু মেথডের কোড ক্লাসে **একবারই** লেখা হয়। মেথড কল করলে সেটা ডটের আগে লেখা অবজেক্টের ওপর কাজ করে। তাই `rahimAccount.deposit(1500.0)` শুধু Rahim-এর ব্যালেন্স বাড়ায়, Robin-এর ব্যালেন্সে হাত দেয় না। তোমার `VirtualPet`-এও একই ব্যাপার: `pet1.feed()` শুধু `pet1`-এর ক্ষুধা কমায়, `pet2` আগের মতোই ক্ষুধার্ত থাকে।
 
 ### 4.6 Methods with validation
 
@@ -383,7 +383,7 @@ Create an object with `new`, then fill in its fields with the dot operator, just
 
 ```java
 rahimAccount.deposit(1500.0);
-nusratAccount.deposit(3000.0);
+robinAccount.deposit(3000.0);
 rahimAccount.deposit(-100.0);
 ```
 
@@ -404,18 +404,18 @@ Two arguments, a `double` and a `String`, so Java picks the **2-parameter** `dep
 ---
 
 ```java
-boolean success = nusratAccount.withdraw(8000.0);
+boolean success = robinAccount.withdraw(8000.0);
 System.out.println("Did it work? " + success);
 ```
 
-The returned `boolean` is **stored** in a variable and printed. Nusrat has only 5000.0, so `withdraw` returns `false`.
+The returned `boolean` is **stored** in a variable and printed. Robin has only 5000.0, so `withdraw` returns `false`.
 
-> **বাংলায়:** ফেরত আসা `boolean` মানটা একটি ভেরিয়েবলে **রাখা** হয়েছে, তারপর প্রিন্ট করা হয়েছে। Nusrat-এর আছে মাত্র 5000.0, তাই `withdraw` ফেরত দেয় `false`।
+> **বাংলায়:** ফেরত আসা `boolean` মানটা একটি ভেরিয়েবলে **রাখা** হয়েছে, তারপর প্রিন্ট করা হয়েছে। Robin-এর আছে মাত্র 5000.0, তাই `withdraw` ফেরত দেয় `false`।
 
 ---
 
 ```java
-if (nusratAccount.withdraw(1200.0)) {
+if (robinAccount.withdraw(1200.0)) {
 ```
 
 The method is called **inside** the `if` condition. It runs (and takes the money), then its `true`/`false` answer decides whether the `if` block runs.
@@ -425,7 +425,7 @@ The method is called **inside** the `if` condition. It runs (and takes the money
 ---
 
 ```java
-double total = rahimAccount.getBalance() + nusratAccount.getBalance();
+double total = rahimAccount.getBalance() + robinAccount.getBalance();
 ```
 
 Each call is **replaced by its returned value** (`9000.0` and `3800.0`), and then Java adds them.
@@ -454,13 +454,13 @@ Balance      : 5000.0 Tk
 Transactions : 0
 
 Account No.  : 1002
-Owner        : Nusrat Jahan
+Owner        : Sabbir Hossain Robin
 Balance      : 2000.0 Tk
 Transactions : 0
 
 === STEP 2: Deposits ===
 Rahim Uddin deposited 1500.0 Tk. New balance: 6500.0 Tk
-Nusrat Jahan deposited 3000.0 Tk. New balance: 5000.0 Tk
+Sabbir Hossain Robin deposited 3000.0 Tk. New balance: 5000.0 Tk
 Deposit refused: amount must be more than 0.
 
 === STEP 3: Deposit with a note (overloading) ===
@@ -468,9 +468,9 @@ Note: Freelance payment
 Rahim Uddin deposited 2500.0 Tk. New balance: 9000.0 Tk
 
 === STEP 4: Withdrawals ===
-Withdrawal of 8000.0 Tk refused: Nusrat Jahan has only 5000.0 Tk.
+Withdrawal of 8000.0 Tk refused: Sabbir Hossain Robin has only 5000.0 Tk.
 Did it work? false
-Nusrat Jahan withdrew 1200.0 Tk. New balance: 3800.0 Tk
+Sabbir Hossain Robin withdrew 1200.0 Tk. New balance: 3800.0 Tk
 Cash out complete. Take your money!
 
 === STEP 5: Total money in both accounts ===
@@ -487,7 +487,7 @@ Balance      : 9180.0 Tk
 Transactions : 3
 
 Account No.  : 1002
-Owner        : Nusrat Jahan
+Owner        : Sabbir Hossain Robin
 Balance      : 3800.0 Tk
 Transactions : 2
 ```

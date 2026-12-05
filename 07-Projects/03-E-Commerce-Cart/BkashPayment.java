@@ -95,7 +95,7 @@ public class BkashPayment extends PaymentMethod {
  *     নম্বর কখনো ছাপা হয় না।
  *
  *  2. The wallet REMEMBERS what was spent: 6,000 - 4,416 = 1,584, so
- *     Nusrat's later 14,450 fails. pay() throws BEFORE it changes the
+ *     Robin's later 14,450 fails. pay() throws BEFORE it changes the
  *     balance, so a failed payment takes no money.
  *     বাংলায়: wallet খরচ মনে রাখে: 6,000 - 4,416 = 1,584। পেমেন্ট ব্যর্থ
  *     হলে ব্যালান্স বদলানোর আগেই exception হয়, তাই কোনো টাকা কাটে না।

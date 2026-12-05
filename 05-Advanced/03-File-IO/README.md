@@ -46,9 +46,9 @@ Think of a shopkeeper in your area with a **হিসাবের খাতা**
 | Closes the khata and puts it on the shelf | **Close** the file so everything is safely saved |
 | Looks for the khata, but someone took it | `FileNotFoundException`: handle it calmly instead of crashing |
 
-Each line in the khata is one record, like `Rahim, rice 5kg, 450`. Our programs will do exactly the same with lines like `261010101,Nusrat Jahan,3.85`.
+Each line in the khata is one record, like `Rahim, rice 5kg, 450`. Our programs will do exactly the same with lines like `261010101,Sabbir Hossain Robin,3.85`.
 
-> **বাংলায়:** তোমার এলাকার কোনো দোকানদারের **হিসাবের খাতার** কথা ভাবো। নতুন খাতা খুলে আজকের বিক্রি লেখা মানে নতুন ফাইলে **write** করা। পরদিন একই খাতায় গতকালের লেখার **নিচে** নতুন বিক্রি যোগ করা মানে **append** করা। মাস শেষে প্রতিটি লাইন পড়ে মোট হিসাব করা মানে ফাইল লাইন ধরে ধরে **read** করা। ভুল করে সব পাতা ছিঁড়ে নতুন করে শুরু করা মানে overwrite mode-এ লিখে পুরোনো ডেটা হারানো। কাজ শেষে খাতা বন্ধ করে তাকে রাখা মানে ফাইল **close** করা, যাতে সব নিরাপদে সেভ হয়। আর খাতা খুঁজে না পাওয়া মানে `FileNotFoundException`, যেটা ক্র্যাশ না করে শান্তভাবে সামলাতে হয়। খাতার প্রতিটি লাইন একটা রেকর্ড; আমাদের প্রোগ্রামও ঠিক এভাবে `261010101,Nusrat Jahan,3.85`-এর মতো লাইন লিখবে আর পড়বে।
+> **বাংলায়:** তোমার এলাকার কোনো দোকানদারের **হিসাবের খাতার** কথা ভাবো। নতুন খাতা খুলে আজকের বিক্রি লেখা মানে নতুন ফাইলে **write** করা। পরদিন একই খাতায় গতকালের লেখার **নিচে** নতুন বিক্রি যোগ করা মানে **append** করা। মাস শেষে প্রতিটি লাইন পড়ে মোট হিসাব করা মানে ফাইল লাইন ধরে ধরে **read** করা। ভুল করে সব পাতা ছিঁড়ে নতুন করে শুরু করা মানে overwrite mode-এ লিখে পুরোনো ডেটা হারানো। কাজ শেষে খাতা বন্ধ করে তাকে রাখা মানে ফাইল **close** করা, যাতে সব নিরাপদে সেভ হয়। আর খাতা খুঁজে না পাওয়া মানে `FileNotFoundException`, যেটা ক্র্যাশ না করে শান্তভাবে সামলাতে হয়। খাতার প্রতিটি লাইন একটা রেকর্ড; আমাদের প্রোগ্রামও ঠিক এভাবে `261010101,Sabbir Hossain Robin,3.85`-এর মতো লাইন লিখবে আর পড়বে।
 
 ---
 
@@ -111,7 +111,7 @@ bw.newLine();
 
 // PrintWriter: gives you println() and printf(), just like System.out
 PrintWriter pw = new PrintWriter(new FileWriter("students.txt"));
-pw.println("261010101,Nusrat Jahan,3.85");
+pw.println("261010101,Sabbir Hossain Robin,3.85");
 pw.printf("%-15s %8.2f%n", "Keyboard", 1500.0);
 ```
 
@@ -127,7 +127,7 @@ Closing correctly is harder than it looks, because an exception might jump past 
 
 ```java
 try (PrintWriter writer = new PrintWriter(new FileWriter("students.txt"))) {
-    writer.println("261010101,Nusrat Jahan,3.85");
+    writer.println("261010101,Sabbir Hossain Robin,3.85");
     // writer.close() happens automatically when this block ends
 } catch (IOException e) {
     System.out.println("Could not save: " + e.getMessage());
@@ -211,10 +211,10 @@ A file stores **text**, not objects. To save a `Student`, turn it into one line 
 
 ```java
 // Saving: object -> line
-String line = id + "," + name + "," + cgpa;          // "261010101,Nusrat Jahan,3.85"
+String line = id + "," + name + "," + cgpa;          // "261010101,Sabbir Hossain Robin,3.85"
 
 // Loading: line -> object
-String[] parts = line.split(",");                    // ["261010101", "Nusrat Jahan", "3.85"]
+String[] parts = line.split(",");                    // ["261010101", "Sabbir Hossain Robin", "3.85"]
 double cgpa = Double.parseDouble(parts[2]);          // text -> number
 Student s = new Student(parts[0], parts[1], cgpa);
 ```
@@ -376,21 +376,21 @@ Output of `java Main.java`:
 
 ```
 === STEP 1: Students in memory ===
-  Nusrat Jahan (261010101), CGPA 3.85
+  Sabbir Hossain Robin (261010101), CGPA 3.85
   Tanvir Hasan (261010102), CGPA 3.1
   Farhana Akter (261010103), CGPA 3.62
 
 === STEP 2: Saved 3 students to students.txt ===
 
 === STEP 3: Loaded 3 students from students.txt ===
-  Nusrat Jahan (261010101), CGPA 3.85
+  Sabbir Hossain Robin (261010101), CGPA 3.85
   Tanvir Hasan (261010102), CGPA 3.1
   Farhana Akter (261010103), CGPA 3.62
 
 === STEP 4: Appended Rakib Hossain ===
 
 === STEP 5: The file now contains ===
-1: 261010101,Nusrat Jahan,3.85
+1: 261010101,Sabbir Hossain Robin,3.85
 2: 261010102,Tanvir Hasan,3.1
 3: 261010103,Farhana Akter,3.62
 4: 261010104,Rakib Hossain,2.95
@@ -403,7 +403,7 @@ The program is still running. Bye!
 And this is what `students.txt` contains afterwards (open it in VS Code):
 
 ```
-261010101,Nusrat Jahan,3.85
+261010101,Sabbir Hossain Robin,3.85
 261010102,Tanvir Hasan,3.1
 261010103,Farhana Akter,3.62
 261010104,Rakib Hossain,2.95

@@ -122,8 +122,8 @@ Employee e = new Employee("Rahim", "E-000");   // error: Employee is abstract; c
 That makes sense: what would `e.calculateSalary()` even do? There's no body to run. But an abstract class is still a **type**. You can use it for variables, arrays and parameters, and fill them with **concrete children** (upcasting, from Polymorphism):
 
 ```java
-Employee e = new FullTimeEmployee("Nusrat Jahan", "E-101", 40000);   // OK
-Employee[] staff = { nusrat, arif };                                   // OK
+Employee e = new FullTimeEmployee("Sabbir Hossain Robin", "E-101", 40000);   // OK
+Employee[] staff = { robin, arif };                                          // OK
 ```
 
 > **বাংলায়:** abstract class-এর অবজেক্ট বানানো যায় না; ভেবে দেখো, `e.calculateSalary()` তাহলে কী চালাবে? কোনো body-ই তো নেই। কিন্তু abstract class তবুও একটা **টাইপ**: এটা দিয়ে ভেরিয়েবল, অ্যারে আর parameter বানানো যায়, এবং সেগুলোতে **concrete child** অবজেক্ট রাখা যায় (Polymorphism-এর upcasting)।
@@ -320,7 +320,7 @@ In `Main.java`: the line that proves the point. Remove the `//` to see the error
 
 ```java
 Employee[] staff = {
-    nusrat,
+    robin,
     arif,
     new FullTimeEmployee("Karim Uddin", "E-103", 55000)
 };
@@ -351,12 +351,12 @@ The payroll loop knows **only** the abstract type `Employee`. The formulas are h
 
 ```
 === Hiring ===
-  [Employee constructor] E-101 Nusrat Jahan
+  [Employee constructor] E-101 Sabbir Hossain Robin
   [Employee constructor] E-102 Arif Hossain
   [Employee constructor] E-103 Karim Uddin
 
 === Monthly Payroll ===
-Pay slip for Nusrat Jahan (E-101)
+Pay slip for Sabbir Hossain Robin (E-101)
   Type   : Full-time
   Salary : 61500.0 Tk
 Pay slip for Arif Hossain (E-102)
@@ -375,9 +375,9 @@ Total payroll : 173500.0 Tk
 
 ```
 === Example 1: Notifications ===
-[Email] To: nusrat@example.com | Subject: Order shipped
+[Email] To: robin@example.com | Subject: Order shipped
         Your order #5521 is on the way.
-   (log) delivered to nusrat@example.com
+   (log) delivered to robin@example.com
 [SMS]   To: 01700-000002 | Your OTP is 4821. Do not share it. (34 chars)
    (log) delivered to 01700-000002
 [Push]  FriendBook -> @rafi_bd: Mim liked your photo.

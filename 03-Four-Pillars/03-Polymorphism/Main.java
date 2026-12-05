@@ -40,7 +40,7 @@ public class Main {
         System.out.println();
         System.out.println("=== 3. Dynamic method dispatch ===");
         Payment[] payments = {
-            new CardPayment("Nusrat", "1234"),
+            new CardPayment("Robin", "1234"),
             new BkashPayment("Karim", "01700-000001"),
             new CashPayment("Mitu")
         };
@@ -103,18 +103,18 @@ public class Main {
  *     [Card]  Rahim: 2000.0 Tk charged to card ****4821 (bank fee 30.0 Tk)
  *
  *     === 3. Dynamic method dispatch ===
- *     [Card]  Nusrat: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
+ *     [Card]  Robin: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
  *     [bKash] Karim: 850.0 Tk sent from 01700-000001
  *     [Cash]  Mitu: please keep 640.0 Tk ready for the delivery person
  *
  *     === 4. instanceof + downcasting ===
- *     Nusrat does not need an OTP
+ *     Robin does not need an OTP
  *     Karim uses bKash:
  *             OTP sent to 01700-000001
  *     Mitu does not need an OTP
  *
  *     === 5. Pattern-matching instanceof ===
- *     Card on file for Nusrat: ****1234
+ *     Card on file for Robin: ****1234
  *
  * =====================================================================
  *  IMPORTANT NOTES
@@ -151,10 +151,10 @@ public class Main {
  *
  *  5. Part 4: only Karim's object IS-A BkashPayment, so only he gets
  *     the OTP line (8 spaces in front, printed by sendOtp()). Part 5:
- *     only Nusrat's payment in the array is a CardPayment, so there is
+ *     only Robin's payment in the array is a CardPayment, so there is
  *     just ONE line. Rahim's card from Part 2 is not in the array.
  *     বাংলায়: শুধু Karim-এর অবজেক্ট BkashPayment, তাই শুধু তার OTP লাইন
- *     আসে। Part 5-এ array-তে কার্ড শুধু Nusrat-এর, তাই একটাই লাইন।
+ *     আসে। Part 5-এ array-তে কার্ড শুধু Robin-এর, তাই একটাই লাইন।
  *
  *  6. A wrong downcast compiles but CRASHES at runtime. Un-comment the
  *     last line and all the output above is printed, then (one long

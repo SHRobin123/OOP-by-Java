@@ -199,7 +199,7 @@ lost points to no wallet.
 
 Use the `BankAccount` class from this folder again.
 
-1. Create an **array** `BankAccount[] accounts` holding 4 new accounts: Rahim Uddin (1001), Karim Hossain (1002), Nusrat Jahan (1003), Tania Akter (1004).
+1. Create an **array** `BankAccount[] accounts` holding 4 new accounts: Rahim Uddin (1001), Karim Hossain (1002), Sabbir Hossain Robin (1003), Tania Akter (1004).
 2. Make a second array `double[] deposits = {5000, 12000, 8000, 3000};` and use **one loop** to deposit `deposits[i]` into `accounts[i]`.
 3. Use another loop to find the account with the highest balance. Keep it in a variable `BankAccount richest`. **You may not use `new` in this step.**
 4. Print `Richest: <name> with <balance> Tk`.
@@ -215,13 +215,13 @@ Expected output:
 ```
 Rahim Uddin deposited 5000.0 Tk. Balance: 5000.0 Tk
 Karim Hossain deposited 12000.0 Tk. Balance: 12000.0 Tk
-Nusrat Jahan deposited 8000.0 Tk. Balance: 8000.0 Tk
+Sabbir Hossain Robin deposited 8000.0 Tk. Balance: 8000.0 Tk
 Tania Akter deposited 3000.0 Tk. Balance: 3000.0 Tk
 Richest: Karim Hossain with 12000.0 Tk
 Karim Hossain deposited 1200.0 Tk. Balance: 13200.0 Tk
 Account 1001 | Rahim Uddin | Balance: 5000.0 Tk
 Account 1002 | Karim Hossain | Balance: 13200.0 Tk
-Account 1003 | Nusrat Jahan | Balance: 8000.0 Tk
+Account 1003 | Sabbir Hossain Robin | Balance: 8000.0 Tk
 Account 1004 | Tania Akter | Balance: 3000.0 Tk
 ```
 

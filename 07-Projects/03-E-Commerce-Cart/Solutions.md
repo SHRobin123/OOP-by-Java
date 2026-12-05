@@ -82,11 +82,11 @@ public class Exercise1 {
         shop.addProduct(new Product("P402", "Data Structures Guide", Category.BOOKS, 550, 4));
 
         DiscountStrategy boiMela = new CategoryDiscount(Category.BOOKS, 15);
-        PaymentMethod card = new CardPayment("Nusrat Jahan", "4111 1111 1111 1111");
+        PaymentMethod card = new CardPayment("Sabbir Hossain Robin", "4111 1111 1111 1111");
 
         try {
             // Cart 1: two books + earbuds. Only the books get 15% off.
-            Cart cart = new Cart("Nusrat Jahan");
+            Cart cart = new Cart("Sabbir Hossain Robin");
             cart.addItem(shop.findProduct("P401"), 2);   // 1,500
             cart.addItem(shop.findProduct("P402"), 1);   //   550
             cart.addItem(shop.findProduct("P101"), 1);   // 2,500 (not a book)
@@ -117,14 +117,14 @@ public class Exercise1 {
 ### Output
 
 ```
-Cart of Nusrat Jahan:
+Cart of Sabbir Hossain Robin:
   P401  Java OOP Made Easy          2 x Tk    750.00 = Tk   1,500.00
   P402  Data Structures Guide       1 x Tk    550.00 = Tk     550.00
   P101  Wireless Earbuds            1 x Tk  2,500.00 = Tk   2,500.00
   Items: 4   Subtotal: Tk 4,550.00
 15% off Books -> discount Tk 307.50
 ------------------------------------------------------------------
-Order ORD-1001   Customer: Nusrat Jahan
+Order ORD-1001   Customer: Sabbir Hossain Robin
   P401  Java OOP Made Easy          2 x Tk    750.00 = Tk   1,500.00
   P402  Data Structures Guide       1 x Tk    550.00 = Tk     550.00
   P101  Wireless Earbuds            1 x Tk  2,500.00 = Tk   2,500.00
@@ -133,7 +133,7 @@ Order ORD-1001   Customer: Nusrat Jahan
   Delivery :  Tk      60.00
   TOTAL    :  Tk   4,302.50
   Payment  :  Card **** **** **** 1111  [PAID]
-  Note     :  Tk 4,302.50 charged to Nusrat Jahan's card **** **** **** 1111.
+  Note     :  Tk 4,302.50 charged to Sabbir Hossain Robin's card **** **** **** 1111.
 ------------------------------------------------------------------
 Cart without books -> discount Tk 0.00
 [ERROR] Percent must be between 0 and 90.
@@ -594,7 +594,7 @@ public class Exercise4 {
             c1.addItem(shop.findProduct("P401"), 1);
             shop.checkout(c1, card);
 
-            Cart c2 = new Cart("Nusrat Jahan");
+            Cart c2 = new Cart("Sabbir Hossain Robin");
             c2.addItem(shop.findProduct("P201"), 2);
             c2.addItem(shop.findProduct("P301"), 2);
             shop.checkout(c2, new FlatDiscount(200, 2000), card);
@@ -623,9 +623,9 @@ public class Exercise4 {
 Best seller   : no sales yet
 Average order : Tk 0.00
 
-ORD-1001  Rahim Uddin     5 items  Tk   2,490.00  PAID
-ORD-1002  Nusrat Jahan    4 items  Tk   4,000.00  PAID
-ORD-1003  Karim Traders   3 items  Tk   4,060.00  PAY ON DELIVERY
+ORD-1001  Rahim Uddin             5 items  Tk   2,490.00  PAID
+ORD-1002  Sabbir Hossain Robin    4 items  Tk   4,000.00  PAID
+ORD-1003  Karim Traders           3 items  Tk   4,060.00  PAY ON DELIVERY
 
 ===== Sales report (3 orders) =====
 Electronics  units:  1   revenue: Tk   2,500.00

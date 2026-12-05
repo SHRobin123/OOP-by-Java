@@ -22,9 +22,9 @@ Use `ContentCreator`, `Observer` and `Follower`, which are **already in this fol
 1. Write `SuperFan implements Observer`. Its constructor takes a name. Its `update(...)` reacts to **every** post and prints:
    `  [SuperFan Mitu] Liked and shared "<post title>" within seconds!`
 2. Write `KeywordWatcher implements Observer`. Its constructor takes a name and a keyword. Its `update(...)` reacts **only** if the post title contains the keyword (ignoring upper/lower case) and prints:
-   `  [Nusrat's java alert] <creator name>: <post title>`
+   `  [Robin's java alert] <creator name>: <post title>`
    (Hint: `postTitle.toLowerCase().contains(keyword)`, with the keyword also in lowercase.)
-3. In `main`, create a creator `"Tech With Tania"`. Subscribe a `Follower("Sabbir")`, a `SuperFan("Mitu")` and a `KeywordWatcher("Nusrat", "java")`, and print the subscriber count.
+3. In `main`, create a creator `"Tech With Tania"`. Subscribe a `Follower("Sabbir")`, a `SuperFan("Mitu")` and a `KeywordWatcher("Robin", "java")`, and print the subscriber count.
 4. Publish `"Java records in 10 minutes"` and `"My desk setup tour"`.
 5. Mitu unsubscribes. Print the new count, then publish `"Top 5 Java interview questions"`.
 6. In a comment, answer: *why didn't `ContentCreator` need any change to work with your two new classes?*
@@ -37,7 +37,7 @@ Subscribers: 3
 Tech With Tania published post #1: "Java records in 10 minutes"
   [Notification to Sabbir] Tech With Tania posted: Java records in 10 minutes
   [SuperFan Mitu] Liked and shared "Java records in 10 minutes" within seconds!
-  [Nusrat's java alert] Tech With Tania: Java records in 10 minutes
+  [Robin's java alert] Tech With Tania: Java records in 10 minutes
 Tech With Tania published post #2: "My desk setup tour"
   [Notification to Sabbir] Tech With Tania posted: My desk setup tour
   [SuperFan Mitu] Liked and shared "My desk setup tour" within seconds!
@@ -45,7 +45,7 @@ Tech With Tania published post #2: "My desk setup tour"
 Mitu unsubscribed. Subscribers: 2
 Tech With Tania published post #3: "Top 5 Java interview questions"
   [Notification to Sabbir] Tech With Tania posted: Top 5 Java interview questions
-  [Nusrat's java alert] Tech With Tania: Top 5 Java interview questions
+  [Robin's java alert] Tech With Tania: Top 5 Java interview questions
 ```
 
 > **বাংলায়:** এই ফোল্ডারে **আগে থেকেই থাকা** `ContentCreator`, `Observer` আর `Follower` ব্যবহার করো, এগুলোর কোনোটাই বদলাবে না। (১) `SuperFan` লেখো, যে **প্রতিটি** পোস্টে সাড়া দেয়। (২) `KeywordWatcher` লেখো, যে constructor-এ একটা নাম আর একটা keyword নেয়, আর শুধু তখনই সাড়া দেয় যখন পোস্টের শিরোনামে keyword-টা থাকে (ছোট-বড় হাতের অক্ষর উপেক্ষা করে; ইঙ্গিত: `toLowerCase().contains(...)`)। (৩) `main`-এ "Tech With Tania" নামে একজন creator বানাও, তিনজনকে subscribe করাও আর subscriber সংখ্যা প্রিন্ট করো। (৪) দুটো পোস্ট দাও। (৫) মিতু unsubscribe করবে; নতুন সংখ্যা প্রিন্ট করে আরেকটা পোস্ট দাও। (৬) কমেন্টে উত্তর দাও: তোমার নতুন দুটো ক্লাসের সাথে কাজ করতে `ContentCreator`-এ কোনো পরিবর্তন লাগল না কেন?
@@ -102,7 +102,7 @@ An online shop's checkout looks like this. Save it as `Exercise3.java` and run i
 public class Exercise3 {
     public static void main(String[] args) {
         Checkout checkout = new Checkout();
-        checkout.placeOrder("ORD-101", "Nusrat", 2450.0);
+        checkout.placeOrder("ORD-101", "Robin", 2450.0);
         checkout.placeOrder("ORD-102", "Rafi", 780.0);
     }
 }
@@ -160,11 +160,11 @@ class LoyaltyProgram {
 Expected output after the refactor:
 
 ```
-Order ORD-101 placed by Nusrat (2450.00 Tk)
-  [Email] Order ORD-101 confirmed. Thank you, Nusrat!
+Order ORD-101 placed by Robin (2450.00 Tk)
+  [Email] Order ORD-101 confirmed. Thank you, Robin!
   [Inventory] Items for ORD-101 reserved
   [Invoice] ORD-101 | 2450.00 Tk
-  [Loyalty] Nusrat earned 24 points
+  [Loyalty] Robin earned 24 points
   [Rider SMS] Big order ORD-101: bring a second bag
 (loyalty program ended)
 Order ORD-102 placed by Rafi (780.00 Tk)
@@ -243,7 +243,7 @@ TrackedProduct speaker = new TrackedProduct("Bluetooth Speaker", 3200);
 PriceHistory history = new PriceHistory();
 // PriceListener hotDeals = ... your lambda ...
 
-watch.watch(new TargetPriceWatcher("Nusrat", 5000));
+watch.watch(new TargetPriceWatcher("Robin", 5000));
 watch.watch(new TargetPriceWatcher("Tanvir", 5500));
 watch.watch(history);
 watch.watch(hotDeals);
@@ -256,7 +256,7 @@ watch.setPrice(5900);
 watch.setPrice(5400);       // Tanvir's target
 watch.setPrice(5400);       // no change: nobody is notified
 speaker.setPrice(2400);     // Mitu's target, and a 25% drop
-watch.setPrice(4200);       // Nusrat's target, and a 22% drop
+watch.setPrice(4200);       // Robin's target, and a 22% drop
 watch.setPrice(4800);       // the price goes UP again
 
 System.out.println();
@@ -276,7 +276,7 @@ Bluetooth Speaker: 3200.00 -> 2400.00 Tk
   [Alert to Mitu] Bluetooth Speaker is now 2400.00 Tk (your target: 2500.00)
   [HOT DEAL] Bluetooth Speaker is 25% cheaper: now 2400.00 Tk
 Smart Watch: 5400.00 -> 4200.00 Tk
-  [Alert to Nusrat] Smart Watch is now 4200.00 Tk (your target: 5000.00)
+  [Alert to Robin] Smart Watch is now 4200.00 Tk (your target: 5000.00)
   [HOT DEAL] Smart Watch is 22% cheaper: now 4200.00 Tk
 Smart Watch: 4200.00 -> 4800.00 Tk
 

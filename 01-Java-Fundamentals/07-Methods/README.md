@@ -113,15 +113,15 @@ public static void greet(String name, int semester) {    // parameters: name, se
     System.out.println("Hi " + name + ", you are in semester " + semester);
 }
 
-greet("Nusrat", 2);        // arguments: "Nusrat" and 2
+greet("Robin", 2);         // arguments: "Robin" and 2
 ```
 
 - **Parameters** are the variables in the method's **definition** (`name`, `semester`). They are empty slots waiting for values.
-- **Arguments** are the actual values you pass in the **call** (`"Nusrat"`, `2`).
+- **Arguments** are the actual values you pass in the **call** (`"Robin"`, `2`).
 
-When the method is called, each parameter gets the value of the matching argument: `name = "Nusrat"`, `semester = 2`. The arguments must match the parameters in **number, order and type**. Memory trick: **P**arameter = **P**laceholder, **A**rgument = **A**ctual value.
+When the method is called, each parameter gets the value of the matching argument: `name = "Robin"`, `semester = 2`. The arguments must match the parameters in **number, order and type**. Memory trick: **P**arameter = **P**laceholder, **A**rgument = **A**ctual value.
 
-> **বাংলায়:** **Parameter** হলো মেথডের **সংজ্ঞায়** লেখা ভেরিয়েবল (`name`, `semester`), মান আসার অপেক্ষায় থাকা খালি জায়গা। **Argument** হলো **কল করার সময়** যে আসল মানগুলো পাঠানো হয় (`"Nusrat"`, `2`)। মেথড কল হলে প্রতিটি parameter তার মিলে যাওয়া argument-এর মান পায়। Argument-গুলোর **সংখ্যা, ক্রম আর টাইপ** parameter-এর সাথে মিলতে হবে। মনে রাখার কৌশল: **P**arameter = **P**laceholder (জায়গা ধরে রাখে), **A**rgument = **A**ctual value (আসল মান)।
+> **বাংলায়:** **Parameter** হলো মেথডের **সংজ্ঞায়** লেখা ভেরিয়েবল (`name`, `semester`), মান আসার অপেক্ষায় থাকা খালি জায়গা। **Argument** হলো **কল করার সময়** যে আসল মানগুলো পাঠানো হয় (`"Robin"`, `2`)। মেথড কল হলে প্রতিটি parameter তার মিলে যাওয়া argument-এর মান পায়। Argument-গুলোর **সংখ্যা, ক্রম আর টাইপ** parameter-এর সাথে মিলতে হবে। মনে রাখার কৌশল: **P**arameter = **P**laceholder (জায়গা ধরে রাখে), **A**rgument = **A**ctual value (আসল মান)।
 
 ### 4.3 `void` vs a return type
 
@@ -419,23 +419,23 @@ A method call used **directly as a condition**. `isPassed(average)` runs first, 
 ---
 
 ```java
-tryToAddGrace(nusratMark);
-System.out.println("After tryToAddGrace : " + nusratMark);   // still 38
+tryToAddGrace(robinMark);
+System.out.println("After tryToAddGrace : " + robinMark);    // still 38
 ```
 
-**Pass-by-value in action.** `tryToAddGrace` receives a **copy** of `38` in its parameter `mark`. It changes its copy to `40` (and prints it), but `nusratMark` in `main` is untouched.
+**Pass-by-value in action.** `tryToAddGrace` receives a **copy** of `38` in its parameter `mark`. It changes its copy to `40` (and prints it), but `robinMark` in `main` is untouched.
 
-> **বাংলায়:** এখানে **pass-by-value** হাতেকলমে দেখা যাচ্ছে। `tryToAddGrace` তার parameter `mark`-এ `38`-এর একটি **কপি** পায়। সে নিজের কপিটা `40` বানায় (আর প্রিন্টও করে), কিন্তু `main`-এর `nusratMark` যেমন ছিল তেমনই থাকে।
+> **বাংলায়:** এখানে **pass-by-value** হাতেকলমে দেখা যাচ্ছে। `tryToAddGrace` তার parameter `mark`-এ `38`-এর একটি **কপি** পায়। সে নিজের কপিটা `40` বানায় (আর প্রিন্টও করে), কিন্তু `main`-এর `robinMark` যেমন ছিল তেমনই থাকে।
 
 ---
 
 ```java
-nusratMark = addGrace(nusratMark);
+robinMark = addGrace(robinMark);
 ```
 
-The correct way: the method **returns** the new value, and `main` stores it in its own variable. Now `nusratMark` is `40`.
+The correct way: the method **returns** the new value, and `main` stores it in its own variable. Now `robinMark` is `40`.
 
-> **বাংলায়:** এটাই সঠিক উপায়: মেথড নতুন মানটা **return** করে, আর `main` সেটা নিজের ভেরিয়েবলে রেখে দেয়। এখন `nusratMark` হলো `40`।
+> **বাংলায়:** এটাই সঠিক উপায়: মেথড নতুন মানটা **return** করে, আর `main` সেটা নিজের ভেরিয়েবলে রেখে দেয়। এখন `robinMark` হলো `40`।
 
 ---
 
@@ -461,7 +461,7 @@ Average : 72.0
 Grade   : A
 Result  : PASSED
 --------------------------------
-Name    : Nusrat
+Name    : Robin
 Marks   : 35, 42, 31
 Total   : 108
 Average : 36.0
@@ -473,11 +473,11 @@ After tryToAddGrace : 38
 After addGrace      : 40
 ```
 
-**Why does "Inside tryToAddGrace" say 40 but the next line says 38?** Inside the method, the parameter `mark` (a copy) really did become `40`. But that copy disappeared when the method ended. `nusratMark` in `main` was never changed. Only when we **stored the returned value** (`nusratMark = addGrace(nusratMark);`) did it become `40`.
+**Why does "Inside tryToAddGrace" say 40 but the next line says 38?** Inside the method, the parameter `mark` (a copy) really did become `40`. But that copy disappeared when the method ended. `robinMark` in `main` was never changed. Only when we **stored the returned value** (`robinMark = addGrace(robinMark);`) did it become `40`.
 
 **Why is there a dashed line after every report?** `printReport` calls `printLine()` at its end. Writing it once inside the method means every report gets one automatically.
 
-> **বাংলায়:** **"Inside tryToAddGrace"-এ 40, অথচ পরের লাইনে 38 কেন?** মেথডের ভেতরে parameter `mark` (একটি কপি) সত্যিই `40` হয়েছিল। কিন্তু মেথড শেষ হতেই সেই কপি হারিয়ে গেছে; `main`-এর `nusratMark` কখনো বদলায়নি। যখন আমরা **ফেরত আসা মানটা রেখে দিলাম** (`nusratMark = addGrace(nusratMark);`), শুধু তখনই এটা `40` হলো।
+> **বাংলায়:** **"Inside tryToAddGrace"-এ 40, অথচ পরের লাইনে 38 কেন?** মেথডের ভেতরে parameter `mark` (একটি কপি) সত্যিই `40` হয়েছিল। কিন্তু মেথড শেষ হতেই সেই কপি হারিয়ে গেছে; `main`-এর `robinMark` কখনো বদলায়নি। যখন আমরা **ফেরত আসা মানটা রেখে দিলাম** (`robinMark = addGrace(robinMark);`), শুধু তখনই এটা `40` হলো।
 >
 > **প্রতিটি রিপোর্টের পরে ড্যাশের লাইন কেন?** `printReport` শেষে `printLine()` কল করে। মেথডের ভেতরে একবার লিখে দেওয়ায় প্রতিটি রিপোর্ট নিজে থেকেই একটি লাইন পায়।
 
@@ -494,7 +494,7 @@ These are the **real** messages the Java compiler prints.
 | 1 | No return type: `public static calculateTotal(int price, int quantity)` | `invalid method declaration; return type required` | Add one: `public static int calculateTotal(…)` (or `void`) |
 | 2 | A non-void method with no `return` (or a path without one) | `missing return statement` | Make **every** path end with `return value;` (often a final `else`) |
 | 3 | Returning a value from a `void` method: `return "Hello, " + name;` | `incompatible types: unexpected return value` | Change `void` to the right type, or print instead of returning |
-| 4 | Storing the result of a `void` method: `String s = printGreeting("Nusrat");` | `incompatible types: void cannot be converted to String` | A `void` method gives nothing back; just call it on its own line |
+| 4 | Storing the result of a `void` method: `String s = printGreeting("Robin");` | `incompatible types: void cannot be converted to String` | A `void` method gives nothing back; just call it on its own line |
 | 5 | Printing a `void` method: `System.out.println(printLine());` | `'void' type not allowed here` | `printLine();` |
 | 6 | Wrong number of arguments: `calculateTotal(450)` for two parameters | `method calculateTotal in class Test cannot be applied to given types;` … `required: int,int` `found: int` `reason: actual and formal argument lists differ in length` | Pass exactly as many arguments as there are parameters |
 | 7 | Wrong argument type: `calculateTotal("450", 3)` | `incompatible types: String cannot be converted to int` | Pass the right type: `calculateTotal(450, 3)` |

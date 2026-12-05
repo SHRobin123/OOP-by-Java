@@ -23,13 +23,13 @@ public class Main {
         // Each object gets its OWN holder, balance and (final) account number,
         // but they all share ONE totalAccounts counter.
         BankAccount rahim = new BankAccount("Rahim Uddin", 5000.0);
-        BankAccount nusrat = new BankAccount("Nusrat Jahan", 12000.0);
+        BankAccount robin = new BankAccount("Sabbir Hossain Robin", 12000.0);
         BankAccount tanvir = new BankAccount("Tanvir Ahmed", 800.0);
 
         System.out.println();
         System.out.println("=== Accounts opened ===");
         rahim.printStatement();      // printStatement() is a final method
-        nusrat.printStatement();
+        robin.printStatement();
         tanvir.printStatement();
         System.out.println("Total accounts: " + BankAccount.getTotalAccounts());
 
@@ -38,7 +38,7 @@ public class Main {
         System.out.println();
         System.out.println("=== Transactions (minimum balance: " + BankAccount.MIN_BALANCE + ") ===");
         rahim.deposit(1500.0);
-        nusrat.withdraw(2000.0);
+        robin.withdraw(2000.0);
         tanvir.withdraw(500.0);      // 800 - 500 = 300, below 500: refused
         rahim.deposit(-200.0);       // not a valid amount: refused
 
@@ -53,7 +53,7 @@ public class Main {
         System.out.println();
         System.out.println("=== Yearly interest at " + (BankAccount.getInterestRate() * 100) + "% ===");
         System.out.println(rahim.getHolderName() + "  : " + rahim.calculateYearlyInterest());
-        System.out.println(nusrat.getHolderName() + " : " + nusrat.calculateYearlyInterest());
+        System.out.println(robin.getHolderName() + " : " + robin.calculateYearlyInterest());
         System.out.println(tanvir.getHolderName() + " : " + tanvir.calculateYearlyInterest());
 
         BankAccount.setInterestRate(0.05);   // one line changes the rate for all accounts
@@ -61,7 +61,7 @@ public class Main {
         System.out.println();
         System.out.println("=== Yearly interest at " + (BankAccount.getInterestRate() * 100) + "% ===");
         System.out.println(rahim.getHolderName() + "  : " + rahim.calculateYearlyInterest());
-        System.out.println(nusrat.getHolderName() + " : " + nusrat.calculateYearlyInterest());
+        System.out.println(robin.getHolderName() + " : " + robin.calculateYearlyInterest());
         System.out.println(tanvir.getHolderName() + " : " + tanvir.calculateYearlyInterest());
 
         // STEP 6: final values stay fixed
@@ -87,13 +87,13 @@ public class Main {
  *
  *     === Accounts opened ===
  *     [Shapla Bank] Account 1001 | Rahim Uddin | Balance: 5000.0
- *     [Shapla Bank] Account 1002 | Nusrat Jahan | Balance: 12000.0
+ *     [Shapla Bank] Account 1002 | Sabbir Hossain Robin | Balance: 12000.0
  *     [Shapla Bank] Account 1003 | Tanvir Ahmed | Balance: 800.0
  *     Total accounts: 3
  *
  *     === Transactions (minimum balance: 500.0) ===
  *     Rahim Uddin deposited 1500.0. New balance: 6500.0
- *     Nusrat Jahan withdrew 2000.0. New balance: 10000.0
+ *     Sabbir Hossain Robin withdrew 2000.0. New balance: 10000.0
  *     Withdrawal of 500.0 refused for Tanvir Ahmed: balance cannot go below 500.0.
  *     Deposit refused: -200.0 is not a valid amount.
  *
@@ -103,12 +103,12 @@ public class Main {
  *
  *     === Yearly interest at 4.0% ===
  *     Rahim Uddin  : 260.0
- *     Nusrat Jahan : 400.0
+ *     Sabbir Hossain Robin : 400.0
  *     Tanvir Ahmed : 32.0
  *
  *     === Yearly interest at 5.0% ===
  *     Rahim Uddin  : 325.0
- *     Nusrat Jahan : 500.0
+ *     Sabbir Hossain Robin : 500.0
  *     Tanvir Ahmed : 40.0
  *
  *     === Summary ===

@@ -23,7 +23,7 @@ public class Practice {
         // The SAME marks, graded by two different rules.
         System.out.println("=== Example 1: Grading Strategies ===");
         ResultSheet sheet = new ResultSheet("CSE-1101", new LetterGrading());
-        sheet.addMarks("Nusrat", 86);
+        sheet.addMarks("Robin", 86);
         sheet.addMarks("Tanvir", 72.5);
         sheet.addMarks("Mitu", 58);
         sheet.addMarks("Sabbir", 35);
@@ -40,7 +40,7 @@ public class Practice {
         NewsFeed feed = new NewsFeed();
         feed.addPost(new FeedPost("Mitu", "Sunset at Cox's Bazar", 340, 180));
         feed.addPost(new FeedPost("Rafi", "Finished my Java lab!", 12, 5));
-        feed.addPost(new FeedPost("Nusrat", "Exam tips for CSE-1101", 510, 600));
+        feed.addPost(new FeedPost("Robin", "Exam tips for CSE-1101", 510, 600));
         feed.addPost(new FeedPost("Tanvir", "New coding vlog is live", 95, 30));
 
         feed.show("Latest first (default):");
@@ -84,7 +84,7 @@ public class Practice {
         for (String choice : userChoices) {
             // getOrDefault: if the format is unknown, fall back to TEXT
             ExportFormat format = formats.getOrDefault(choice, formats.get("TEXT"));
-            System.out.println(choice + " -> " + format.format("261010159", "Nusrat Jahan", 3.85));
+            System.out.println(choice + " -> " + format.format("261010159", "Sabbir Hossain Robin", 3.85));
         }
     }
 }
@@ -96,12 +96,12 @@ public class Practice {
  *
  *     === Example 1: Grading Strategies ===
  *     CSE-1101 (letter grades)
- *       Nusrat - 86.0 -> A+
+ *       Robin - 86.0 -> A+
  *       Tanvir - 72.5 -> A-
  *       Mitu - 58.0 -> B-
  *       Sabbir - 35.0 -> F
  *     CSE-1101 (pass/fail, pass mark 40)
- *       Nusrat - 86.0 -> PASS
+ *       Robin - 86.0 -> PASS
  *       Tanvir - 72.5 -> PASS
  *       Mitu - 58.0 -> PASS
  *       Sabbir - 35.0 -> FAIL
@@ -111,9 +111,9 @@ public class Practice {
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *     Most liked first:
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
@@ -121,7 +121,7 @@ public class Practice {
  *       Tanvir: New coding vlog is live (95 likes, 30 min ago)
  *       Rafi: Finished my Java lab! (12 likes, 5 min ago)
  *       Mitu: Sunset at Cox's Bazar (340 likes, 180 min ago)
- *       Nusrat: Exam tips for CSE-1101 (510 likes, 600 min ago)
+ *       Robin: Exam tips for CSE-1101 (510 likes, 600 min ago)
  *
  *     === Example 3: Interest Strategies ===
  *     Simple interest   | interest  24000.00 | you get 124000.00 Tk
@@ -129,10 +129,10 @@ public class Practice {
  *     Promo (+2000 Tk)  | interest  26000.00 | you get 126000.00 Tk
  *
  *     === Example 4: Export Format Strategies ===
- *     JSON -> {"id": "261010159", "name": "Nusrat Jahan", "cgpa": 3.85}
- *     CSV -> 261010159,Nusrat Jahan,3.85
- *     TEXT -> Nusrat Jahan (261010159) has a CGPA of 3.85
- *     XML -> Nusrat Jahan (261010159) has a CGPA of 3.85
+ *     JSON -> {"id": "261010159", "name": "Sabbir Hossain Robin", "cgpa": 3.85}
+ *     CSV -> 261010159,Sabbir Hossain Robin,3.85
+ *     TEXT -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
+ *     XML -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
  *
  * =====================================================================
  *  IMPORTANT NOTES
@@ -148,7 +148,7 @@ public class Practice {
  *     LetterGrading ওপর থেকে (>= 80 আগে) পরীক্ষা করে, আর প্রথম সত্য
  *     শর্তেই থামে: 72.5 পায় A- (>= 70), 58 পায় B- (>= 55)।
  *
- *  2. Students always print in the order they were added (Nusrat,
+ *  2. Students always print in the order they were added (Robin,
  *     Tanvir, Mitu, Sabbir) because ResultSheet uses a LinkedHashMap.
  *     A plain HashMap does not promise any order.
  *     বাংলায়: স্টুডেন্টরা যে ক্রমে যোগ হয়েছে সেই ক্রমেই ছাপা হয়, কারণ
@@ -157,7 +157,7 @@ public class Practice {
  *
  *  3. Example 2: the same 4 posts appear in 3 orders. Trending means
  *     likes per minute: Tanvir 95/30 = 3.17, Rafi 12/5 = 2.4,
- *     Mitu 340/180 = 1.89, Nusrat 510/600 = 0.85. The lambda compares
+ *     Mitu 340/180 = 1.89, Robin 510/600 = 0.85. The lambda compares
  *     b before a, so the HIGHEST value comes first. The (double) cast
  *     matters: without it, 12 / 5 is just 2 (integer division). Here
  *     the order happens to stay the same (3, 2, 1, 0), but close posts

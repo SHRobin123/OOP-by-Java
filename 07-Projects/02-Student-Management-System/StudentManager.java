@@ -46,7 +46,7 @@ public class StudentManager {
         return student;
     }
 
-    // Case-insensitive, partial match: "ah" finds "Nusrat Jahan", "Rahim Uddin" and "Tanvir Ahmed"
+    // Case-insensitive, partial match: "ah" finds "Sabbir Hossain Robin", "Rahim Uddin" and "Tanvir Ahmed"
     public List<Student> searchByName(String keyword) {
         String needle = (keyword == null) ? "" : keyword.trim().toLowerCase();
         return students.values().stream()
@@ -136,14 +136,13 @@ public class StudentManager {
  *  StudentManager prints NOTHING itself. It returns lists and numbers,
  *  and Main prints them:
  *
- *  searchByName("AH") returns 3 students (section 8):
- *        261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
- *        261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
- *        261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
+ *  searchByName("AH") returns 2 students (section 8):
+ *        261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+ *        261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
  *  topStudents(3) returns the first 3 of sortedByCgpa():
- *        Farhana Akter  3.93
- *        Tanvir Ahmed   3.81
- *        Nusrat Jahan   3.79
+ *        Farhana Akter          3.93
+ *        Tanvir Ahmed           3.81
+ *        Sabbir Hossain Robin   3.79
  *  averageCgpa() returns 3.228:
  *     Average CGPA: 3.23
  *  findById("261099999") and addStudent(same ID) throw (section 10):
@@ -164,7 +163,7 @@ public class StudentManager {
  *     বাংলায়: বেশি CGPA আগে; সমান হলে নামের ক্রমে সাজানো হয়।
  *
  *  3. searchByName() ignores case and matches any part of the name, so
- *     "AH" finds JAHan, RAHim and AHmed, but not Farhana or Sadia.
+ *     "AH" finds RAHim and AHmed, but not Farhana, Sadia or Robin.
  *     বাংলায়: সার্চ বড়-ছোট হাতের পার্থক্য দেখে না, নামের যেকোনো অংশ মেলায়।
  *
  *  4. findById() never returns null. A missing ID throws the checked

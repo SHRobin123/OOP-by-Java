@@ -28,7 +28,7 @@ public class Student {
         return cgpa;
     }
 
-    // Object -> text, for SAVING.  Example: 261010101,Nusrat Jahan,3.85
+    // Object -> text, for SAVING.  Example: 261010101,Sabbir Hossain Robin,3.85
     public String toCsvLine() {
         return id + "," + name + "," + cgpa;
     }
@@ -36,7 +36,7 @@ public class Student {
     // Text -> object, for LOADING. The exact reverse of toCsvLine().
     // static: we don't have a Student yet; this method creates one.
     public static Student fromCsvLine(String line) {
-        String[] parts = line.split(",");          // ["261010101", "Nusrat Jahan", "3.85"]
+        String[] parts = line.split(",");          // ["261010101", "Sabbir Hossain Robin", "3.85"]
         String id = parts[0];
         String name = parts[1];
         double cgpa = Double.parseDouble(parts[2]); // text "3.85" -> number 3.85
@@ -74,13 +74,13 @@ public class Student {
  *  Student prints NOTHING itself. Its methods return text or objects:
  *
  *  toString() gives the screen text in STEP 1 and STEP 3:
- *       Nusrat Jahan (261010101), CGPA 3.85
+ *       Sabbir Hossain Robin (261010101), CGPA 3.85
  *       Tanvir Hasan (261010102), CGPA 3.1
  *       Farhana Akter (261010103), CGPA 3.62
  *
  *  toCsvLine() gives the line saved in students.txt. In STEP 5 you see
  *  those lines, after the "1: " number that Main adds:
- *     1: 261010101,Nusrat Jahan,3.85
+ *     1: 261010101,Sabbir Hossain Robin,3.85
  *     2: 261010102,Tanvir Hasan,3.1
  *     3: 261010103,Farhana Akter,3.62
  *     4: 261010104,Rakib Hossain,2.95
@@ -94,7 +94,7 @@ public class Student {
  *
  *  1. toCsvLine() and fromCsvLine() are exact opposites:
  *     object -> text for SAVING, text -> object for LOADING.
- *     split(",") cuts "261010101,Nusrat Jahan,3.85" into 3 parts, and
+ *     split(",") cuts "261010101,Sabbir Hossain Robin,3.85" into 3 parts, and
  *     Double.parseDouble("3.85") turns the text back into a number.
  *     বাংলায়: toCsvLine() অবজেক্টকে লেখায় বদলায় (সেভ করতে), আর
  *     fromCsvLine() লেখা থেকে আবার অবজেক্ট বানায় (লোড করতে)।
@@ -105,9 +105,9 @@ public class Student {
  *     নতুন Student বানায়। তাই ক্লাসের নাম দিয়ে কল করা হয়।
  *
  *  3. A broken line crashes fromCsvLine():
- *         "261010101,Nusrat Jahan"       (no CGPA)
+ *         "261010101,Sabbir Hossain Robin"       (no CGPA)
  *         java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
- *         "261010101,Nusrat Jahan,abc"   (CGPA is not a number)
+ *         "261010101,Sabbir Hossain Robin,abc"   (CGPA is not a number)
  *         java.lang.NumberFormatException: For input string: "abc"
  *     বাংলায়: লাইনে CGPA না থাকলে parts[2] পাওয়া যায় না, আর CGPA-র
  *     জায়গায় লেখা থাকলে সংখ্যায় রূপান্তর করা যায় না; দুই ক্ষেত্রেই

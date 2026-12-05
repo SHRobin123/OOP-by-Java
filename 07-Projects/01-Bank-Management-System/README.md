@@ -71,7 +71,7 @@ A bank is the classic first OOP project because the real world already thinks in
 | Method overriding | `@Override getAvailableToWithdraw()`, `getAccountType()`, `toString()` | Each class gives its own answer to the same question |
 | Enum | `TransactionType` (`DEPOSIT`, `WITHDRAWAL`, `INTEREST`) | A fixed list of kinds: a typo becomes a compile error |
 | Immutable object | `Transaction`: all fields `final`, no setters | History must never be rewritten |
-| String formatting | `String.format("T%04d", …)`, `"%-9s %-8s %-18s Tk %,11.2f"`, `trim().toUpperCase()` | Neat tables, ids like `T0007`, and user input like `" acc-1001 "` cleaned up |
+| String formatting | `String.format("T%04d", …)`, `"%-9s %-8s %-22s Tk %,11.2f"`, `trim().toUpperCase()` | Neat tables, ids like `T0007`, and user input like `" acc-1001 "` cleaned up |
 | Custom checked exception | `InsufficientBalanceException` with `getShortfall()` | A refused withdrawal is a normal business event the caller **must** handle |
 | Unchecked exceptions | `IllegalArgumentException` (bad values), `UnsupportedOperationException` (read-only history) | Programming or typing mistakes, caught where it makes sense |
 | Collections | `ArrayList<Transaction>` in `Account`, `LinkedHashMap<String, Account>` in `Bank` | A growing history; fast lookup by account number in a predictable order |
@@ -566,11 +566,11 @@ for (Account account : bank.getAllAccounts()) {
 }
 ```
 
-The first shows that once an exception is thrown, the rest of the `try` block is skipped ("This line is never reached." is never printed), and that the exception's extra data is useful. The second is polymorphism in a loop: the variable type is `Account`, but each call runs the version that belongs to the **real** object (savings: balance − 1,000; current: balance + overdraft). Section 7 also shows that an **interface type** can hold an object: `InterestBearing saver = nusrat;`.
+The first shows that once an exception is thrown, the rest of the `try` block is skipped ("This line is never reached." is never printed), and that the exception's extra data is useful. The second is polymorphism in a loop: the variable type is `Account`, but each call runs the version that belongs to the **real** object (savings: balance − 1,000; current: balance + overdraft). Section 7 also shows that an **interface type** can hold an object: `InterestBearing saver = robin;`.
 
 The `money()` helper formats every amount the same way (`Tk 12,500.00`), and `printAccounts()` prints a table whose rows come from `Account.toString()`.
 
-> **বাংলায়:** পুরো সিস্টেমের একটি স্ক্রিপ্ট করা ভ্রমণ, ১০টি নম্বর দেওয়া অংশে। ডেটা নির্দিষ্ট আর কোনো ইনপুট লাগে না, তাই প্রতিবার আউটপুট একই আসে (সেকশন ৭-এর সাথে মিলিয়ে দেখো)। প্রতিটি ক্লাস কীভাবে সঠিকভাবে ডাকতে হয়, `Main` তারও একটি নমুনা। প্রথম অংশে দেখো, exception ছোড়া হলে `try` ব্লকের বাকি অংশ আর চলে না ("This line is never reached." কখনো প্রিন্ট হয় না), আর exception-এর বাড়তি তথ্য (`getShortfall()`) কাজে লাগে। দ্বিতীয় অংশে loop-এর ভেতরে polymorphism: ভেরিয়েবলের টাইপ `Account`, কিন্তু প্রতিটি কলে **আসল** অবজেক্টের মেথডটাই চলে (সেভিংস: ব্যালেন্স − 1,000; কারেন্ট: ব্যালেন্স + ওভারড্রাফট)। সেকশন ৭-এ দেখবে একটি **interface টাইপের** ভেরিয়েবলেও অবজেক্ট রাখা যায়: `InterestBearing saver = nusrat;`। `money()` helper প্রতিটি অঙ্ক একইভাবে সাজায়, আর `printAccounts()`-এর টেবিলের প্রতিটি সারি আসে `Account.toString()` থেকে।
+> **বাংলায়:** পুরো সিস্টেমের একটি স্ক্রিপ্ট করা ভ্রমণ, ১০টি নম্বর দেওয়া অংশে। ডেটা নির্দিষ্ট আর কোনো ইনপুট লাগে না, তাই প্রতিবার আউটপুট একই আসে (সেকশন ৭-এর সাথে মিলিয়ে দেখো)। প্রতিটি ক্লাস কীভাবে সঠিকভাবে ডাকতে হয়, `Main` তারও একটি নমুনা। প্রথম অংশে দেখো, exception ছোড়া হলে `try` ব্লকের বাকি অংশ আর চলে না ("This line is never reached." কখনো প্রিন্ট হয় না), আর exception-এর বাড়তি তথ্য (`getShortfall()`) কাজে লাগে। দ্বিতীয় অংশে loop-এর ভেতরে polymorphism: ভেরিয়েবলের টাইপ `Account`, কিন্তু প্রতিটি কলে **আসল** অবজেক্টের মেথডটাই চলে (সেভিংস: ব্যালেন্স − 1,000; কারেন্ট: ব্যালেন্স + ওভারড্রাফট)। সেকশন ৭-এ দেখবে একটি **interface টাইপের** ভেরিয়েবলেও অবজেক্ট রাখা যায়: `InterestBearing saver = robin;`। `money()` helper প্রতিটি অঙ্ক একইভাবে সাজায়, আর `printAccounts()`-এর টেবিলের প্রতিটি সারি আসে `Account.toString()` থেকে।
 
 ### 5.10 `Practice.java`: the interactive menu
 
@@ -655,14 +655,14 @@ This is the exact output of `java Main.java`:
 
 === 1. Opening accounts ===
 [OK] Opened ACC-1001 (Savings) for Rahim Uddin
-[OK] Opened ACC-1002 (Savings) for Nusrat Jahan
+[OK] Opened ACC-1002 (Savings) for Sabbir Hossain Robin
 [OK] Opened ACC-1003 (Current) for Karim Traders
 
-Account   Type     Holder             Balance
+Account   Type     Holder                 Balance
 --------- -------- ------------------ --------------
-ACC-1001  Savings  Rahim Uddin        Tk    5,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   20,000.00
-ACC-1003  Current  Karim Traders      Tk   15,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   20,000.00
+ACC-1003  Current  Karim Traders          Tk   15,000.00
 
 === 2. Deposits ===
 [OK] Deposited Tk 2,500.00 into ACC-1001. Balance: Tk 7,500.00
@@ -700,12 +700,12 @@ ACC-1004  Savings  can withdraw up to Tk 2,000.00
 === 7. Monthly interest ===
 Savings interest rate: 6.0% per year
 [OK] Interest paid this month: Tk 287.50 (current accounts earn none)
-Account   Type     Holder             Balance
+Account   Type     Holder                 Balance
 --------- -------- ------------------ --------------
-ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
-ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
-ACC-1003  Current  Karim Traders      Tk   12,000.00
-ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ACC-1003  Current  Karim Traders          Tk   12,000.00
+ACC-1004  Savings  Sadia Islam            Tk    3,015.00
 
 === 8. Statement of ACC-1001 (Rahim Uddin) ===
 T0001  DEPOSIT     Tk   5,000.00  balance Tk   5,000.00  Opening deposit
@@ -716,20 +716,20 @@ T0011  INTEREST    Tk      22.50  balance Tk   4,522.50  Monthly interest
 
 === 9. Reports ===
 Sorted by balance (highest first):
-Account   Type     Holder             Balance
+Account   Type     Holder                 Balance
 --------- -------- ------------------ --------------
-ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
-ACC-1003  Current  Karim Traders      Tk   12,000.00
-ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
-ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ACC-1003  Current  Karim Traders          Tk   12,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ACC-1004  Savings  Sadia Islam            Tk    3,015.00
 
 Sorted by holder name (A-Z):
-Account   Type     Holder             Balance
+Account   Type     Holder                 Balance
 --------- -------- ------------------ --------------
-ACC-1003  Current  Karim Traders      Tk   12,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
-ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
-ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ACC-1003  Current  Karim Traders          Tk   12,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ACC-1004  Savings  Sadia Islam            Tk    3,015.00
 
 Savings accounts : 3
 Current accounts : 1
@@ -745,13 +745,13 @@ How to read the important numbers:
 - **Section 4:** Karim can use his Tk 15,000 **plus** a Tk 10,000 overdraft. After paying Tk 20,000 he is at −5,000, so only Tk 5,000 more is possible (−5,000 + 10,000). After the limit is raised to Tk 20,000, Tk 8,000 is fine (−13,000), and the day's sales bring him back above zero.
 - **Section 5:** five bad requests are refused, and Sadia's account still gets `ACC-1004`, the very next number.
 - **Section 6:** savings = balance − 1,000 (4,500 → 3,500; 50,000 → 49,000; 3,000 → 2,000); current = balance + limit (12,000 + 20,000 = 32,000). One loop, two rules.
-- **Section 7:** interest is balance × 6% ÷ 12: Rahim 22.50 + Nusrat 250.00 + Sadia 15.00 = **287.50**. Karim's current account earns nothing.
+- **Section 7:** interest is balance × 6% ÷ 12: Rahim 22.50 + Robin 250.00 + Sadia 15.00 = **287.50**. Karim's current account earns nothing.
 - **Section 8:** Rahim's transactions are `T0001`, `T0004`, `T0006`, `T0011` because all accounts share one transaction counter. The refused Tk 4,000 withdrawal is **not** in the statement: it never happened.
 - **Section 9:** 50,250 + 12,000 + 4,522.50 + 3,015 = **69,787.50**.
 
 > **বাংলায়:** গুরুত্বপূর্ণ সংখ্যাগুলো এভাবে পড়ো। **৩ নম্বরে** রহিমের Tk 4,500 আছে আর Tk 1,000 রেখে দিতে হবে, তাই সর্বোচ্চ Tk 3,500 তোলা যায়; Tk 4,000 চাইলে Tk 500 কম পড়ে, আর ব্যালেন্স Tk 4,500-ই থাকে। **৪ নম্বরে** করিম তার Tk 15,000-এর **সাথে** Tk 10,000 ওভারড্রাফটও ব্যবহার করতে পারে; Tk 20,000 দেওয়ার পর ব্যালেন্স −5,000, তাই আর মাত্র Tk 5,000 তোলা সম্ভব। সীমা Tk 20,000 করার পর Tk 8,000 তোলা যায় (−13,000), আর দিনের বিক্রির টাকা জমা দিয়ে সে আবার শূন্যের ওপরে ওঠে।
 >
-> **৫ নম্বরে** পাঁচটি ভুল অনুরোধ বাতিল হয়, তবুও সাদিয়ার অ্যাকাউন্ট ঠিক পরের নম্বর `ACC-1004` পায়। **৬ নম্বরে** একই loop দুটি নিয়ম মানে: সেভিংসে ব্যালেন্স − 1,000, কারেন্টে ব্যালেন্স + সীমা। **৭ নম্বরে** সুদ = ব্যালেন্স × 6% ÷ 12: রহিম 22.50 + নুসরাত 250.00 + সাদিয়া 15.00 = **287.50**; করিমের কারেন্ট অ্যাকাউন্ট কিছুই পায় না। **৮ নম্বরে** রহিমের লেনদেনের নম্বর `T0001`, `T0004`, `T0006`, `T0011`, কারণ সব অ্যাকাউন্ট একটিই কাউন্টার শেয়ার করে; আর বাতিল হওয়া Tk 4,000-এর উত্তোলন স্টেটমেন্টে **নেই**, কারণ সেটা কখনো ঘটেইনি। **৯ নম্বরে** 50,250 + 12,000 + 4,522.50 + 3,015 = **69,787.50**।
+> **৫ নম্বরে** পাঁচটি ভুল অনুরোধ বাতিল হয়, তবুও সাদিয়ার অ্যাকাউন্ট ঠিক পরের নম্বর `ACC-1004` পায়। **৬ নম্বরে** একই loop দুটি নিয়ম মানে: সেভিংসে ব্যালেন্স − 1,000, কারেন্টে ব্যালেন্স + সীমা। **৭ নম্বরে** সুদ = ব্যালেন্স × 6% ÷ 12: রহিম 22.50 + রবিন 250.00 + সাদিয়া 15.00 = **287.50**; করিমের কারেন্ট অ্যাকাউন্ট কিছুই পায় না। **৮ নম্বরে** রহিমের লেনদেনের নম্বর `T0001`, `T0004`, `T0006`, `T0011`, কারণ সব অ্যাকাউন্ট একটিই কাউন্টার শেয়ার করে; আর বাতিল হওয়া Tk 4,000-এর উত্তোলন স্টেটমেন্টে **নেই**, কারণ সেটা কখনো ঘটেইনি। **৯ নম্বরে** 50,250 + 12,000 + 4,522.50 + 3,015 = **69,787.50**।
 
 ---
 
@@ -855,11 +855,11 @@ Current balance: Tk 7,035.00
 5. Account statement      6. List accounts
 7. Add monthly interest   8. Change overdraft limit
 0. Exit
-Choose an option: Account   Type     Holder             Balance
+Choose an option: Account   Type     Holder                 Balance
 --------- -------- ------------------ --------------
-ACC-1001  Savings  Rahim Uddin        Tk    7,035.00
-ACC-1003  Savings  Sadia Islam        Tk    3,015.00
-ACC-1002  Current  Karim Traders      Tk   -5,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    7,035.00
+ACC-1003  Savings  Sadia Islam            Tk    3,015.00
+ACC-1002  Current  Karim Traders          Tk   -5,000.00
 Total money held: Tk 5,050.00
 
 -------------------- MENU --------------------
@@ -902,7 +902,7 @@ These are the **real** messages printed by the Java compiler (or at runtime, whe
 | 5 | Changing the balance directly: `account.balance = 1000000;` | `balance has private access in Account` | Use `deposit()` / `withdraw()`, which check the amount and record a transaction |
 | 6 | A child constructor that doesn't call `super(...)` | `constructor Account in class Account cannot be applied to given types;` | `Account` has no empty constructor, so write `super(holderName, openingDeposit, minimum);` as the **first** line |
 | 7 | Calling a child-only method through a parent variable: `Account a = karim; a.setOverdraftLimit(5000);` | `cannot find symbol` / `symbol: method setOverdraftLimit(int)` / `location: variable a of type Account` | Check the type first: `if (a instanceof CurrentAccount current) current.setOverdraftLimit(5000);` |
-| 8 | The same with interest: `Account a = nusrat; a.addMonthlyInterest();` | `cannot find symbol` / `symbol: method addMonthlyInterest()` / `location: variable a of type Account` | `if (a instanceof InterestBearing saver) saver.addMonthlyInterest();` |
+| 8 | The same with interest: `Account a = robin; a.addMonthlyInterest();` | `cannot find symbol` / `symbol: method addMonthlyInterest()` / `location: variable a of type Account` | `if (a instanceof InterestBearing saver) saver.addMonthlyInterest();` |
 | 9 | A typo in an enum value: `TransactionType.DEPOSITT` | `cannot find symbol` / `symbol: variable DEPOSITT` / `location: class TransactionType` | Use one of the declared values: `DEPOSIT`, `WITHDRAWAL`, `INTEREST` |
 | 10 | Changing a constant: `SavingsAccount.MINIMUM_BALANCE = 0;` | `cannot assign a value to static final variable MINIMUM_BALANCE` | Constants never change. If the rule must be configurable, make it a normal field with a validating setter |
 | 11 | Calling an instance method on the class: `Account.getBalance()` | `non-static method getBalance() cannot be referenced from a static context` | Call it on an object: `rahim.getBalance()`. Only `static` methods are called on the class |

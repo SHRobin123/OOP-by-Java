@@ -11,7 +11,7 @@ public class Practice {
 
         // ---------- Example 1: Student management ----------
         // Each piece of data gets its own, clearly named variable.
-        String studentName = "Nusrat Jahan";
+        String studentName = "Sabbir Hossain Robin";
         String studentId = "261010159";   // an ID is text: we never do math on it
         String department = "CSE";
         int semester = 2;
@@ -97,7 +97,7 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Student Record ===
- *     Welcome, Nusrat Jahan!
+ *     Welcome, Sabbir Hossain Robin!
  *     ID         : 261010159
  *     Department : CSE
  *     Semester   : 2

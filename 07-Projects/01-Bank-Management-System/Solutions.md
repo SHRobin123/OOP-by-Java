@@ -251,44 +251,44 @@ public class Exercise2 {
 
     public static void main(String[] args) {
         Bank bank = new Bank("Java Bank Ltd.");
-        SavingsAccount nusrat = bank.openSavingsAccount("Nusrat Jahan", 20000);
+        SavingsAccount robin = bank.openSavingsAccount("Sabbir Hossain Robin", 20000);
 
         // Two months of activity
         try {
-            nusrat.deposit(30000, "Salary for November");
-            nusrat.withdraw(2500, "ATM withdrawal");
-            nusrat.withdraw(1200, "Electricity bill");
+            robin.deposit(30000, "Salary for November");
+            robin.withdraw(2500, "ATM withdrawal");
+            robin.withdraw(1200, "Electricity bill");
             bank.addMonthlyInterestToAll();
-            nusrat.deposit(30000, "Salary for December");
-            nusrat.withdraw(5000, "ATM withdrawal");
-            nusrat.withdraw(850, "Internet bill");
+            robin.deposit(30000, "Salary for December");
+            robin.withdraw(5000, "ATM withdrawal");
+            robin.withdraw(850, "Internet bill");
         } catch (InsufficientBalanceException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
 
         System.out.println("All withdrawals:");
-        for (Transaction t : StatementTools.filterByType(nusrat, TransactionType.WITHDRAWAL)) {
+        for (Transaction t : StatementTools.filterByType(robin, TransactionType.WITHDRAWAL)) {
             System.out.println("  " + t);
         }
 
-        System.out.printf("Total deposits    : Tk %,.2f%n", StatementTools.total(nusrat, TransactionType.DEPOSIT));
-        System.out.printf("Total withdrawals : Tk %,.2f%n", StatementTools.total(nusrat, TransactionType.WITHDRAWAL));
-        System.out.printf("Total interest    : Tk %,.2f%n", StatementTools.total(nusrat, TransactionType.INTEREST));
+        System.out.printf("Total deposits    : Tk %,.2f%n", StatementTools.total(robin, TransactionType.DEPOSIT));
+        System.out.printf("Total withdrawals : Tk %,.2f%n", StatementTools.total(robin, TransactionType.WITHDRAWAL));
+        System.out.printf("Total interest    : Tk %,.2f%n", StatementTools.total(robin, TransactionType.INTEREST));
 
         System.out.println("Search \"SALARY\":");
-        for (Transaction t : StatementTools.search(nusrat, "SALARY")) {
+        for (Transaction t : StatementTools.search(robin, "SALARY")) {
             System.out.println("  " + t);
         }
-        System.out.println("Search \"bill\": " + StatementTools.search(nusrat, "bill").size() + " transactions");
+        System.out.println("Search \"bill\": " + StatementTools.search(robin, "bill").size() + " transactions");
 
         System.out.println();
-        StatementTools.printMiniStatement(nusrat, 3);
+        StatementTools.printMiniStatement(robin, 3);
 
         System.out.println();
-        System.out.println("Last 20 (only " + nusrat.getTransactions().size() + " exist): "
-                + StatementTools.lastN(nusrat, 20).size() + " transactions");
+        System.out.println("Last 20 (only " + robin.getTransactions().size() + " exist): "
+                + StatementTools.lastN(robin, 20).size() + " transactions");
         try {
-            StatementTools.lastN(nusrat, 0);
+            StatementTools.lastN(robin, 0);
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
@@ -312,7 +312,7 @@ Search "SALARY":
   T0006  DEPOSIT     Tk  30,000.00  balance Tk  76,531.50  Salary for December
 Search "bill": 2 transactions
 
---- Mini statement: ACC-1001, Nusrat Jahan (last 3) ---
+--- Mini statement: ACC-1001, Sabbir Hossain Robin (last 3) ---
 T0006  DEPOSIT     Tk  30,000.00  balance Tk  76,531.50  Salary for December
 T0007  WITHDRAWAL  Tk   5,000.00  balance Tk  71,531.50  ATM withdrawal
 T0008  WITHDRAWAL  Tk     850.00  balance Tk  70,681.50  Internet bill
@@ -412,9 +412,9 @@ public class Exercise3 {
 
     public static void main(String[] args) {
         Bank bank = new Bank("Java Bank Ltd.");
-        bank.openSavingsAccount("Rahim Uddin", 5000);       // ACC-1001
-        bank.openSavingsAccount("Nusrat Jahan", 20000);     // ACC-1002
-        bank.openCurrentAccount("Karim Traders", 15000);    // ACC-1003
+        bank.openSavingsAccount("Rahim Uddin", 5000);             // ACC-1001
+        bank.openSavingsAccount("Sabbir Hossain Robin", 20000);   // ACC-1002
+        bank.openCurrentAccount("Karim Traders", 15000);          // ACC-1003
         TransferService service = new TransferService(bank);
 
         double totalBefore = bank.getTotalBalance();
@@ -474,9 +474,9 @@ public class Exercise3 {
 ### Output
 
 ```
-ACC-1001  Savings  Rahim Uddin        Tk    5,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   20,000.00
-ACC-1003  Current  Karim Traders      Tk   15,000.00
+ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   20,000.00
+ACC-1003  Current  Karim Traders          Tk   15,000.00
 Transfer Tk 3,000.00 from ACC-1001 to ACC-1002: [OK]
 Transfer Tk 1,500.00 from ACC-1001 to ACC-1002: [ERROR] Cannot withdraw Tk 1,500.00 from ACC-1001. Available to withdraw: Tk 1,000.00
 Transfer Tk 20,000.00 from acc-1003 to ACC-1001: [OK]
@@ -484,9 +484,9 @@ Transfer Tk 1,000.00 from ACC-1002 to ACC-9999: [ERROR] No account found with nu
 Transfer Tk 500.00 from ACC-1002 to acc-1002: [ERROR] Cannot transfer to the same account.
 Transfer Tk -100.00 from ACC-1002 to ACC-1001: [ERROR] Transfer amount must be greater than zero.
 
-ACC-1001  Savings  Rahim Uddin        Tk   22,000.00
-ACC-1002  Savings  Nusrat Jahan       Tk   23,000.00
-ACC-1003  Current  Karim Traders      Tk   -5,000.00
+ACC-1001  Savings  Rahim Uddin            Tk   22,000.00
+ACC-1002  Savings  Sabbir Hossain Robin   Tk   23,000.00
+ACC-1003  Current  Karim Traders          Tk   -5,000.00
 Total before: Tk 40,000.00 | Total after: Tk 40,000.00
 Completed transfers: 2
 
@@ -658,8 +658,8 @@ public class Exercise4 {
 
     public static void main(String[] args) {
         Bank bank = new Bank("Java Bank Ltd.");
-        bank.openSavingsAccount("Nusrat Jahan", 50000);   // ACC-1001
-        bank.openSavingsAccount("Rahim Uddin", 5000);     // ACC-1002
+        bank.openSavingsAccount("Sabbir Hossain Robin", 50000);   // ACC-1001
+        bank.openSavingsAccount("Rahim Uddin", 5000);             // ACC-1002
         AtmMachine atm = new AtmMachine("Dhanmondi", bank);
 
         System.out.println("=== Day " + atm.getDay() + " at the " + atm.getLocation() + " ATM ===");
@@ -728,13 +728,13 @@ Statement of ACC-1001:
 
 The ATM adds **its own** rules on top of the account's rules, and each kind of problem has its own exception. A wrong amount or an unknown account is a mistake (`IllegalArgumentException`, unchecked). Hitting the daily limit is a normal event, so it gets a custom **checked** exception, `DailyLimitExceededException`, that carries `getRemainingToday()`. Not having enough money is still the account's business: `account.withdraw()` throws the existing `InsufficientBalanceException`, and the ATM just passes it on with `throws`. The runner's three `catch` blocks show the three outcomes with three labels.
 
-Two details make the ATM correct. First, the map key is `account.getAccountNumber()`, not the text the customer typed, so `acc-1001` and `ACC-1001` count against **one** limit (that's why the Tk 15,000 request was refused: only 12,500 was left). Second, the amount is added to today's total only **after** `account.withdraw()` succeeds. Rahim's Tk 4,500 attempt failed inside `withdraw()`, so step 5 never ran, and he still has his full Tk 20,000 for today. `startNewDay()` clears the map, which is why Nusrat can withdraw again on day 2.
+Two details make the ATM correct. First, the map key is `account.getAccountNumber()`, not the text the customer typed, so `acc-1001` and `ACC-1001` count against **one** limit (that's why the Tk 15,000 request was refused: only 12,500 was left). Second, the amount is added to today's total only **after** `account.withdraw()` succeeds. Rahim's Tk 4,500 attempt failed inside `withdraw()`, so step 5 never ran, and he still has his full Tk 20,000 for today. `startNewDay()` clears the map, which is why Robin can withdraw again on day 2.
 
 `amount % NOTE_SIZE != 0` uses the remainder operator on a `double`: 1,250 % 500 is 250, so it's refused; 12,500 % 500 is 0, so it's fine. As a bonus, `NaN % 500` is `NaN`, which is "not equal to 0", so `NaN` is refused too.
 
 > **বাংলায়:** ATM অ্যাকাউন্টের নিয়মের ওপরে **নিজের** নিয়ম যোগ করে, আর প্রতিটি সমস্যার জন্য আলাদা exception আছে। ভুল অঙ্ক বা অজানা অ্যাকাউন্ট মানে ভুল (`IllegalArgumentException`, unchecked)। দৈনিক সীমায় পৌঁছানো একটি স্বাভাবিক ঘটনা, তাই এর জন্য নিজের বানানো **checked** exception `DailyLimitExceededException`, যা `getRemainingToday()` তথ্য বহন করে। টাকা কম থাকা এখনো অ্যাকাউন্টের ব্যাপার: `account.withdraw()` আগের `InsufficientBalanceException` ছোড়ে, আর ATM সেটা `throws` দিয়ে সামনে পাঠিয়ে দেয়। Runner-এর তিনটি `catch` ব্লক তিনটি ফলাফল তিনটি লেবেলে দেখায়।
 >
-> দুটি জিনিস ATM-কে সঠিক রাখে। প্রথমত, map-এর key হলো `account.getAccountNumber()`, কাস্টমারের টাইপ করা লেখা নয়; তাই `acc-1001` আর `ACC-1001` **একই** সীমা থেকে কাটে। দ্বিতীয়ত, আজকের হিসাবে অঙ্ক যোগ হয় শুধু `account.withdraw()` **সফল হওয়ার পরে**; রহিমের Tk 4,500 তোলার চেষ্টা `withdraw()`-এর ভেতরেই ব্যর্থ হয়েছে, তাই তার আজকের পুরো Tk 20,000 সীমা অক্ষত আছে। `startNewDay()` map খালি করে দেয়, তাই দ্বিতীয় দিনে নুসরাত আবার টাকা তুলতে পারে। `amount % NOTE_SIZE != 0`-এ ভাগশেষ দিয়ে দেখা হয় অঙ্কটা 500-এর গুণিতক কিনা; বাড়তি সুবিধা হিসেবে `NaN % 500` হলো `NaN`, যা 0-এর সমান নয়, তাই `NaN`-ও বাতিল হয়।
+> দুটি জিনিস ATM-কে সঠিক রাখে। প্রথমত, map-এর key হলো `account.getAccountNumber()`, কাস্টমারের টাইপ করা লেখা নয়; তাই `acc-1001` আর `ACC-1001` **একই** সীমা থেকে কাটে। দ্বিতীয়ত, আজকের হিসাবে অঙ্ক যোগ হয় শুধু `account.withdraw()` **সফল হওয়ার পরে**; রহিমের Tk 4,500 তোলার চেষ্টা `withdraw()`-এর ভেতরেই ব্যর্থ হয়েছে, তাই তার আজকের পুরো Tk 20,000 সীমা অক্ষত আছে। `startNewDay()` map খালি করে দেয়, তাই দ্বিতীয় দিনে রবিন আবার টাকা তুলতে পারে। `amount % NOTE_SIZE != 0`-এ ভাগশেষ দিয়ে দেখা হয় অঙ্কটা 500-এর গুণিতক কিনা; বাড়তি সুবিধা হিসেবে `NaN % 500` হলো `NaN`, যা 0-এর সমান নয়, তাই `NaN`-ও বাতিল হয়।
 
 ---
 
@@ -876,9 +876,9 @@ public class Exercise5 {
     public static void main(String[] args) {
         Bank bank = new Bank("Java Bank Ltd.");
         bank.openSavingsAccount("Rahim Uddin", 20000);                             // ACC-1001
-        FixedDepositAccount nusratFd = new FixedDepositAccount("Nusrat Jahan", 100000, 3);
+        FixedDepositAccount robinFd = new FixedDepositAccount("Sabbir Hossain Robin", 100000, 3);
         FixedDepositAccount karimFd = new FixedDepositAccount("Karim Traders", 50000, 6);
-        bank.addAccount(nusratFd);                                                 // ACC-1002
+        bank.addAccount(robinFd);                                                  // ACC-1002
         bank.addAccount(karimFd);                                                  // ACC-1003
 
         // 1) Validation: wrong deposit, wrong term
@@ -906,17 +906,17 @@ public class Exercise5 {
         System.out.println();
         for (int month = 1; month <= 4; month++) {
             double paid = bank.addMonthlyInterestToAll();
-            System.out.printf("Month %d: bank paid Tk %,.2f | Nusrat's FD: %d month(s) left, matured: %b%n",
-                    month, paid, nusratFd.getMonthsLeft(), nusratFd.isMatured());
+            System.out.printf("Month %d: bank paid Tk %,.2f | Robin's FD: %d month(s) left, matured: %b%n",
+                    month, paid, robinFd.getMonthsLeft(), robinFd.isMatured());
         }
 
-        // 4) Nusrat's FD has matured: take everything out with the normal withdraw()
+        // 4) Robin's FD has matured: take everything out with the normal withdraw()
         System.out.println();
         try {
-            double amount = nusratFd.getBalance();
-            nusratFd.withdraw(amount, "FD matured: paid out");
-            System.out.printf("[OK] Nusrat collected Tk %,.2f (interest earned: Tk %,.2f)%n",
-                    amount, nusratFd.getInterestEarned());
+            double amount = robinFd.getBalance();
+            robinFd.withdraw(amount, "FD matured: paid out");
+            System.out.printf("[OK] Robin collected Tk %,.2f (interest earned: Tk %,.2f)%n",
+                    amount, robinFd.getInterestEarned());
         } catch (InsufficientBalanceException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
@@ -928,7 +928,7 @@ public class Exercise5 {
 
         // 6) Breaking a matured FD makes no sense
         try {
-            nusratFd.breakEarly();
+            robinFd.breakEarly();
         } catch (IllegalStateException e) {
             System.out.println("[ERROR] " + e.getMessage());
         }
@@ -976,12 +976,12 @@ public class Exercise5 {
 Accounts opened: 3 (the refused FDs did not use up a number)
 [ERROR] Cannot withdraw Tk 1,000.00 from ACC-1002. Available to withdraw: Tk 0.00
 
-Month 1: bank paid Tk 1,225.00 | Nusrat's FD: 2 month(s) left, matured: false
-Month 2: bank paid Tk 1,233.94 | Nusrat's FD: 1 month(s) left, matured: false
-Month 3: bank paid Tk 1,242.94 | Nusrat's FD: 0 month(s) left, matured: true
-Month 4: bank paid Tk 485.01 | Nusrat's FD: 0 month(s) left, matured: true
+Month 1: bank paid Tk 1,225.00 | Robin's FD: 2 month(s) left, matured: false
+Month 2: bank paid Tk 1,233.94 | Robin's FD: 1 month(s) left, matured: false
+Month 3: bank paid Tk 1,242.94 | Robin's FD: 0 month(s) left, matured: true
+Month 4: bank paid Tk 485.01 | Robin's FD: 0 month(s) left, matured: true
 
-[OK] Nusrat collected Tk 102,266.92 (interest earned: Tk 2,266.92)
+[OK] Robin collected Tk 102,266.92 (interest earned: Tk 2,266.92)
 Karim breaks his FD early. Interest he loses: Tk 1,516.96
 [OK] Karim received Tk 50,000.00
 [ERROR] ACC-1002 has already matured. Withdraw normally: there is no penalty.
@@ -995,28 +995,28 @@ Statement of ACC-1003 (Karim's FD):
   T0016  WITHDRAWAL  Tk   1,516.96  balance Tk  50,000.00  Penalty: interest lost
   T0017  WITHDRAWAL  Tk  50,000.00  balance Tk       0.00  FD broken early
 
-ACC-1001  Savings  Rahim Uddin        Tk   20,403.01
-ACC-1002  Fixed    Nusrat Jahan       Tk        0.00
-ACC-1003  Fixed    Karim Traders      Tk        0.00
+ACC-1001  Savings  Rahim Uddin            Tk   20,403.01
+ACC-1002  Fixed    Sabbir Hossain Robin   Tk        0.00
+ACC-1003  Fixed    Karim Traders          Tk        0.00
 ```
 
 ### Explanation
 
-`FixedDepositAccount` plugs into **two** existing systems at once. Because it `extends Account`, the bank can hold it and `withdraw()` works on it. Because it `implements InterestBearing`, `Bank.addMonthlyInterestToAll()` pays it: in month 1 the bank paid 100 (Rahim) + 750 (Nusrat) + 375 (Karim) = 1,225 without one changed line in `Bank`. The lock is just the answer to the one question `withdraw()` asks: `getAvailableToWithdraw()` returns 0 until the FD matures, so the existing withdrawal code refuses with "Available to withdraw: Tk 0.00".
+`FixedDepositAccount` plugs into **two** existing systems at once. Because it `extends Account`, the bank can hold it and `withdraw()` works on it. Because it `implements InterestBearing`, `Bank.addMonthlyInterestToAll()` pays it: in month 1 the bank paid 100 (Rahim) + 750 (Robin) + 375 (Karim) = 1,225 without one changed line in `Bank`. The lock is just the answer to the one question `withdraw()` asks: `getAvailableToWithdraw()` returns 0 until the FD matures, so the existing withdrawal code refuses with "Available to withdraw: Tk 0.00".
 
 **The constructor trick.** `super(...)` must be the first statement, so you can't write an `if` before it. But the arguments **inside** `super(...)` are evaluated first, so `super(holderName, deposit, minimumDepositFor(termMonths))` runs the term check before `Account`'s constructor takes a number. That's why both refused FDs left `Account.getTotalAccountsOpened()` at 3. The helper has to be `static`, because the object isn't ready yet. (Java 25 also allows plain statements before `super(...)`, as long as they don't use `this`, but the static-helper trick works in every Java version, including the one in your university lab.)
 
-**Interest and maturity.** Each call to `addMonthlyInterest()` counts one month. After 3 months Nusrat's FD has matured: it earns nothing more, which is why the bank paid much less in month 4 (only Rahim 101.51 + Karim 383.50 = 485.01). Its interest is compounded monthly (750 + 755.63 + 761.29 = 2,266.92), and the **normal** `withdraw()` now pays out everything, because `getAvailableToWithdraw()` returns the whole balance.
+**Interest and maturity.** Each call to `addMonthlyInterest()` counts one month. After 3 months Robin's FD has matured: it earns nothing more, which is why the bank paid much less in month 4 (only Rahim 101.51 + Karim 383.50 = 485.01). Its interest is compounded monthly (750 + 755.63 + 761.29 = 2,266.92), and the **normal** `withdraw()` now pays out everything, because `getAvailableToWithdraw()` returns the whole balance.
 
 **Breaking early.** `breakEarly()` sets `brokenEarly = true` first, which unlocks the balance, then withdraws the interest as a penalty and pays out the rest. Karim gets back exactly his Tk 50,000 and the statement shows both steps. `withdraw()` declares `InsufficientBalanceException`, which can't happen here, so the method catches it and turns it into an `IllegalStateException` ("this would be a bug"). Callers of `breakEarly()` therefore need no `try`/`catch`. `interestEarned` is rounded to paisa after every addition, so the penalty is exactly 1,516.96 and the final balance is exactly 0.00 (without the rounding, `double` arithmetic could leave something like 0.0000000001).
 
 **About the "think about it" question:** the answer is in the comment at the end of `Exercise5.java`. In short: keep `deposit()` final, and let it ask a `protected` "hook" method such as `acceptsDeposits()` (default `true`), the same way `withdraw()` asks `getAvailableToWithdraw()`. The FD overrides it to allow only the opening deposit. One warning: the opening deposit happens **inside** `Account`'s constructor, before `FixedDepositAccount`'s own fields are set, so the hook may only use the parent's state, as `getTransactions().isEmpty()` does. (This hook version was tested in a copy of the project: the FD opens normally, and a later `deposit(500)` is refused with `Fixed accounts take no deposits.`)
 
-> **বাংলায়:** `FixedDepositAccount` একসাথে **দুটি** বিদ্যমান ব্যবস্থায় যুক্ত হয়। `extends Account` থাকায় ব্যাংক এটা রাখতে পারে আর `withdraw()` এর ওপর কাজ করে; `implements InterestBearing` থাকায় `Bank.addMonthlyInterestToAll()` একে সুদ দেয়। প্রথম মাসে ব্যাংক 100 (রহিম) + 750 (নুসরাত) + 375 (করিম) = 1,225 দিয়েছে, `Bank`-এর একটি লাইনও না বদলে। টাকা আটকে রাখার পুরো ব্যবস্থাটা আসলে `withdraw()`-এর একটি প্রশ্নের উত্তর মাত্র: মেয়াদ শেষ না হওয়া পর্যন্ত `getAvailableToWithdraw()` 0 ফেরত দেয়।
+> **বাংলায়:** `FixedDepositAccount` একসাথে **দুটি** বিদ্যমান ব্যবস্থায় যুক্ত হয়। `extends Account` থাকায় ব্যাংক এটা রাখতে পারে আর `withdraw()` এর ওপর কাজ করে; `implements InterestBearing` থাকায় `Bank.addMonthlyInterestToAll()` একে সুদ দেয়। প্রথম মাসে ব্যাংক 100 (রহিম) + 750 (রবিন) + 375 (করিম) = 1,225 দিয়েছে, `Bank`-এর একটি লাইনও না বদলে। টাকা আটকে রাখার পুরো ব্যবস্থাটা আসলে `withdraw()`-এর একটি প্রশ্নের উত্তর মাত্র: মেয়াদ শেষ না হওয়া পর্যন্ত `getAvailableToWithdraw()` 0 ফেরত দেয়।
 >
 > **কনস্ট্রাক্টরের কৌশল:** `super(...)` প্রথম statement হতে হবে, তাই এর আগে `if` লেখা যায় না। কিন্তু `super(...)`-এর বন্ধনীর **ভেতরের** argument আগে হিসাব হয়, তাই `minimumDepositFor(termMonths)` মেয়াদ যাচাই করে ফেলে `Account` নম্বর নেওয়ার আগেই; এজন্যই বাতিল হওয়া দুটি FD-র পরেও মোট অ্যাকাউন্ট 3। Helper মেথডটা `static` হতে হবে, কারণ তখনো অবজেক্ট তৈরি হয়নি। (Java 25-এ `this` ব্যবহার না করলে `super(...)`-এর আগে সাধারণ statement লেখারও সুযোগ আছে, কিন্তু static helper-এর কৌশলটা সব জাভা সংস্করণে চলে, তোমার বিশ্ববিদ্যালয়ের ল্যাবেরটাতেও।)
 >
-> **সুদ আর মেয়াদপূর্তি:** প্রতিবার `addMonthlyInterest()` ডাকলে এক মাস গোনা হয়। ৩ মাস পর নুসরাতের FD-র মেয়াদ শেষ; তখন আর সুদ যোগ হয় না, তাই চতুর্থ মাসে ব্যাংক অনেক কম দিয়েছে। মেয়াদ শেষ হলে **সাধারণ** `withdraw()` দিয়েই পুরো টাকা তোলা যায়। **আগে ভাঙা:** `breakEarly()` প্রথমে `brokenEarly = true` করে টাকা খুলে দেয়, তারপর অর্জিত সুদ জরিমানা হিসেবে কেটে বাকিটা ফেরত দেয়; করিম ঠিক তার Tk 50,000 ফেরত পেয়েছে। এখানে `InsufficientBalanceException` ঘটতেই পারে না, তাই মেথডের ভেতরেই সেটা ধরে `IllegalStateException`-এ রূপান্তর করা হয়েছে, ফলে caller-কে `try`/`catch` লিখতে হয় না। প্রতিবার যোগ করার পর `interestEarned` পয়সা পর্যন্ত রাউন্ড করা হয়, তাই শেষ ব্যালেন্স ঠিক 0.00 আসে।
+> **সুদ আর মেয়াদপূর্তি:** প্রতিবার `addMonthlyInterest()` ডাকলে এক মাস গোনা হয়। ৩ মাস পর রবিনের FD-র মেয়াদ শেষ; তখন আর সুদ যোগ হয় না, তাই চতুর্থ মাসে ব্যাংক অনেক কম দিয়েছে। মেয়াদ শেষ হলে **সাধারণ** `withdraw()` দিয়েই পুরো টাকা তোলা যায়। **আগে ভাঙা:** `breakEarly()` প্রথমে `brokenEarly = true` করে টাকা খুলে দেয়, তারপর অর্জিত সুদ জরিমানা হিসেবে কেটে বাকিটা ফেরত দেয়; করিম ঠিক তার Tk 50,000 ফেরত পেয়েছে। এখানে `InsufficientBalanceException` ঘটতেই পারে না, তাই মেথডের ভেতরেই সেটা ধরে `IllegalStateException`-এ রূপান্তর করা হয়েছে, ফলে caller-কে `try`/`catch` লিখতে হয় না। প্রতিবার যোগ করার পর `interestEarned` পয়সা পর্যন্ত রাউন্ড করা হয়, তাই শেষ ব্যালেন্স ঠিক 0.00 আসে।
 >
 > **"ভেবে দেখো" প্রশ্নের উত্তর** `Exercise5.java`-র শেষের কমেন্টে আছে। সংক্ষেপে: `deposit()` `final`-ই থাকবে, কিন্তু এটা আগে একটি `protected` "hook" মেথড (যেমন `acceptsDeposits()`, default `true`) জিজ্ঞেস করবে, ঠিক যেমন `withdraw()` জিজ্ঞেস করে `getAvailableToWithdraw()`। FD সেটা override করে শুধু প্রথম জমাটা অনুমোদন করবে। একটি সতর্কতা: প্রথম জমা হয় `Account`-এর কনস্ট্রাক্টরের **ভেতরে**, `FixedDepositAccount`-এর নিজের field তৈরির আগেই; তাই hook শুধু parent-এর অবস্থা ব্যবহার করতে পারবে, যেমন `getTransactions().isEmpty()`। (এই hook সংস্করণটা প্রজেক্টের একটি কপিতে পরীক্ষা করা হয়েছে: FD স্বাভাবিকভাবে খোলে, আর পরে `deposit(500)` দিলে `Fixed accounts take no deposits.` বলে বাতিল হয়।)
 

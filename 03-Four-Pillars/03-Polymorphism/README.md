@@ -170,7 +170,7 @@ payment.getLastFourDigits();    // error: cannot find symbol (Payment has no suc
 
 ```java
 Payment[] payments = {
-    new CardPayment("Nusrat", "1234"),
+    new CardPayment("Robin", "1234"),
     new BkashPayment("Karim", "01700-000001"),
     new CashPayment("Mitu")
 };
@@ -294,7 +294,7 @@ In `CardPayment.java`: the override. Same name, same parameter (`double amount`)
 
 ```java
 Payment[] payments = {
-    new CardPayment("Nusrat", "1234"),
+    new CardPayment("Robin", "1234"),
     new BkashPayment("Karim", "01700-000001"),
     new CashPayment("Mitu")
 };
@@ -357,18 +357,18 @@ Whole cart           : 2070.0
 [Card]  Rahim: 2000.0 Tk charged to card ****4821 (bank fee 30.0 Tk)
 
 === 3. Dynamic method dispatch ===
-[Card]  Nusrat: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
+[Card]  Robin: 1200.0 Tk charged to card ****1234 (bank fee 18.0 Tk)
 [bKash] Karim: 850.0 Tk sent from 01700-000001
 [Cash]  Mitu: please keep 640.0 Tk ready for the delivery person
 
 === 4. instanceof + downcasting ===
-Nusrat does not need an OTP
+Robin does not need an OTP
 Karim uses bKash:
         OTP sent to 01700-000001
 Mitu does not need an OTP
 
 === 5. Pattern-matching instanceof ===
-Card on file for Nusrat: ****1234
+Card on file for Robin: ****1234
 ```
 
 **`java Practice.java`**

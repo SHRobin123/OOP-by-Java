@@ -148,10 +148,10 @@ public abstract class Account {
     }
 
     // One table row, for example:
-    // ACC-1001  Savings  Rahim Uddin         Tk    5,000.00
+    // ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
     @Override
     public String toString() {
-        return String.format("%-9s %-8s %-18s Tk %,11.2f",
+        return String.format("%-9s %-8s %-22s Tk %,11.2f",
                 accountNumber, getAccountType(), holderName, balance);
     }
 }
@@ -184,7 +184,7 @@ public abstract class Account {
  *  back data, and Main prints it.
  *
  *  toString() gives one table row; printAccounts() in Main prints it:
- *     ACC-1001  Savings  Rahim Uddin        Tk    5,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
  *  getAccountNumber(), getAccountType(), getHolderName() fill this line:
  *     [OK] Opened ACC-1001 (Savings) for Rahim Uddin
  *  deposit(-500) and the constructor throw; Main's catch blocks print:

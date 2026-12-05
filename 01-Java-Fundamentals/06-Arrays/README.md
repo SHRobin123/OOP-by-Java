@@ -41,7 +41,7 @@ A teacher doesn't keep 40 separate pieces of paper. She keeps **one mark sheet**
 |---|---|---|
 | 0 | Rahim | 78 |
 | 1 | Karim | 92 |
-| 2 | Nusrat | 65 |
+| 2 | Robin | 65 |
 | 3 | Tania | 88 |
 | 4 | Sabbir | 71 |
 
@@ -103,7 +103,7 @@ When you already know the values, list them in `{ }`:
 
 ```java
 int[] marks = {78, 92, 65, 88, 71};
-String[] names = {"Rahim", "Karim", "Nusrat"};
+String[] names = {"Rahim", "Karim", "Robin"};
 double[] prices = {1500.0, 650.0, 2400.0};
 ```
 
@@ -354,7 +354,7 @@ Makes the `Arrays` helper class available. `import` lines go at the very **top**
 ---
 
 ```java
-String[] names = {"Rahim", "Karim", "Nusrat", "Tania", "Sabbir"};
+String[] names = {"Rahim", "Karim", "Robin", "Tania", "Sabbir"};
 int[] marks = {78, 92, 65, 88, 71};
 ```
 
@@ -455,7 +455,7 @@ First make a **real copy**, then sort the copy. If we wrote `int[] sortedMarks =
 int[][] table = {
     {78, 85, 90},     // row 0: Rahim
     {92, 88, 79},     // row 1: Karim
-    {65, 70, 58}      // row 2: Nusrat
+    {65, 70, 58}      // row 2: Robin
 };
 ```
 
@@ -505,7 +505,7 @@ Tania after re-check: 92
 === STEP 3: Result sheet ===
 1. Rahim : 78
 2. Karim : 92
-3. Nusrat : 65
+3. Robin : 65
 4. Tania : 92
 5. Sabbir : 71
 
@@ -513,7 +513,7 @@ Tania after re-check: 92
 Total   : 398
 Average : 79.6
 Highest : 92 (Karim)
-Lowest  : 65 (Nusrat)
+Lowest  : 65 (Robin)
 
 === STEP 6: Linear search ===
 71 was scored by Sabbir (index 4)
@@ -526,7 +526,7 @@ Sorted   : [65, 71, 78, 92, 92]
 Subjects: [Math, Physics, Java]
 Rahim : 78 85 90  -> total 253
 Karim : 92 88 79  -> total 259
-Nusrat : 65 70 58  -> total 193
+Robin : 65 70 58  -> total 193
 Karim's Java mark: 79
 ```
 

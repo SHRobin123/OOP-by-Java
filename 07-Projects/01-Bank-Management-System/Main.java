@@ -20,10 +20,10 @@ public class Main {
         System.out.println();
         System.out.println("=== 1. Opening accounts ===");
         SavingsAccount rahim = bank.openSavingsAccount("Rahim Uddin", 5000);
-        SavingsAccount nusrat = bank.openSavingsAccount("Nusrat Jahan", 20000);
+        SavingsAccount robin = bank.openSavingsAccount("Sabbir Hossain Robin", 20000);
         CurrentAccount karim = bank.openCurrentAccount("Karim Traders", 15000);
         printOpened(rahim);
-        printOpened(nusrat);
+        printOpened(robin);
         printOpened(karim);
         System.out.println();
         printAccounts(bank.getAllAccounts());
@@ -34,9 +34,9 @@ public class Main {
         bank.deposit("ACC-1001", 2500);                 // through the Bank, by account number
         System.out.println("[OK] Deposited Tk 2,500.00 into ACC-1001. Balance: "
                 + money(rahim.getBalance()));
-        nusrat.deposit(30000, "Salary for November");   // directly on the object, with a note
+        robin.deposit(30000, "Salary for November");    // directly on the object, with a note
         System.out.println("[OK] Salary of Tk 30,000.00 credited to ACC-1002. Balance: "
-                + money(nusrat.getBalance()));
+                + money(robin.getBalance()));
 
         // ---------- 3. Withdrawals from a savings account ----------
         System.out.println();
@@ -130,7 +130,7 @@ public class Main {
         // ---------- 7. Monthly interest ----------
         System.out.println();
         System.out.println("=== 7. Monthly interest ===");
-        InterestBearing saver = nusrat;                 // an interface type can hold the object too
+        InterestBearing saver = robin;                  // an interface type can hold the object too
         System.out.println("Savings interest rate: " + (saver.getAnnualInterestRate() * 100) + "% per year");
         double interestPaid = bank.addMonthlyInterestToAll();
         System.out.println("[OK] Interest paid this month: " + money(interestPaid)
@@ -183,7 +183,7 @@ public class Main {
 
     // Prints a table; each row comes from Account.toString()
     private static void printAccounts(List<Account> accounts) {
-        System.out.println("Account   Type     Holder             Balance");
+        System.out.println("Account   Type     Holder                 Balance");
         System.out.println("--------- -------- ------------------ --------------");
         for (Account account : accounts) {
             System.out.println(account);
@@ -200,14 +200,14 @@ public class Main {
  *
  *     === 1. Opening accounts ===
  *     [OK] Opened ACC-1001 (Savings) for Rahim Uddin
- *     [OK] Opened ACC-1002 (Savings) for Nusrat Jahan
+ *     [OK] Opened ACC-1002 (Savings) for Sabbir Hossain Robin
  *     [OK] Opened ACC-1003 (Current) for Karim Traders
  *
- *     Account   Type     Holder             Balance
+ *     Account   Type     Holder                 Balance
  *     --------- -------- ------------------ --------------
- *     ACC-1001  Savings  Rahim Uddin        Tk    5,000.00
- *     ACC-1002  Savings  Nusrat Jahan       Tk   20,000.00
- *     ACC-1003  Current  Karim Traders      Tk   15,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    5,000.00
+ *     ACC-1002  Savings  Sabbir Hossain Robin   Tk   20,000.00
+ *     ACC-1003  Current  Karim Traders          Tk   15,000.00
  *
  *     === 2. Deposits ===
  *     [OK] Deposited Tk 2,500.00 into ACC-1001. Balance: Tk 7,500.00
@@ -245,12 +245,12 @@ public class Main {
  *     === 7. Monthly interest ===
  *     Savings interest rate: 6.0% per year
  *     [OK] Interest paid this month: Tk 287.50 (current accounts earn none)
- *     Account   Type     Holder             Balance
+ *     Account   Type     Holder                 Balance
  *     --------- -------- ------------------ --------------
- *     ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
- *     ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
- *     ACC-1003  Current  Karim Traders      Tk   12,000.00
- *     ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ *     ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ *     ACC-1003  Current  Karim Traders          Tk   12,000.00
+ *     ACC-1004  Savings  Sadia Islam            Tk    3,015.00
  *
  *     === 8. Statement of ACC-1001 (Rahim Uddin) ===
  *     T0001  DEPOSIT     Tk   5,000.00  balance Tk   5,000.00  Opening deposit
@@ -261,20 +261,20 @@ public class Main {
  *
  *     === 9. Reports ===
  *     Sorted by balance (highest first):
- *     Account   Type     Holder             Balance
+ *     Account   Type     Holder                 Balance
  *     --------- -------- ------------------ --------------
- *     ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
- *     ACC-1003  Current  Karim Traders      Tk   12,000.00
- *     ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
- *     ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ *     ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ *     ACC-1003  Current  Karim Traders          Tk   12,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ *     ACC-1004  Savings  Sadia Islam            Tk    3,015.00
  *
  *     Sorted by holder name (A-Z):
- *     Account   Type     Holder             Balance
+ *     Account   Type     Holder                 Balance
  *     --------- -------- ------------------ --------------
- *     ACC-1003  Current  Karim Traders      Tk   12,000.00
- *     ACC-1002  Savings  Nusrat Jahan       Tk   50,250.00
- *     ACC-1001  Savings  Rahim Uddin        Tk    4,522.50
- *     ACC-1004  Savings  Sadia Islam        Tk    3,015.00
+ *     ACC-1003  Current  Karim Traders          Tk   12,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    4,522.50
+ *     ACC-1002  Savings  Sabbir Hossain Robin   Tk   50,250.00
+ *     ACC-1004  Savings  Sadia Islam            Tk    3,015.00
  *
  *     Savings accounts : 3
  *     Current accounts : 1
@@ -320,7 +320,7 @@ public class Main {
  *     ACC-1004 পায়, কারণ constructor আগে সব যাচাই করে, তারপর নম্বর নেয়।
  *     তাই সেকশন ১০-এ ৪টা অ্যাকাউন্ট দেখায়, ৬টা নয়।
  *
- *  5. Section 7: interest = balance x 0.06 / 12. Rahim 22.50 + Nusrat
+ *  5. Section 7: interest = balance x 0.06 / 12. Rahim 22.50 + Robin
  *     250.00 + Sadia 15.00 = 287.50. Karim gets nothing: a current account
  *     is not InterestBearing. Section 8: Rahim's IDs are T0001, T0004,
  *     T0006, T0011 because ONE static counter numbers the transactions of

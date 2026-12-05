@@ -53,10 +53,10 @@ public class Payment {
  *
  *  getCustomerName() prints nothing; it returns the name. The children
  *  use it inside their pay() lines, and Main uses it in Parts 4 and 5:
- *     Nusrat does not need an OTP
+ *     Robin does not need an OTP
  *     Karim uses bKash:
  *     Mitu does not need an OTP
- *     Card on file for Nusrat: ****1234
+ *     Card on file for Robin: ****1234
  *
  * =====================================================================
  *  IMPORTANT NOTES

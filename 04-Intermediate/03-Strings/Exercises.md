@@ -15,11 +15,11 @@
 
 ## Exercise 1: Student Account Generator ⭐ (Easy)
 
-The university's registration form saved a new student's data exactly as she typed it:
+The university's registration form saved a new student's data exactly as it was typed:
 
 ```java
-String firstName = "  nusrat ";
-String lastName = "JAHAN";
+String firstName = "  sabbir ";
+String lastName = "HOSSAIN";
 String studentId = "261010159";
 ```
 
@@ -27,11 +27,11 @@ Using **only** String methods (no typing the answers by hand!), print:
 
 ```
 ===== Student Account =====
-Full name : Nusrat Jahan
+Full name : Sabbir Hossain
 Batch     : 26
-Email     : nusrat.jahan.159@student.dsu.edu.bd
-Username  : nj159
-Email length: 35
+Email     : sabbir.hossain.159@student.dsu.edu.bd
+Username  : sh159
+Email length: 37
 ```
 
 - **Full name:** spaces removed, first letter of each name capital, the rest small.
@@ -39,9 +39,9 @@ Email length: 35
 - **Email:** first name and last name in small letters, then the **last 3 digits** of the ID, then `@student.dsu.edu.bd`.
 - **Username:** the first letter of each name (small) + the last 3 digits of the ID.
 
-**Hint:** write a small `static` method `capitalize(String word)` that turns `"nUSRAT"` into `"Nusrat"`, and use `substring` for the ID.
+**Hint:** write a small `static` method `capitalize(String word)` that turns `"sABBIR"` into `"Sabbir"`, and use `substring` for the ID.
 
-> **বাংলায়:** বিশ্ববিদ্যালয়ের রেজিস্ট্রেশন ফর্ম একজন নতুন ছাত্রীর তথ্য ঠিক যেভাবে টাইপ করা হয়েছিল সেভাবেই রেখেছে (বাড়তি স্পেস আর এলোমেলো বড়-ছোট হাতের অক্ষরসহ)। শুধু String method ব্যবহার করে (উত্তর হাতে টাইপ না করে) ওপরের মতো আউটপুট প্রিন্ট করো: পূর্ণ নাম (প্রতিটি নামের প্রথম অক্ষর বড় হাতের), ব্যাচ (আইডির প্রথম ২ অঙ্ক), ইমেইল (ছোট হাতের নাম + আইডির **শেষ ৩ অঙ্ক** + `@student.dsu.edu.bd`) আর ইউজারনেম (দুই নামের প্রথম অক্ষর + আইডির শেষ ৩ অঙ্ক)। **হিন্ট:** `"nUSRAT"`-কে `"Nusrat"` বানানোর জন্য একটি ছোট `static` method `capitalize(String word)` লেখো, আর আইডির জন্য `substring` ব্যবহার করো।
+> **বাংলায়:** বিশ্ববিদ্যালয়ের রেজিস্ট্রেশন ফর্ম একজন নতুন শিক্ষার্থীর তথ্য ঠিক যেভাবে টাইপ করা হয়েছিল সেভাবেই রেখেছে (বাড়তি স্পেস আর এলোমেলো বড়-ছোট হাতের অক্ষরসহ)। শুধু String method ব্যবহার করে (উত্তর হাতে টাইপ না করে) ওপরের মতো আউটপুট প্রিন্ট করো: পূর্ণ নাম (প্রতিটি নামের প্রথম অক্ষর বড় হাতের), ব্যাচ (আইডির প্রথম ২ অঙ্ক), ইমেইল (ছোট হাতের নাম + আইডির **শেষ ৩ অঙ্ক** + `@student.dsu.edu.bd`) আর ইউজারনেম (দুই নামের প্রথম অক্ষর + আইডির শেষ ৩ অঙ্ক)। **হিন্ট:** `"sABBIR"`-কে `"Sabbir"` বানানোর জন্য একটি ছোট `static` method `capitalize(String word)` লেখো, আর আইডির জন্য `substring` ব্যবহার করো।
 
 ---
 

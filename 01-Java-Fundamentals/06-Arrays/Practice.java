@@ -29,7 +29,7 @@ public class Practice {
         rollNumbers[0] = 101;
         cgpas[0] = 3.75;
         feesPaid[0] = true;
-        studentNames[0] = "Nusrat";
+        studentNames[0] = "Robin";
         System.out.println("After registering one student:");
         System.out.println("String[]  : " + Arrays.toString(studentNames));
         System.out.println();
@@ -116,7 +116,7 @@ public class Practice {
         System.out.println();
 
         // ---------- Example 5: Usernames (social media) ----------
-        String[] followers = {"nusrat_j", "rahim99", "tania.codes", "sabbir_bd"};
+        String[] followers = {"robin_h", "rahim99", "tania.codes", "sabbir_bd"};
 
         // Linear search for a username. Compare text with .equals(), not ==
         String searchFor = "tania.codes";
@@ -155,7 +155,7 @@ public class Practice {
  *     boolean[] : [false, false, false]
  *     String[]  : [null, null, null]
  *     After registering one student:
- *     String[]  : [Nusrat, null, null]
+ *     String[]  : [Robin, null, null]
  *
  *     === Example 2: Product Prices ===
  *     Before sale: [1500.0, 650.0, 2400.0, 250.0]
@@ -177,11 +177,11 @@ public class Practice {
  *     Above average   : May Aug Oct Nov Dec (5 months)
  *
  *     === Example 5: Followers ===
- *     Followers : [nusrat_j, rahim99, tania.codes, sabbir_bd]
+ *     Followers : [robin_h, rahim99, tania.codes, sabbir_bd]
  *     tania.codes found at index 2
- *     New follower added: [nusrat_j, rahim99, tania.codes, sabbir_bd, karim.dev]
+ *     New follower added: [robin_h, rahim99, tania.codes, sabbir_bd, karim.dev]
  *     Follower count    : 5
- *     Sorted A to Z     : [karim.dev, nusrat_j, rahim99, sabbir_bd, tania.codes]
+ *     Sorted A to Z     : [karim.dev, rahim99, robin_h, sabbir_bd, tania.codes]
  *
  * =====================================================================
  *  IMPORTANT NOTES

@@ -53,8 +53,8 @@ public class UserProfile {
  * =====================================================================
  *
  *  Example 1:
- *  nusrat.show()  prints:
- *     @nusrat_codes | posts: 1 | followers: 2
+ *  robin.show()  prints:
+ *     @robin_codes | posts: 1 | followers: 2
  *  rafi.show()    prints:
  *     @rafi_dev | posts: 2 | followers: 0
  *  tasnim.show()  prints:

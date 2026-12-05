@@ -198,7 +198,7 @@ A university portal has three kinds of users. Their permissions are:
 
 ```java
 String[][] rows = {
-    {"student", "Nusrat"},
+    {"student", "Robin"},
     {"teacher", "Dr. Karim"},
     {"STUDENT", "Tanvir"},
     {"admin", "Registrar Office"},
@@ -212,7 +212,7 @@ Finally, print whether Tanvir can upload marks, and the count report.
 Expected output:
 
 ```
-Student: Nusrat | can: view results, register courses
+Student: Robin | can: view results, register courses
 Teacher: Dr. Karim | can: view results, upload marks
 Student: Tanvir | can: view results, register courses
 Admin: Registrar Office | can: view results, upload marks, register courses, manage users

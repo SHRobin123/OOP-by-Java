@@ -66,11 +66,11 @@ public class PhotoPost implements Likeable, Shareable {
  * =====================================================================
  *
  *  shareable.share("Messenger")  prints:
- *     Nusrat's photo shared to Messenger
+ *     Robin's photo shared to Messenger
  *  shareable.share("WhatsApp")   prints:
- *     Nusrat's photo shared to WhatsApp
+ *     Robin's photo shared to WhatsApp
  *  photo.printSummary()          (after 3 likes, 2 shares) prints:
- *     Photo by Nusrat "Sunset at Cox's Bazar": 3 likes, 2 shares
+ *     Photo by Robin "Sunset at Cox's Bazar": 3 likes, 2 shares
  *
  *  like(), getLikes() and getShares() print nothing.
  *
@@ -91,8 +91,8 @@ public class PhotoPost implements Likeable, Shareable {
  *     ফিল্ড নিজে থেকেই 0 দিয়ে শুরু হয়, তাই গোনা 0 থেকে শুরু।
  *
  *  3. Inside the String,  \"  prints a double quote around the caption.
- *     The apostrophe in "Nusrat's" and "Cox's" needs no escape inside a
+ *     The apostrophe in "Robin's" and "Cox's" needs no escape inside a
  *     String.
  *     বাংলায়: String-এর ভেতরে \" লিখলে ডাবল কোট ছাপা হয়। কিন্তু
- *     "Nusrat's"-এর মতো এক কোট (') String-এর ভেতরে এমনিই লেখা যায়।
+ *     "Robin's"-এর মতো এক কোট (') String-এর ভেতরে এমনিই লেখা যায়।
  */

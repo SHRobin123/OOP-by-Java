@@ -205,9 +205,9 @@ public class Practice {
         addCourse(new Course("PHY101", "Physics I", 3.0));
         addCourse(new Course("EEE101", "Basic Electrical Engineering", 3.0));
 
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
-        nusrat.enroll(catalog.get("CSE101"), 85);
-        nusrat.enroll(catalog.get("MAT101"), 78);
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
+        robin.enroll(catalog.get("CSE101"), 85);
+        robin.enroll(catalog.get("MAT101"), 78);
 
         Student rahim = new Student("261010160", "Rahim Uddin", "rahim@example.com", "CSE");
         rahim.enroll(catalog.get("CSE101"), 68);
@@ -216,7 +216,7 @@ public class Practice {
         Student tanvir = new Student("261020011", "Tanvir Ahmed", "tanvir@example.com", "EEE");
         tanvir.enroll(catalog.get("EEE101"), 81);
 
-        manager.addStudent(nusrat);
+        manager.addStudent(robin);
         manager.addStudent(rahim);
         manager.addStudent(tanvir);
     }
@@ -242,9 +242,9 @@ public class Practice {
  *     4. Transcript         8. Load from students.txt
  *     0. Exit
  *     Choose an option: 1
- *        261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
- *        261010160  Rahim Uddin       CSE    6.0 cr  CGPA 1.63
- *        261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
+ *        261010159  Sabbir Hossain Robin    CSE    6.0 cr  CGPA 3.88
+ *        261010160  Rahim Uddin             CSE    6.0 cr  CGPA 1.63
+ *        261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
  *
  *     ----------------- Menu -----------------
  *     1. List students      5. Search by name
@@ -313,10 +313,9 @@ public class Practice {
  *     0. Exit
  *     Choose an option: 5
  *     Part of the name: an
- *     3 match(es):
- *        261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
- *        261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
- *        261010200  Mehedi Hasan      CSE    1.5 cr  CGPA 4.00
+ *     2 match(es):
+ *        261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
+ *        261010200  Mehedi Hasan            CSE    1.5 cr  CGPA 4.00
  *
  *     ----------------- Menu -----------------
  *     1. List students      5. Search by name
@@ -325,10 +324,10 @@ public class Practice {
  *     4. Transcript         8. Load from students.txt
  *     0. Exit
  *     Choose an option: 6
- *     1. 261010200  Mehedi Hasan      CSE    1.5 cr  CGPA 4.00
- *     2. 261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
- *     3. 261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
- *     4. 261010160  Rahim Uddin       CSE    6.0 cr  CGPA 1.63
+ *     1. 261010200  Mehedi Hasan            CSE    1.5 cr  CGPA 4.00
+ *     2. 261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
+ *     3. 261010159  Sabbir Hossain Robin    CSE    6.0 cr  CGPA 3.88
+ *     4. 261010160  Rahim Uddin             CSE    6.0 cr  CGPA 1.63
  *     Average CGPA: 3.38
  *
  *     ----------------- Menu -----------------
@@ -372,7 +371,7 @@ public class Practice {
  * =====================================================================
  *
  *  1. Before the menu, loadSampleData() adds 5 courses and 3 students.
- *     Nusrat: (4.00 x 3 + 3.75 x 3) / 6 = 3.875, rounded to 3.88.
+ *     Robin: (4.00 x 3 + 3.75 x 3) / 6 = 3.875, rounded to 3.88.
  *     Rahim: (3.25 x 3 + 0.00 x 3) / 6 = 1.625, rounded to 1.63.
  *     বাংলায়: মেনুর আগেই ৫টা কোর্স আর ৩ জন শিক্ষার্থী যোগ হয়। 3.875 আর
  *     1.625 দুই দশমিকে রাউন্ড হয়ে 3.88 আর 1.63 হয়।

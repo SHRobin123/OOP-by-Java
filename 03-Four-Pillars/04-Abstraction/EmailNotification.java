@@ -42,10 +42,10 @@ public class EmailNotification extends Notification {
  * =====================================================================
  *
  *  outbox[0].sendWithLog() calls THIS send(), which prints 2 lines:
- *     [Email] To: nusrat@example.com | Subject: Order shipped
+ *     [Email] To: robin@example.com | Subject: Order shipped
  *             Your order #5521 is on the way.
  *  Then the PARENT (Notification) adds:
- *        (log) delivered to nusrat@example.com
+ *        (log) delivered to robin@example.com
  *
  * =====================================================================
  *  IMPORTANT NOTES

@@ -112,10 +112,10 @@ public class BankAccount {
  *  rahimAccount.deposit(2500.0, "Freelance payment")  prints TWO lines:
  *     Note: Freelance payment
  *     Rahim Uddin deposited 2500.0 Tk. New balance: 9000.0 Tk
- *  nusratAccount.withdraw(8000.0)  prints this, then returns false:
- *     Withdrawal of 8000.0 Tk refused: Nusrat Jahan has only 5000.0 Tk.
- *  nusratAccount.withdraw(1200.0)  prints this, then returns true:
- *     Nusrat Jahan withdrew 1200.0 Tk. New balance: 3800.0 Tk
+ *  robinAccount.withdraw(8000.0)  prints this, then returns false:
+ *     Withdrawal of 8000.0 Tk refused: Sabbir Hossain Robin has only 5000.0 Tk.
+ *  robinAccount.withdraw(1200.0)  prints this, then returns true:
+ *     Sabbir Hossain Robin withdrew 1200.0 Tk. New balance: 3800.0 Tk
  *  rahimAccount.addInterest(2.0)  prints TWO lines (the 2nd one comes
  *  from the deposit() it calls):
  *     Adding 2.0% interest to Rahim Uddin's account...

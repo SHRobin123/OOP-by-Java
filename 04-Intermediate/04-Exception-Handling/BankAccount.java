@@ -81,14 +81,14 @@ public class BankAccount {
  * =====================================================================
  *
  *  Only SUCCESSFUL withdrawals and deposits print a line:
- *     Rahim Uddin withdrew 1000.0. Balance: 4000.0      (STEP 1)
- *     Rahim Uddin withdrew 1500.0. Balance: 2500.0      (STEP 4, "1500")
- *     Rahim Uddin withdrew 1000.0. Balance: 1500.0      (STEP 5)
- *     Nusrat Jahan deposited 1000.0. Balance: 3000.0    (STEP 5)
+ *     Rahim Uddin withdrew 1000.0. Balance: 4000.0             (STEP 1)
+ *     Rahim Uddin withdrew 1500.0. Balance: 2500.0             (STEP 4, "1500")
+ *     Rahim Uddin withdrew 1000.0. Balance: 1500.0             (STEP 5)
+ *     Sabbir Hossain Robin deposited 1000.0. Balance: 3000.0   (STEP 5)
  *
  *  When something is wrong, this class prints NOTHING. It THROWS an
  *  exception carrying a message, and Main's catch block prints it:
- *    nusrat.withdraw(3500.0) -> InsufficientBalanceException, Main prints
+ *    robin.withdraw(3500.0) -> InsufficientBalanceException, Main prints
  *     Error: Cannot withdraw 3500.0 from ACC-1002: balance is only 2000.0
  *    rahim.deposit(-500.0)   -> IllegalArgumentException, Main prints
  *     Error: Deposit amount must be positive, but was -500.0

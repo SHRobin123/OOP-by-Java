@@ -406,8 +406,8 @@ Final balance: 3000.0
 Name: Sifat | ID: 261010159 | CGPA: 3.65
 Invalid CGPA 5.2 for Sifat. It must be between 0.0 and 4.0.
 Name: Sifat Hasan | ID: 261010159 | CGPA: 3.8
-Invalid CGPA -1.0 for Nusrat. It must be between 0.0 and 4.0.
-Name: Nusrat | ID: 261010160 | CGPA: 0.0
+Invalid CGPA -1.0 for Robin. It must be between 0.0 and 4.0.
+Name: Robin | ID: 261010160 | CGPA: 0.0
 Read-only ID: 261010160
 
 === Example 2: Product Stock ===
@@ -446,10 +446,10 @@ private   -> only AccessDemo itself
 - **`deposit(5000)` prints `5000.0`.** The parameter is a `double`, so Java automatically turns the `int` `5000` into `5000.0`.
 - **The withdrawal of 9000 is rejected, not the account emptied.** The method checks `amount > balance` *before* subtracting.
 - **After the PIN change, `"4321"` fails.** The field now holds `"2468"`, and there's no way to read the PIN to find that out: only to test a guess.
-- **`Nusrat`'s CGPA is `0.0`.** Her constructor called `setCgpa(-1.0)`, which rejected the value, so `cgpa` kept the default value of a `double` field: `0.0`. Reusing the setter inside the constructor means even a brand-new object is validated.
+- **`Robin`'s CGPA is `0.0`.** The constructor called `setCgpa(-1.0)`, which rejected the value, so `cgpa` kept the default value of a `double` field: `0.0`. Reusing the setter inside the constructor means even a brand-new object is validated.
 - **`3.80` prints as `3.8`.** As you saw in Variables, Java drops trailing zeros when printing a `double`.
 
-> **বাংলায়:** কিছু জিনিস অবাক করতে পারে। `deposit(5000)` প্রিন্ট করে `5000.0`, কারণ parameter-টা `double`, তাই জাভা `int` `5000`-কে নিজে থেকেই `5000.0` বানিয়ে নেয়। ৯০০০ টাকা তোলার অনুরোধ বাতিল হয়, কারণ টাকা কাটার **আগেই** `amount > balance` যাচাই হয়। PIN বদলানোর পর `"4321"` আর কাজ করে না; নতুন PIN কী, সেটা পড়ার কোনো উপায় নেই, শুধু অনুমান করে যাচাই করা যায়। `Nusrat`-এর CGPA `0.0`, কারণ তার constructor `setCgpa(-1.0)` ডেকেছিল, setter মানটা বাতিল করেছে, তাই `cgpa`-তে `double` field-এর default মান `0.0` থেকে গেছে। constructor-এর ভেতরে setter ব্যবহার করলে একদম নতুন অবজেক্টও যাচাই হয়ে তৈরি হয়। আর Variables টপিকের মতোই, `3.80` প্রিন্ট হয় `3.8` হিসেবে।
+> **বাংলায়:** কিছু জিনিস অবাক করতে পারে। `deposit(5000)` প্রিন্ট করে `5000.0`, কারণ parameter-টা `double`, তাই জাভা `int` `5000`-কে নিজে থেকেই `5000.0` বানিয়ে নেয়। ৯০০০ টাকা তোলার অনুরোধ বাতিল হয়, কারণ টাকা কাটার **আগেই** `amount > balance` যাচাই হয়। PIN বদলানোর পর `"4321"` আর কাজ করে না; নতুন PIN কী, সেটা পড়ার কোনো উপায় নেই, শুধু অনুমান করে যাচাই করা যায়। `Robin`-এর CGPA `0.0`, কারণ তার constructor `setCgpa(-1.0)` ডেকেছিল, setter মানটা বাতিল করেছে, তাই `cgpa`-তে `double` field-এর default মান `0.0` থেকে গেছে। constructor-এর ভেতরে setter ব্যবহার করলে একদম নতুন অবজেক্টও যাচাই হয়ে তৈরি হয়। আর Variables টপিকের মতোই, `3.80` প্রিন্ট হয় `3.8` হিসেবে।
 
 ---
 

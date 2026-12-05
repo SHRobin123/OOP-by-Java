@@ -62,13 +62,13 @@ public class Student {
  *  It gives back values that Practice prints:
  *
  *  toString() gives the text for  System.out.println("  " + s):
- *       261010101 | Nusrat Jahan | CGPA 3.85
+ *       261010101 | Sabbir Hossain Robin | CGPA 3.85
  *       261010102 | Tanvir Hasan | CGPA 2.75
  *       261010103 | Rakib Hossain | CGPA 1.95
  *       261010104 | Farhana Akter | CGPA 3.4
  *
  *  getName() gives the names in:
- *     Topper      : Nusrat Jahan
+ *     Topper      : Sabbir Hossain Robin
  *     On probation, removed: Rakib Hossain
  *
  *  getCgpa() gives the numbers used to find the topper, the average

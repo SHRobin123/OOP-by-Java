@@ -117,11 +117,11 @@ Your university's registration system must stop a course from taking more studen
    - throw a `CourseFullException` if the course is full, with a message like `CSE-2101 is full (capacity 3).`
    - otherwise store the name
 3. Add `getSeatsLeft()`, `getCode()` and `getStudentList()` (returns the names separated by `, `).
-4. In `main`, create the course `CSE-2101` with **3** seats and try to enroll `"Nusrat"`, `""`, `"Arif"`, `"Mitu"`, `"Rafi"`. Use **two `catch` blocks** and a **`finally`** block that always prints the seats left:
+4. In `main`, create the course `CSE-2101` with **3** seats and try to enroll `"Robin"`, `""`, `"Arif"`, `"Mitu"`, `"Rafi"`. Use **two `catch` blocks** and a **`finally`** block that always prints the seats left:
 
 ```
-Enrolling "Nusrat"...
-  Nusrat enrolled in CSE-2101.
+Enrolling "Robin"...
+  Robin enrolled in CSE-2101.
   Seats left: 2
 Enrolling ""...
   Invalid name: Student name cannot be empty.
@@ -135,7 +135,7 @@ Enrolling "Mitu"...
 Enrolling "Rafi"...
   Registration failed: CSE-2101 is full (capacity 3).
   Seats left: 0
-Enrolled students: Nusrat, Arif, Mitu
+Enrolled students: Robin, Arif, Mitu
 ```
 
 > **বাংলায়:** বিশ্ববিদ্যালয়ের রেজিস্ট্রেশন সিস্টেমকে নিশ্চিত করতে হবে, কোনো কোর্সে আসনের চেয়ে বেশি ছাত্রছাত্রী ভর্তি না হয়। একটি **checked** custom exception `CourseFullException` লেখো (constructor message নিয়ে `super(message)` ডাকবে)। তারপর `Course` class লেখো, যার `enroll()` method নাম খালি হলে `IllegalArgumentException`, কোর্স ভরে গেলে `CourseFullException` throw করবে, নইলে নামটি রাখবে। `getSeatsLeft()`, `getCode()` আর `getStudentList()` যোগ করো। `main`-এ ৩ আসনের `CSE-2101` কোর্সে পাঁচজনকে ভর্তির চেষ্টা করো; **দুটি `catch`** আর একটি **`finally`** ব্যবহার করো, যেটা প্রতিবার বাকি আসনের সংখ্যা দেখাবে।
@@ -207,7 +207,7 @@ You're writing the transfer engine of a mobile wallet app (like the ones people 
    | Phone | Owner | Balance |
    |---|---|---|
    | `01711000001` | Rahim | 8000.0 |
-   | `01711000002` | Nusrat | 3000.0 |
+   | `01711000002` | Robin | 3000.0 |
    | `01711000003` | Tanvir | 500.0 |
 
    and has a constant `TRANSFER_LIMIT = 25000.0` and these methods:
@@ -227,6 +227,6 @@ You're writing the transfer engine of a mobile wallet app (like the ones people 
    | 6 | 01711000001 | 01711000002 | 30000.0 |
    | 7 | 01711000003 | 01711000001 | 2000.0 |
 
-The report at the end should show **3** successful and **4** failed transfers, with final balances Rahim `8500.0`, Nusrat `500.0`, Tanvir `2500.0`.
+The report at the end should show **3** successful and **4** failed transfers, with final balances Rahim `8500.0`, Robin `500.0`, Tanvir `2500.0`.
 
 > **বাংলায়:** তুমি একটি মোবাইল ওয়ালেট অ্যাপের ট্রান্সফার ইঞ্জিন লিখছ (যেমন অ্যাপে মানুষ ফোন নম্বর দিয়ে টাকা পাঠায়)। দুটি **checked** custom exception বানাও: `AccountNotFoundException` (ওই নম্বরে কোনো ওয়ালেট নেই) আর `InsufficientFundsException` (কত টাকা কম পড়েছে তা বাড়তি field-এ রাখবে)। `Wallet` আর `WalletService` class লেখো; `transfer()` ভুল amount-এ `IllegalArgumentException` দেবে। **সবচেয়ে গুরুত্বপূর্ণ নিয়ম:** ট্রান্সফার হবে **হয় পুরোটা, নয়তো কিছুই না**। কোনো সমস্যা থাকলে (প্রাপক নেই, টাকা কম, ভুল amount) *কোনো* ওয়ালেটই বদলাবে না; বিশেষ করে প্রাপক না থাকার কারণে প্রেরকের টাকা যেন কখনো না কাটে। (ইঙ্গিত: `transfer`-এর ভেতরের ধাপগুলোর **ক্রম** নিয়ে ভাবো।) `main`-এ সাতটি অনুরোধ প্রসেস করো; **তিনটি `catch`** আর একটি **`finally`** ব্যবহার করো, যেটা সিস্টেমের মোট টাকা দেখাবে (প্রতিবার একই থাকতে হবে!)। শেষে সফল ও ব্যর্থ ট্রান্সফারের হিসাব আর সবার ব্যালেন্স দেখাও।

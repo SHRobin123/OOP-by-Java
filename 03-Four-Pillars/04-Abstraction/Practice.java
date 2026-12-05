@@ -20,7 +20,7 @@ public class Practice {
         // Notification is abstract: we only ever create the concrete channels.
         System.out.println("=== Example 1: Notifications ===");
         Notification[] outbox = {
-            new EmailNotification("nusrat@example.com", "Order shipped", "Your order #5521 is on the way."),
+            new EmailNotification("robin@example.com", "Order shipped", "Your order #5521 is on the way."),
             new SmsNotification("01700-000002", "Your OTP is 4821. Do not share it."),
             new PushNotification("rafi_bd", "FriendBook", "Mim liked your photo.")
         };
@@ -95,9 +95,9 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Notifications ===
- *     [Email] To: nusrat@example.com | Subject: Order shipped
+ *     [Email] To: robin@example.com | Subject: Order shipped
  *             Your order #5521 is on the way.
- *        (log) delivered to nusrat@example.com
+ *        (log) delivered to robin@example.com
  *     [SMS]   To: 01700-000002 | Your OTP is 4821. Do not share it. (34 chars)
  *        (log) delivered to 01700-000002
  *     [Push]  FriendBook -> @rafi_bd: Mim liked your photo.

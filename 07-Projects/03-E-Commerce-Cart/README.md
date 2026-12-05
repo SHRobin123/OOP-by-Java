@@ -518,10 +518,10 @@ try {
 ```
 
 ```java
-PaymentMethod[] attempts = { nusratCod, rahimBkash, nusratCard };   // tried in this order
+PaymentMethod[] attempts = { robinCod, rahimBkash, robinCard };     // tried in this order
 for (PaymentMethod attempt : attempts) {
     try {
-        Order order = shop.checkout(nusratCart, flat200, attempt);
+        Order order = shop.checkout(robinCart, flat200, attempt);
         ...
         break;   // paid: stop trying other methods
     } catch (PaymentFailedException e) { ... }
@@ -672,7 +672,7 @@ Cart of Rahim Uddin:
   (empty)
 
 === 9. Checkout: failed payments leave everything unchanged ===
-Cart of Nusrat Jahan:
+Cart of Sabbir Hossain Robin:
   P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
   P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
   Items: 3   Subtotal: Tk 14,650.00
@@ -682,7 +682,7 @@ Cart of Nusrat Jahan:
         Saree stock is still 3, cart still has 3 items.
 [OK] Paid with Card **** **** **** 1111.
 ------------------------------------------------------------------
-Order ORD-1002   Customer: Nusrat Jahan
+Order ORD-1002   Customer: Sabbir Hossain Robin
   P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
   P201  Cotton Panjabi              1 x Tk  1,650.00 = Tk   1,650.00
   Subtotal :  Tk  14,650.00
@@ -690,7 +690,7 @@ Order ORD-1002   Customer: Nusrat Jahan
   Delivery :  free
   TOTAL    :  Tk  14,450.00
   Payment  :  Card **** **** **** 1111  [PAID]
-  Note     :  Tk 14,450.00 charged to Nusrat Jahan's card **** **** **** 1111.
+  Note     :  Tk 14,450.00 charged to Sabbir Hossain Robin's card **** **** **** 1111.
 ------------------------------------------------------------------
 
 === 10. Two customers, two smart watches left ===
@@ -717,9 +717,9 @@ Smart Watch in stock? false
   P103  Smart Watch               Electronics  Tk   4,500.00  stock: 5
 
 === 12. Order history and sales summary ===
-ORD-1001  Rahim Uddin     5 items  Tk   4,416.00  PAID
-ORD-1002  Nusrat Jahan    3 items  Tk  14,450.00  PAID
-ORD-1003  Karim Traders   2 items  Tk   9,000.00  PAY ON DELIVERY
+ORD-1001  Rahim Uddin             5 items  Tk   4,416.00  PAID
+ORD-1002  Sabbir Hossain Robin    3 items  Tk  14,450.00  PAID
+ORD-1003  Karim Traders           2 items  Tk   9,000.00  PAY ON DELIVERY
 Orders placed   : 3
 Total sales     : Tk 27,866.00
 Cash to collect : Tk 9,000.00
@@ -851,7 +851,7 @@ Order ORD-1001   Customer: Rahim Uddin
 5. Change qty     6. Remove item   7. View cart   8. Checkout
 9. My orders      0. Exit
 Choose an option: 
-ORD-1001  Rahim Uddin     2 items  Tk   5,050.00  PAID
+ORD-1001  Rahim Uddin             2 items  Tk   5,050.00  PAID
 Total spent: Tk 5,050.00
 
 ----- Menu (cart: 0 items) -----

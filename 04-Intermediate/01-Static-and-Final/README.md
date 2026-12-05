@@ -101,7 +101,7 @@ After creating three accounts, memory looks like this:
               │  totalAccounts = 3   │   ← ONE shared box
               └──────────────────────┘
 
-   rahim                 nusrat                tanvir
+   rahim                 robin                 tanvir
  ┌──────────────────┐  ┌──────────────────┐  ┌──────────────────┐
  │ balance = 5000.0 │  │ balance = 12000.0│  │ balance = 800.0  │   ← one box PER object
  └──────────────────┘  └──────────────────┘  └──────────────────┘
@@ -132,7 +132,7 @@ Math.sqrt(16);                      // 4.0
 BankAccount.isValidAmount(250.0);   // true: our own static method
 ```
 
-But a static method is called on the **class**, not on an object, so inside it there is **no `this`**. If it tried to read `balance`, Java would ask: *whose* balance? Rahim's? Nusrat's? Maybe no account exists yet!
+But a static method is called on the **class**, not on an object, so inside it there is **no `this`**. If it tried to read `balance`, Java would ask: *whose* balance? Rahim's? Robin's? Maybe no account exists yet!
 
 ```java
 public static void printBalance() {
@@ -147,7 +147,7 @@ public static void printBalance() {
 
 > **বাংলায়:** যে কাজে শুধু parameter লাগে, কোনো object লাগে না, সেই **utility** কাজের জন্য static method একদম উপযুক্ত, যেমন `Math.max(3, 7)` বা আমাদের `BankAccount.isValidAmount(250.0)`।
 >
-> কিন্তু static method ডাকা হয় **class**-এর ওপর, কোনো object-এর ওপর নয়। তাই এর ভেতরে **`this` বলে কিছু নেই**। এটা `balance` পড়তে চাইলে জাভা জিজ্ঞেস করবে: *কার* balance? রহিমের, নাকি নুসরাতের? হয়তো এখনো কোনো অ্যাকাউন্টই তৈরি হয়নি! এজন্য static method সরাসরি instance field বা instance method ব্যবহার করতে পারে না; করতে হলে একটি object লাগবে। উল্টো দিকে instance method কিন্তু static আর instance দুটোই ব্যবহার করতে পারে।
+> কিন্তু static method ডাকা হয় **class**-এর ওপর, কোনো object-এর ওপর নয়। তাই এর ভেতরে **`this` বলে কিছু নেই**। এটা `balance` পড়তে চাইলে জাভা জিজ্ঞেস করবে: *কার* balance? রহিমের, নাকি রবিনের? হয়তো এখনো কোনো অ্যাকাউন্টই তৈরি হয়নি! এজন্য static method সরাসরি instance field বা instance method ব্যবহার করতে পারে না; করতে হলে একটি object লাগবে। উল্টো দিকে instance method কিন্তু static আর instance দুটোই ব্যবহার করতে পারে।
 
 ### 4.4 Why `main` is static
 
@@ -439,7 +439,7 @@ In `Main`: we call a static method **before any object exists**. This is the fir
 
 ```java
 BankAccount rahim = new BankAccount("Rahim Uddin", 5000.0);
-BankAccount nusrat = new BankAccount("Nusrat Jahan", 12000.0);
+BankAccount robin = new BankAccount("Sabbir Hossain Robin", 12000.0);
 BankAccount tanvir = new BankAccount("Tanvir Ahmed", 800.0);
 ```
 
@@ -491,13 +491,13 @@ Accounts opened so far: 0
 
 === Accounts opened ===
 [Shapla Bank] Account 1001 | Rahim Uddin | Balance: 5000.0
-[Shapla Bank] Account 1002 | Nusrat Jahan | Balance: 12000.0
+[Shapla Bank] Account 1002 | Sabbir Hossain Robin | Balance: 12000.0
 [Shapla Bank] Account 1003 | Tanvir Ahmed | Balance: 800.0
 Total accounts: 3
 
 === Transactions (minimum balance: 500.0) ===
 Rahim Uddin deposited 1500.0. New balance: 6500.0
-Nusrat Jahan withdrew 2000.0. New balance: 10000.0
+Sabbir Hossain Robin withdrew 2000.0. New balance: 10000.0
 Withdrawal of 500.0 refused for Tanvir Ahmed: balance cannot go below 500.0.
 Deposit refused: -200.0 is not a valid amount.
 
@@ -507,12 +507,12 @@ Is 0.0 a valid amount?   false
 
 === Yearly interest at 4.0% ===
 Rahim Uddin  : 260.0
-Nusrat Jahan : 400.0
+Sabbir Hossain Robin : 400.0
 Tanvir Ahmed : 32.0
 
 === Yearly interest at 5.0% ===
 Rahim Uddin  : 325.0
-Nusrat Jahan : 500.0
+Sabbir Hossain Robin : 500.0
 Tanvir Ahmed : 40.0
 
 === Summary ===
@@ -536,7 +536,7 @@ Rahim's account number is still 1001
 ```
 === Example 1: Student Registration ===
 University: Dhaka Science University
-STU-1 | Nusrat Jahan | CSE
+STU-1 | Sabbir Hossain Robin | CSE
 STU-2 | Arif Hossain | EEE
 STU-3 | Mitu Akter | CSE
 Total students: 3
@@ -587,7 +587,7 @@ These are the **real** messages the Java compiler prints.
 | 8 | Overriding a final method | `calculateServiceFee() in CardPayment cannot override calculateServiceFee() in Payment` and on the next line `overridden method is final` | Don't override it. Override a non-final method instead |
 | 9 | Extending a final class: `class MyGrades extends GradeUtils` | `cannot inherit from final GradeUtils` (here also `GradeUtils() has private access in GradeUtils`, because its constructor is private) | Don't extend it: just call its static methods |
 | 10 | Creating an object of a utility class: `new GradeUtils()` | `GradeUtils() has private access in GradeUtils` | Call its methods on the class name: `GradeUtils.isPass(72.5)` |
-| 11 | Making a per-object field static by mistake: `private static double balance;` | **No error!** But every object shows the last value set: `Rahim: 12000.0` and `Nusrat: 12000.0` | Ask: "does each object need its own value?" If yes, it must **not** be static |
+| 11 | Making a per-object field static by mistake: `private static double balance;` | **No error!** But every object shows the last value set: `Rahim: 12000.0` and `Robin: 12000.0` | Ask: "does each object need its own value?" If yes, it must **not** be static |
 
 Mistake 11 is the most dangerous one, because the compiler can't help you: the program runs, it's just wrong.
 

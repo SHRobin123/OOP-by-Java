@@ -55,13 +55,13 @@ public class Student {
  *
  *  Student prints NOTHING itself. toString() returns
  *  "name (department, cgpa)", used for the top 3:
- *       Nusrat Jahan (CSE, 3.92)
  *       Rakib Hossain (BBA, 3.92)
+ *       Sabbir Hossain Robin (CSE, 3.92)
  *       Mehedi Hasan (EEE, 3.88)
  *
  *  The getters feed the streams:
  *  getName() for the name lists:
- *     CSE students (A-Z) : [Farhana Akter, Nusrat Jahan, Sadia Islam]
+ *     CSE students (A-Z) : [Farhana Akter, Sabbir Hossain Robin, Sadia Islam]
  *     EEE students       : Tanvir Hasan, Mehedi Hasan
  *  getCgpa() for sorting, the average and the checks:
  *     CSE average CGPA   : 3.62
@@ -74,7 +74,7 @@ public class Student {
  *  IMPORTANT NOTES
  * =====================================================================
  *
- *  1. "Nusrat Jahan (CSE, 3.92)" is toString() at work: println calls
+ *  1. "Sabbir Hossain Robin (CSE, 3.92)" is toString() at work: println calls
  *     it automatically when Practice prints  "  " + s.
  *     বাংলায়: Practice যখন "  " + s ছাপে, তখন println নিজেই toString()
  *     কল করে।

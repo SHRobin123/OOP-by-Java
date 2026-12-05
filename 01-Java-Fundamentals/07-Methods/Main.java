@@ -32,15 +32,15 @@ public class Main {
         // Three report cards, three lines: no copy-pasted calculations.
         printReport("Rahim", 78, 85, 92);
         printReport("Karim", 72, 68, 76);
-        printReport("Nusrat", 35, 42, 31);
+        printReport("Robin", 35, 42, 31);
 
         // STEP 4: Pass-by-value -> a method receives a COPY of the argument
-        int nusratMark = 38;
-        tryToAddGrace(nusratMark);                     // changes only the method's copy
-        System.out.println("After tryToAddGrace : " + nusratMark);   // still 38
+        int robinMark = 38;
+        tryToAddGrace(robinMark);                      // changes only the method's copy
+        System.out.println("After tryToAddGrace : " + robinMark);    // still 38
 
-        nusratMark = addGrace(nusratMark);             // store the RETURNED value
-        System.out.println("After addGrace      : " + nusratMark);   // now 40
+        robinMark = addGrace(robinMark);               // store the RETURNED value
+        System.out.println("After addGrace      : " + robinMark);    // now 40
     }
 
     // ---------------------------------------------------------
@@ -142,7 +142,7 @@ public class Main {
  *     Grade   : A
  *     Result  : PASSED
  *     --------------------------------
- *     Name    : Nusrat
+ *     Name    : Robin
  *     Marks   : 35, 42, 31
  *     Total   : 108
  *     Average : 36.0
@@ -171,26 +171,26 @@ public class Main {
  *
  *  3. "average: 85.0": calculateAverage() returns a double, and
  *     (double) 255 / 3 = 85.0, so it shows ".0". Karim: 216 / 3 = 72.0,
- *     grade A (72 >= 70). Nusrat: 108 / 3 = 36.0, grade F, and
+ *     grade A (72 >= 70). Robin: 108 / 3 = 36.0, grade F, and
  *     isPassed(36.0) returns false, so FAILED. In gradeFromMarks(), the
  *     first return that runs ends the method.
  *     বাংলায়: calculateAverage() double ফেরত দেয়, তাই 85.0। Karim-এর গড়
- *     72.0, তাই A; Nusrat-এর 36.0, তাই F আর FAILED। gradeFromMarks()-এ
+ *     72.0, তাই A; Robin-এর 36.0, তাই F আর FAILED। gradeFromMarks()-এ
  *     প্রথম যে return চলে, সেখানেই মেথড শেষ।
  *
  *  4. Pass-by-value: "Inside tryToAddGrace: 40" but
- *     "After tryToAddGrace : 38". The method got a COPY of nusratMark and
+ *     "After tryToAddGrace : 38". The method got a COPY of robinMark and
  *     changed only that copy, which vanished when the method ended. Only
- *     nusratMark = addGrace(nusratMark); changes it to 40, because the
+ *     robinMark = addGrace(robinMark); changes it to 40, because the
  *     RETURNED value is stored.
  *     বাংলায়: মেথড পায় মানের একটা কপি; ভেতরে কপিটা 40 হয়েছিল, কিন্তু
- *     মেথড শেষ হতেই সেটা হারিয়ে যায়। main-এর nusratMark বদলায় শুধু তখন,
+ *     মেথড শেষ হতেই সেটা হারিয়ে যায়। main-এর robinMark বদলায় শুধু তখন,
  *     যখন ফেরত আসা মানটা আবার তাতে রাখা হয়।
  *
- *  5. Common mistake: calling addGrace(nusratMark); without storing the
+ *  5. Common mistake: calling addGrace(robinMark); without storing the
  *     result. The returned 40 is thrown away, and the last line would
  *     print "After addGrace      : 38".
- *     বাংলায়: শুধু addGrace(nusratMark); লিখলে ফেরত আসা 40 কোথাও রাখা হয়
+ *     বাংলায়: শুধু addGrace(robinMark); লিখলে ফেরত আসা 40 কোথাও রাখা হয়
  *     না, ফেলে দেওয়া হয়; তখন শেষ লাইনে 38-ই আসত।
  *
  *  6. Two compile errors to know. Delete return sum; and javac says:

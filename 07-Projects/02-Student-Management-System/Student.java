@@ -160,8 +160,8 @@ public class Student extends Person {
 
     @Override
     public String toString() {
-        // e.g. 261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
-        return String.format("%-9s  %-16s  %-4s  %4.1f cr  CGPA %.2f",
+        // e.g. 261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+        return String.format("%-9s  %-22s  %-4s  %4.1f cr  CGPA %.2f",
                 studentId, getName(), department, getTotalCredits(), calculateCgpa());
     }
 }
@@ -192,7 +192,7 @@ public class Student extends Person {
  *
  *  Student prints NOTHING itself. getTranscript() RETURNS one String,
  *  and Main prints it (section 5):
- *     Transcript of Nusrat Jahan (ID 261010159, CSE)
+ *     Transcript of Sabbir Hossain Robin (ID 261010159, CSE)
  *     Code    Course                         Cr.  Marks  Gr    GP
  *     CSE101  Structured Programming         3.0     85  A+  4.00
  *     CSE102  Structured Programming Lab     1.5     92  A+  4.00
@@ -200,13 +200,13 @@ public class Student extends Person {
  *     PHY101  Physics I                      3.0     74  A-  3.50
  *     Credits: 10.5   CGPA: 3.79
  *  toString() gives one list row (section 7):
- *        261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
+ *        261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
  *  calculateCgpa() and hasFailedCourse() before and after
  *  updateMarks("PHY101", 41) (section 6):
  *     Before: Rahim Uddin has CGPA 2.29, failed a course: true
  *     After : Rahim Uddin has CGPA 2.86, failed a course: false
  *  enroll() and the constructor throw (section 10):
- *     [ERROR] Nusrat Jahan is already enrolled in CSE101.
+ *     [ERROR] Sabbir Hossain Robin is already enrolled in CSE101.
  *     [ERROR] Student ID can only contain digits: 26101O200
  *
  * =====================================================================
@@ -214,7 +214,7 @@ public class Student extends Person {
  * =====================================================================
  *
  *  1. CGPA = sum of (grade point x credits) / total credits, rounded:
- *     Nusrat (4.00x3 + 4.00x1.5 + 3.75x3 + 3.50x3) / 10.5 = 3.7857...
+ *     Robin (4.00x3 + 4.00x1.5 + 3.75x3 + 3.50x3) / 10.5 = 3.7857...
  *     -> Math.round(378.57...) / 100.0 = 3.79.
  *     বাংলায়: CGPA = (গ্রেড পয়েন্ট x ক্রেডিট)-এর যোগফল / মোট ক্রেডিট,
  *     তারপর দুই দশমিকে রাউন্ড: 3.7857... হয় 3.79।
@@ -232,7 +232,7 @@ public class Student extends Person {
  *     তাই সেকশন ৩-এ "CGPA 0.00"।
  *
  *  4. getEnrollments() returns a read-only view, so clear() throws
- *     UnsupportedOperationException (section 10) and Nusrat still has
+ *     UnsupportedOperationException (section 10) and Robin still has
  *     4 courses.
  *     বাংলায়: getEnrollments() শুধু পড়ার জন্য; clear() করতে গেলে
  *     exception হয়, কোর্সগুলো ঠিক থাকে।

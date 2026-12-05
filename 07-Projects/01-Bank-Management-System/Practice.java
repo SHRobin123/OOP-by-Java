@@ -119,7 +119,7 @@ public class Practice {
 
     private static void listAccounts() {
         List<Account> sorted = bank.getAccountsSortedByBalance();
-        System.out.println("Account   Type     Holder             Balance");
+        System.out.println("Account   Type     Holder                 Balance");
         System.out.println("--------- -------- ------------------ --------------");
         for (Account account : sorted) {
             System.out.println(account);
@@ -310,12 +310,12 @@ public class Practice {
  *     7. Add monthly interest   8. Change overdraft limit
  *     0. Exit
  *     Choose an option: 6
- *     Account   Type     Holder             Balance
+ *     Account   Type     Holder                 Balance
  *     --------- -------- ------------------ --------------
- *     ACC-1001  Savings  Rahim Uddin        Tk    7,035.00
- *     ACC-1003  Savings  Sadia Islam        Tk    3,015.00
- *     ACC-1004  Current  Rupa Fashion       Tk        0.00
- *     ACC-1002  Current  Karim Traders      Tk   -5,000.00
+ *     ACC-1001  Savings  Rahim Uddin            Tk    7,035.00
+ *     ACC-1003  Savings  Sadia Islam            Tk    3,015.00
+ *     ACC-1004  Current  Rupa Fashion           Tk        0.00
+ *     ACC-1002  Current  Karim Traders          Tk   -5,000.00
  *     Total money held: Tk 5,050.00
  *
  *     -------------------- MENU --------------------

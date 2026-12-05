@@ -11,7 +11,7 @@ public class Practice {
 
         // ---------- Example 1: Student management (the division trap) ----------
         // Marks are whole numbers, but their average usually is not.
-        String studentName = "Nusrat Jahan";
+        String studentName = "Sabbir Hossain Robin";
         int oopMarks = 78;
         int mathMarks = 85;
         int physicsMarks = 84;
@@ -104,7 +104,7 @@ public class Practice {
  * =====================================================================
  *
  *     === Example 1: Student Average ===
- *     Student         : Nusrat Jahan
+ *     Student         : Sabbir Hossain Robin
  *     Total marks     : 247
  *     totalMarks / 3  : 82.0
  *     totalMarks / 3.0: 82.33333333333333

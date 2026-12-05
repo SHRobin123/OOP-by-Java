@@ -53,12 +53,12 @@ public class FullTimeEmployee extends Employee {
  *
  *  This class has no println. Its constructor prints nothing itself;
  *  super(...) makes the PARENT print, for example:
- *       [Employee constructor] E-101 Nusrat Jahan
+ *       [Employee constructor] E-101 Sabbir Hossain Robin
  *
  *  Its two methods give the values inside Employee's printPaySlip():
- *     Pay slip for Nusrat Jahan (E-101)   (PARENT, its own fields)
- *       Type   : Full-time                (value from getEmploymentType())
- *       Salary : 61500.0 Tk               (value from calculateSalary())
+ *     Pay slip for Sabbir Hossain Robin (E-101)   (PARENT, its own fields)
+ *       Type   : Full-time                        (value from getEmploymentType())
+ *       Salary : 61500.0 Tk                       (value from calculateSalary())
  *  and for Karim Uddin (basic 55000):
  *       Salary : 84000.0 Tk
  *

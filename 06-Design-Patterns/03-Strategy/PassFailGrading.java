@@ -42,7 +42,7 @@ public class PassFailGrading implements GradingStrategy {
  *
  *  Nothing! With new PassFailGrading(40), grade() RETURNS "PASS" or
  *  "FAIL", and ResultSheet prints:
- *       Nusrat - 86.0 -> PASS
+ *       Robin - 86.0 -> PASS
  *       Tanvir - 72.5 -> PASS
  *       Mitu - 58.0 -> PASS
  *       Sabbir - 35.0 -> FAIL

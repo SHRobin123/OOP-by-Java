@@ -28,7 +28,7 @@ public class Practice {
         // s1.cgpa = 5.20;           // error: cgpa has private access in Student
         // s1.name = "Sifat";        // error: name has private access in Student
 
-        Student s2 = new Student("Nusrat", "261010160", -1.0);   // bad CGPA in the constructor
+        Student s2 = new Student("Robin", "261010160", -1.0);    // bad CGPA in the constructor
         s2.info();                   // CGPA is still the default 0.0
         System.out.println("Read-only ID: " + s2.getId());
         System.out.println();
@@ -100,8 +100,8 @@ public class Practice {
  *     Name: Sifat | ID: 261010159 | CGPA: 3.65
  *     Invalid CGPA 5.2 for Sifat. It must be between 0.0 and 4.0.
  *     Name: Sifat Hasan | ID: 261010159 | CGPA: 3.8
- *     Invalid CGPA -1.0 for Nusrat. It must be between 0.0 and 4.0.
- *     Name: Nusrat | ID: 261010160 | CGPA: 0.0
+ *     Invalid CGPA -1.0 for Robin. It must be between 0.0 and 4.0.
+ *     Name: Robin | ID: 261010160 | CGPA: 0.0
  *     Read-only ID: 261010160
  *
  *     === Example 2: Product Stock ===
@@ -150,9 +150,9 @@ public class Practice {
  *     বাংলায়: 5.20 বাতিল হয়েছে, তাই পরের info()-তেও CGPA 3.8 থাকে।
  *     double শেষের শূন্য রাখে না, তাই 5.20 ছাপা হয় 5.2, আর 3.80 হয় 3.8।
  *
- *  3. "Invalid CGPA -1.0 for Nusrat" is printed by the CONSTRUCTOR of s2
- *     (the constructor calls setCgpa), so it comes BEFORE Nusrat's info()
- *     line. The bad value is rejected, so her CGPA stays 0.0, the
+ *  3. "Invalid CGPA -1.0 for Robin" is printed by the CONSTRUCTOR of s2
+ *     (the constructor calls setCgpa), so it comes BEFORE Robin's info()
+ *     line. The bad value is rejected, so the CGPA stays 0.0, the
  *     default value of a double field.
  *     বাংলায়: এই লাইনটা s2-এর constructor ছাপে (constructor নিজেই
  *     setCgpa() ডাকে), তাই এটা info()-র আগে আসে। ভুল মান বাতিল হয়েছে,

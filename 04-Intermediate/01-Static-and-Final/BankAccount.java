@@ -143,16 +143,16 @@ public class BankAccount {
  *  The static block (once, at the first use of the class) prints:
  *     [static block] BankAccount class loaded. Interest rate: 4.0%
  *
- *  rahim.printStatement(), nusrat.printStatement(),
+ *  rahim.printStatement(), robin.printStatement(),
  *  tanvir.printStatement() print:
  *     [Shapla Bank] Account 1001 | Rahim Uddin | Balance: 5000.0
- *     [Shapla Bank] Account 1002 | Nusrat Jahan | Balance: 12000.0
+ *     [Shapla Bank] Account 1002 | Sabbir Hossain Robin | Balance: 12000.0
  *     [Shapla Bank] Account 1003 | Tanvir Ahmed | Balance: 800.0
  *
  *  rahim.deposit(1500.0)    prints:
  *     Rahim Uddin deposited 1500.0. New balance: 6500.0
- *  nusrat.withdraw(2000.0)  prints:
- *     Nusrat Jahan withdrew 2000.0. New balance: 10000.0
+ *  robin.withdraw(2000.0)  prints:
+ *     Sabbir Hossain Robin withdrew 2000.0. New balance: 10000.0
  *  tanvir.withdraw(500.0)   prints:
  *     Withdrawal of 500.0 refused for Tanvir Ahmed: balance cannot go below 500.0.
  *  rahim.deposit(-200.0)    prints:

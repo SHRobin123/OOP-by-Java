@@ -322,7 +322,7 @@ public class Exercise5 {
 
         // 1. All students, in the order they were admitted
         ArrayList<StudentRecord> students = new ArrayList<>();
-        students.add(new StudentRecord("S101", "Nusrat Jahan", "CSE", 3.85));
+        students.add(new StudentRecord("S101", "Sabbir Hossain Robin", "CSE", 3.85));
         students.add(new StudentRecord("S102", "Tanvir Hasan", "EEE", 1.80));
         students.add(new StudentRecord("S103", "Farhana Akter", "CSE", 3.40));
         students.add(new StudentRecord("S104", "Rakib Hossain", "BBA", 2.95));
@@ -412,7 +412,7 @@ public class Exercise5 {
 
 ```
 === All Students ===
-S101 | Nusrat Jahan | CSE | 3.85
+S101 | Sabbir Hossain Robin | CSE | 3.85
 S102 | Tanvir Hasan | EEE | 1.8
 S103 | Farhana Akter | CSE | 3.4
 S104 | Rakib Hossain | BBA | 2.95
@@ -428,14 +428,14 @@ BBA : 1
 CSE : 3
 EEE : 2
 
-Topper: Nusrat Jahan (3.85)
+Topper: Sabbir Hossain Robin (3.85)
 
 === Probation (CGPA < 2.0) ===
 Removed: Tanvir Hasan
 Removed: Mehedi Hasan
 
 === Final List ===
-S101 | Nusrat Jahan | CSE | 3.85
+S101 | Sabbir Hossain Robin | CSE | 3.85
 S103 | Farhana Akter | CSE | 3.4
 S104 | Rakib Hossain | BBA | 2.95
 S105 | Sadia Islam | EEE | 3.65

@@ -34,7 +34,7 @@ public class Main {
 
         // STEP 1: Data in memory. Without a file, it is lost when the program ends.
         ArrayList<Student> students = new ArrayList<>();
-        students.add(new Student("261010101", "Nusrat Jahan", 3.85));
+        students.add(new Student("261010101", "Sabbir Hossain Robin", 3.85));
         students.add(new Student("261010102", "Tanvir Hasan", 3.10));
         students.add(new Student("261010103", "Farhana Akter", 3.62));
 
@@ -133,21 +133,21 @@ public class Main {
  * =====================================================================
  *
  *     === STEP 1: Students in memory ===
- *       Nusrat Jahan (261010101), CGPA 3.85
+ *       Sabbir Hossain Robin (261010101), CGPA 3.85
  *       Tanvir Hasan (261010102), CGPA 3.1
  *       Farhana Akter (261010103), CGPA 3.62
  *
  *     === STEP 2: Saved 3 students to students.txt ===
  *
  *     === STEP 3: Loaded 3 students from students.txt ===
- *       Nusrat Jahan (261010101), CGPA 3.85
+ *       Sabbir Hossain Robin (261010101), CGPA 3.85
  *       Tanvir Hasan (261010102), CGPA 3.1
  *       Farhana Akter (261010103), CGPA 3.62
  *
  *     === STEP 4: Appended Rakib Hossain ===
  *
  *     === STEP 5: The file now contains ===
- *     1: 261010101,Nusrat Jahan,3.85
+ *     1: 261010101,Sabbir Hossain Robin,3.85
  *     2: 261010102,Tanvir Hasan,3.1
  *     3: 261010103,Farhana Akter,3.62
  *     4: 261010104,Rakib Hossain,2.95

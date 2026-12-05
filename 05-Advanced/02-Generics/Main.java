@@ -58,7 +58,7 @@ public class Main {
         // STEP 4: Pair<K, V>: two type parameters
         System.out.println();
         System.out.println("=== STEP 4: Pair<K, V> ===");
-        Pair<String, Double> cgpa = new Pair<>("Nusrat Jahan", 3.85);
+        Pair<String, Double> cgpa = new Pair<>("Sabbir Hossain Robin", 3.85);
         Pair<String, Integer> stock = new Pair<>("Keyboard", 25);
         Pair<Integer, String> order = new Pair<>(1001, "Delivered");
 
@@ -151,7 +151,7 @@ public class Main {
  *     Is the empty box empty? true
  *
  *     === STEP 4: Pair<K, V> ===
- *     Student CGPA : Nusrat Jahan = 3.85
+ *     Student CGPA : Sabbir Hossain Robin = 3.85
  *     Stock        : Keyboard = 25
  *     Order status : 1001 = Delivered
  *     CGPA + 0.10 = 3.95, units - 5 = 20
@@ -193,7 +193,7 @@ public class Main {
  *     বাংলায়: Box<String>-এ একই ভুল কম্পাইলারই ধরে ফেলে। প্রোগ্রাম
  *     চালানোর আগেই ভুল ধরা পড়া, চলার সময় ক্র্যাশ করার চেয়ে অনেক ভালো।
  *
- *  3. "Box[3]", "Box[1250.0]" and "Nusrat Jahan = 3.85" come from the
+ *  3. "Box[3]", "Box[1250.0]" and "Sabbir Hossain Robin = 3.85" come from the
  *     toString() methods of Box and Pair. Box<Integer> prints 3 (no .0),
  *     Box<Double> prints 1250.0. 3 * 1250.0 = 3750.0, because an Integer
  *     times a Double gives a double.

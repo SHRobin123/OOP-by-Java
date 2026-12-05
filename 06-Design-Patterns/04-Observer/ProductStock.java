@@ -94,7 +94,7 @@ public class ProductStock {
  *  1. restock() loops over a COPY: new ArrayList<>(subscribers). Each
  *     customer removes itself during the loop. Loop over the real list
  *     instead and, with 2 waiting, Mitu is silently skipped (only
- *     Nusrat's email, then "Waiting after the alerts: 1"). With 3
+ *     Robin's email, then "Waiting after the alerts: 1"). With 3
  *     waiting (if Rafi had not cancelled) it crashes:
  *         Exception in thread "main" java.util.ConcurrentModificationException
  *     বাংলায়: restock() লিস্টের কপির ওপর loop চালায়, কারণ প্রত্যেক কাস্টমার

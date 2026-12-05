@@ -36,7 +36,7 @@ public interface Observer {
  *  Nothing! It only promises  update(String creatorName, String
  *  postTitle).  ContentCreator calls update() on each observer, and two
  *  different classes answer in their own way:
- *       [Notification to Nusrat] Rafi Codes posted: Java Singleton explained in 5 minutes
+ *       [Notification to Robin] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Analytics] recorded post #1 by Rafi Codes
  *
  * =====================================================================

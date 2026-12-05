@@ -61,7 +61,7 @@ public class FlatDiscount implements DiscountStrategy {
  *
  *  getDescription() and calculateDiscount(rahimCart), section 6:
  *     Tk 200.00 off on orders of Tk 2,000.00 or more -> discount Tk   200.00
- *  The same strategy at Nusrat's checkout (section 9), and in
+ *  The same strategy at Robin's checkout (section 9), and in
  *  java Practice.java  with offer 3:
  *       Discount : -Tk     200.00  (Tk 200.00 off on orders of Tk 2,000.00 or more)
  *

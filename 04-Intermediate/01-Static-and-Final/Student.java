@@ -73,7 +73,7 @@ public class Student {
  * =====================================================================
  *
  *  s1.printInfo(), s2.printInfo(), s3.printInfo() print:
- *     STU-1 | Nusrat Jahan | CSE
+ *     STU-1 | Sabbir Hossain Robin | CSE
  *     STU-2 | Arif Hossain | EEE
  *     STU-3 | Mitu Akter | CSE
  *

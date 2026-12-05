@@ -70,7 +70,7 @@ public class Exercise2 {
     public static void main(String[] args) {
         List<Post> posts = List.of(
                 new Post("rahim_dev", "Streams make loops so short", 95, 30),
-                new Post("nusrat.codes", "Finished my first Java project!", 240, 18),
+                new Post("robin.codes", "Finished my first Java project!", 240, 18),
                 new Post("tanvir99", "Lambdas explained in 1 minute", 180, 50),
                 new Post("rahim_dev", "Coffee + code", 35, 1));
 
@@ -118,7 +118,7 @@ Use the `Student` class from this folder (name, department, CGPA). Start with th
 
 ```java
 List<Student> students = List.of(
-        new Student("Nusrat Jahan", "CSE", 3.92),
+        new Student("Sabbir Hossain Robin", "CSE", 3.92),
         new Student("Tanvir Hasan", "EEE", 3.45),
         new Student("Farhana Akter", "CSE", 3.78),
         new Student("Rakib Hossain", "BBA", 3.60),
@@ -141,7 +141,7 @@ Expected output:
 
 ```
 === 1. Ranking ===
-  Nusrat Jahan (CSE, 3.92)
+  Sabbir Hossain Robin (CSE, 3.92)
   Mehedi Hasan (EEE, 3.88)
   Farhana Akter (CSE, 3.78)
   Rakib Hossain (BBA, 3.6)
@@ -151,11 +151,11 @@ Expected output:
   Sadia Islam (CSE, 2.35)
 
 === 2. Dean's list (3.75+) ===
-3 students: Farhana Akter, Mehedi Hasan, Nusrat Jahan
+3 students: Farhana Akter, Mehedi Hasan, Sabbir Hossain Robin
 
 === 3. CSE students, best first ===
-Loop   : [Nusrat Jahan, Farhana Akter, Jannatul Ferdous, Sadia Islam]
-Stream : [Nusrat Jahan, Farhana Akter, Jannatul Ferdous, Sadia Islam]
+Loop   : [Sabbir Hossain Robin, Farhana Akter, Jannatul Ferdous, Sadia Islam]
+Stream : [Sabbir Hossain Robin, Farhana Akter, Jannatul Ferdous, Sadia Islam]
 
 === 4. Department averages ===
   CSE: 3.38

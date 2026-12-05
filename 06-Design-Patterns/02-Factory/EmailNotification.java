@@ -35,9 +35,9 @@ public class EmailNotification implements Notification {
  * =====================================================================
  *
  *  welcome.send(...)  (STEP 1)  prints:
- *     [EMAIL] To nusrat@example.com | Subject: Order update | Welcome! Your account is ready.
- *  send(...) for Nusrat  (STEP 2 loop)  prints:
- *     [EMAIL] To nusrat@example.com | Subject: Order update | Hi Nusrat, order #1042 has been shipped.
+ *     [EMAIL] To robin@example.com | Subject: Order update | Welcome! Your account is ready.
+ *  send(...) for Robin  (STEP 2 loop)  prints:
+ *     [EMAIL] To robin@example.com | Subject: Order update | Hi Robin, order #1042 has been shipped.
  *
  * =====================================================================
  *  IMPORTANT NOTES

@@ -32,8 +32,8 @@ public interface GradingStrategy {
  *
  *  Nothing! It only promises  String grade(double marks).  The grade at
  *  the end of each line comes from whichever class implements it:
- *       Nusrat - 86.0 -> A+      (from LetterGrading)
- *       Nusrat - 86.0 -> PASS    (from PassFailGrading)
+ *       Robin - 86.0 -> A+      (from LetterGrading)
+ *       Robin - 86.0 -> PASS    (from PassFailGrading)
  *
  * =====================================================================
  *  IMPORTANT NOTES

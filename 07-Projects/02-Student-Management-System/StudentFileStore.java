@@ -3,7 +3,7 @@
 // StudentFileStore.java: saves students to a text file and loads them back
 //
 // File format (one record per line, fields separated by '|'):
-//   STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+//   STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
 //   ENROLL|CSE101|Structured Programming|3.0|85
 //   ENROLL|MAT101|Differential Calculus|3.0|78
 // Every ENROLL line belongs to the STUDENT line above it.
@@ -129,7 +129,7 @@ public class StudentFileStore {
  *  text file, and Main prints what happened (section 11).
  *
  *  save() writes students-demo.txt; Main reads back the first 4 lines:
- *        STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+ *        STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
  *        ENROLL|CSE101|Structured Programming|3.0|85
  *        ENROLL|CSE102|Structured Programming Lab|1.5|92
  *        ENROLL|MAT101|Differential Calculus|3.0|78
@@ -144,7 +144,7 @@ public class StudentFileStore {
  *
  *  After the sample run at the bottom of Practice.java, students.txt
  *  contains (this is the FILE, not screen output):
- *     STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+ *     STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
  *     ENROLL|CSE101|Structured Programming|3.0|85
  *     ENROLL|MAT101|Differential Calculus|3.0|78
  *     STUDENT|261010160|Rahim Uddin|rahim@example.com|CSE

@@ -61,7 +61,7 @@ public abstract class Notification {
  *
  *  sendWithLog() is called on each notification. It first calls send()
  *  (the CHILD's lines), then prints its OWN log line:
- *        (log) delivered to nusrat@example.com
+ *        (log) delivered to robin@example.com
  *        (log) delivered to 01700-000002
  *        (log) delivered to rafi_bd
  *

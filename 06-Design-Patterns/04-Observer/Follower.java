@@ -41,11 +41,11 @@ public class Follower implements Observer {
  * =====================================================================
  *
  *  update(...) for post #1 (STEP 3) prints, in subscribe order:
- *       [Notification to Nusrat] Rafi Codes posted: Java Singleton explained in 5 minutes
+ *       [Notification to Robin] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Notification to Tanvir] Rafi Codes posted: Java Singleton explained in 5 minutes
  *       [Notification to Mitu] Rafi Codes posted: Java Singleton explained in 5 minutes
  *  update(...) for post #2 (STEP 5, after Tanvir unfollowed) prints:
- *       [Notification to Nusrat] Rafi Codes posted: Factory pattern with real examples
+ *       [Notification to Robin] Rafi Codes posted: Factory pattern with real examples
  *       [Notification to Mitu] Rafi Codes posted: Factory pattern with real examples
  *
  * =====================================================================

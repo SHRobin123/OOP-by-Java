@@ -59,14 +59,14 @@ public interface InterestBearing {
  *     একটা অঙ্ক দেখায়, তাই "6.0%"।
  *
  *  2. An interface variable can hold the object ( InterestBearing saver
- *     = nusrat; ), but you cannot create an interface itself:
+ *     = robin; ), but you cannot create an interface itself:
  *     new InterestBearing()  gives:
  *         error: InterestBearing is abstract; cannot be instantiated
  *     বাংলায়: interface টাইপের ভেরিয়েবলে অবজেক্ট রাখা যায়, কিন্তু
  *     interface-এর নিজের অবজেক্ট বানানো যায় না।
  *
  *  3. Through an Account variable the interest method is invisible:
- *     Account a = nusrat; a.addMonthlyInterest();  gives:
+ *     Account a = robin; a.addMonthlyInterest();   gives:
  *         error: cannot find symbol
  *           symbol:   method addMonthlyInterest()
  *           location: variable a of type Account

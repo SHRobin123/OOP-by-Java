@@ -42,7 +42,7 @@ public class Practice {
 
         Repository<String> usernames = new Repository<>("Usernames");
         usernames.save("rahim_dev");
-        usernames.save("nusrat.codes");
+        usernames.save("robin.codes");
 
         System.out.println(products.getName() + ": " + products.count() + " saved");
         System.out.println(usernames.getName() + ": " + usernames.count() + " saved");

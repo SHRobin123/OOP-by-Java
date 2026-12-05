@@ -73,13 +73,13 @@ Most public and private universities in Bangladesh use this scale from the Unive
 CGPA = sum of (grade point × credits) / sum of credits      (over ALL enrolled courses)
 ```
 
-Worked example (Nusrat in `Main.java`): CSE101 A+ (4.00 × 3.0 = 12.00), CSE102 A+ (4.00 × 1.5 = 6.00), MAT101 A (3.75 × 3.0 = 11.25), PHY101 A- (3.50 × 3.0 = 10.50). Total points 39.75, total credits 10.5, so CGPA = 39.75 / 10.5 = 3.7857… → **3.79**.
+Worked example (Robin in `Main.java`): CSE101 A+ (4.00 × 3.0 = 12.00), CSE102 A+ (4.00 × 1.5 = 6.00), MAT101 A (3.75 × 3.0 = 11.25), PHY101 A- (3.50 × 3.0 = 10.50). Total points 39.75, total credits 10.5, so CGPA = 39.75 / 10.5 = 3.7857… → **3.79**.
 
 Rules in this project: an **F counts as 0.00 and its credits stay in the total** (so an F pulls the CGPA down), and the result is **rounded** to 2 decimals. Universities differ in the details: some replace an F with the retake grade, some leave F credits out of the CGPA, and some truncate instead of rounding. Check your own university's rules.
 
 > **বাংলায়:** বাংলাদেশের বেশিরভাগ সরকারি ও বেসরকারি বিশ্ববিদ্যালয় UGC-র এই অভিন্ন গ্রেডিং পদ্ধতি ব্যবহার করে: ৮০ বা তার বেশি পেলে A+ (৪.০০), ৭৫–৭৯ পেলে A (৩.৭৫), এভাবে ধাপে ধাপে নেমে ৪০–৪৪ পেলে D (২.০০), আর ৪০-এর নিচে F (০.০০)।
 >
-> CGPA বের করতে প্রতিটি কোর্সের গ্রেড পয়েন্টকে তার ক্রেডিট দিয়ে গুণ করে সব যোগ করা হয়, তারপর মোট ক্রেডিট দিয়ে ভাগ করা হয়। যেমন Nusrat-এর মোট পয়েন্ট ৩৯.৭৫, মোট ক্রেডিট ১০.৫, তাই CGPA = ৩৯.৭৫ / ১০.৫ = ৩.৭৮৫৭… → **৩.৭৯**। এই প্রজেক্টে F-এর পয়েন্ট ০.০০ ধরা হয় এবং তার ক্রেডিটও মোট ক্রেডিটে থাকে, তাই F পেলে CGPA কমে যায়। ফলাফল দুই দশমিক ঘর পর্যন্ত রাউন্ড করা হয়। তবে খুঁটিনাটি নিয়ম বিশ্ববিদ্যালয়ভেদে আলাদা: কোথাও রিটেক করলে F-এর জায়গায় নতুন গ্রেড বসে, কোথাও F-এর ক্রেডিট CGPA-তে ধরা হয় না। তোমার নিজের বিশ্ববিদ্যালয়ের নিয়ম মিলিয়ে নিও।
+> CGPA বের করতে প্রতিটি কোর্সের গ্রেড পয়েন্টকে তার ক্রেডিট দিয়ে গুণ করে সব যোগ করা হয়, তারপর মোট ক্রেডিট দিয়ে ভাগ করা হয়। যেমন Robin-এর মোট পয়েন্ট ৩৯.৭৫, মোট ক্রেডিট ১০.৫, তাই CGPA = ৩৯.৭৫ / ১০.৫ = ৩.৭৮৫৭… → **৩.৭৯**। এই প্রজেক্টে F-এর পয়েন্ট ০.০০ ধরা হয় এবং তার ক্রেডিটও মোট ক্রেডিটে থাকে, তাই F পেলে CGPA কমে যায়। ফলাফল দুই দশমিক ঘর পর্যন্ত রাউন্ড করা হয়। তবে খুঁটিনাটি নিয়ম বিশ্ববিদ্যালয়ভেদে আলাদা: কোথাও রিটেক করলে F-এর জায়গায় নতুন গ্রেড বসে, কোথাও F-এর ক্রেডিট CGPA-তে ধরা হয় না। তোমার নিজের বিশ্ববিদ্যালয়ের নিয়ম মিলিয়ে নিও।
 
 ---
 
@@ -449,7 +449,7 @@ public Student addStudent(String studentId, String name, String email, String de
 The file format is plain text, one record per line, fields separated by `|`:
 
 ```
-STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
 ENROLL|CSE101|Structured Programming|3.0|85
 ENROLL|MAT101|Differential Calculus|3.0|78
 STUDENT|261010160|Rahim Uddin|rahim@example.com|CSE
@@ -644,14 +644,14 @@ EEE101  Basic Electrical Engineering (3.0 cr)
 
 === 3. Admitting students ===
 [OK] Added 5 students.
-Person variable, Student object -> 261010160  Rahim Uddin       CSE    0.0 cr  CGPA 0.00
+Person variable, Student object -> 261010160  Rahim Uddin             CSE    0.0 cr  CGPA 0.00
 person.getRole() -> Student
 
 === 4. Enrolment and marks ===
 [OK] 19 enrolments recorded.
 
 === 5. Transcript ===
-Transcript of Nusrat Jahan (ID 261010159, CSE)
+Transcript of Sabbir Hossain Robin (ID 261010159, CSE)
 Code    Course                         Cr.  Marks  Gr    GP
 CSE101  Structured Programming         3.0     85  A+  4.00
 CSE102  Structured Programming Lab     1.5     92  A+  4.00
@@ -664,65 +664,64 @@ Before: Rahim Uddin has CGPA 2.29, failed a course: true
 After : Rahim Uddin has CGPA 2.86, failed a course: false
 
 === 7. All students ===
-   261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
-   261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
-   261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
-   261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
-   261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+   261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+   261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+   261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+   261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+   261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
 
 === 8. Search and filter ===
 Name contains "AH" (case-insensitive):
-   261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
-   261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
-   261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
+   261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+   261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
 Department "eee":
-   261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
-   261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+   261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+   261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
 
 === 9. Sorting and statistics ===
 Merit list (CGPA high -> low):
-1. 261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
-2. 261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
-3. 261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
-4. 261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
-5. 261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+1. 261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+2. 261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+3. 261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+4. 261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+5. 261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
 Alphabetical:
    Farhana Akter
-   Nusrat Jahan
    Rahim Uddin
+   Sabbir Hossain Robin
    Sadia Islam
    Tanvir Ahmed
 Top 3:
-   Farhana Akter  3.93
-   Tanvir Ahmed   3.81
-   Nusrat Jahan   3.79
+   Farhana Akter          3.93
+   Tanvir Ahmed           3.81
+   Sabbir Hossain Robin   3.79
 Average CGPA: 3.23
 Students with an F:
-   261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+   261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
 
 === 10. Handled errors ===
 [ERROR] No student found with ID 261099999.
 [ERROR] Marks must be between 0 and 100, got 105.
 [ERROR] A student with ID 261010159 already exists.
-[ERROR] Nusrat Jahan is already enrolled in CSE101.
+[ERROR] Sabbir Hossain Robin is already enrolled in CSE101.
 [ERROR] Student ID can only contain digits: 26101O200
-[ERROR] Invalid e-mail address: nusrat.example.com
+[ERROR] Invalid e-mail address: robin.example.com
 [ERROR] getEnrollments() is read-only: UnsupportedOperationException
-Farhana's CGPA is still 3.93 and Nusrat still has 4 courses.
+Farhana's CGPA is still 3.93 and Robin still has 4 courses.
 
 === 11. Save and load (file I/O) ===
 [OK] Saved 5 students to students-demo.txt
 The file has 24 lines. The first 4:
-   STUDENT|261010159|Nusrat Jahan|nusrat@example.com|CSE
+   STUDENT|261010159|Sabbir Hossain Robin|robin@example.com|CSE
    ENROLL|CSE101|Structured Programming|3.0|85
    ENROLL|CSE102|Structured Programming Lab|1.5|92
    ENROLL|MAT101|Differential Calculus|3.0|78
 [OK] Loaded 5 students into a new StudentManager:
-   261010171  Farhana Akter     CSE   10.5 cr  CGPA 3.93
-   261020011  Tanvir Ahmed      EEE   12.0 cr  CGPA 3.81
-   261010159  Nusrat Jahan      CSE   10.5 cr  CGPA 3.79
-   261010160  Rahim Uddin       CSE   10.5 cr  CGPA 2.86
-   261020025  Sadia Islam       EEE    9.0 cr  CGPA 1.75
+   261010171  Farhana Akter           CSE   10.5 cr  CGPA 3.93
+   261020011  Tanvir Ahmed            EEE   12.0 cr  CGPA 3.81
+   261010159  Sabbir Hossain Robin    CSE   10.5 cr  CGPA 3.79
+   261010160  Rahim Uddin             CSE   10.5 cr  CGPA 2.86
+   261020025  Sadia Islam             EEE    9.0 cr  CGPA 1.75
 Same CGPA after loading? true
 Same object? false
 [OK] Demo file students-demo.txt deleted.
@@ -732,11 +731,11 @@ Things to notice:
 
 - **Section 3:** `Rahim@Example.com` was stored as `rahim@example.com`, and `cse` became `CSE`: the constructors clean the input.
 - **Section 6:** one re-checked script (38 → 41, F → D) moves Rahim's CGPA from 2.29 to 2.86. Nothing else had to be updated, because grades and CGPA are always calculated from the marks.
-- **Section 8:** `"AH"` finds Nusrat J**ah**an, R**ah**im Uddin and Tanvir **Ah**med: the search ignores case and matches any part of the name.
-- **Section 10:** after seven handled errors, Farhana's CGPA and Nusrat's courses are unchanged. Validation happens **before** anything is stored.
+- **Section 8:** `"AH"` finds R**ah**im Uddin and Tanvir **Ah**med: the search ignores case and matches any part of the name. "Sabbir Hossain Robin" is not in the list, because it has no "ah".
+- **Section 10:** after seven handled errors, Farhana's CGPA and Robin's courses are unchanged. Validation happens **before** anything is stored.
 - **Section 11:** the 5 students take 24 lines in the file (5 `STUDENT` + 19 `ENROLL`). `Same object? false` shows that loading creates new objects with the same data.
 
-> **বাংলায়:** কয়েকটি জিনিস খেয়াল করো। সেকশন ৩-এ `Rahim@Example.com` জমা হয়েছে `rahim@example.com` হিসেবে, আর `cse` হয়েছে `CSE`: constructor-ই ইনপুট পরিষ্কার করে নেয়। সেকশন ৬-এ একটি খাতা পুনর্মূল্যায়নে (৩৮ → ৪১, F → D) Rahim-এর CGPA ২.২৯ থেকে ২.৮৬ হয়ে গেছে, অন্য কিছু আপডেট করতে হয়নি, কারণ গ্রেড আর CGPA সবসময় নম্বর থেকে হিসাব হয়। সেকশন ৮-এ `"AH"` দিয়ে সার্চ করলে Jahan, Rahim আর Ahmed তিনজনই আসে, কারণ সার্চ বড়-ছোট হাতের পার্থক্য দেখে না আর নামের যেকোনো অংশ মেলায়। সেকশন ১০-এ সাতটি error-এর পরেও কারও ডেটা বদলায়নি, কারণ জমা করার **আগেই** যাচাই হয়। সেকশন ১১-এ ৫ জন শিক্ষার্থী ফাইলে ২৪ লাইন নিয়েছে (৫টি `STUDENT` + ১৯টি `ENROLL`), আর `Same object? false` দেখায় যে লোড করলে একই ডেটা দিয়ে নতুন অবজেক্ট তৈরি হয়।
+> **বাংলায়:** কয়েকটি জিনিস খেয়াল করো। সেকশন ৩-এ `Rahim@Example.com` জমা হয়েছে `rahim@example.com` হিসেবে, আর `cse` হয়েছে `CSE`: constructor-ই ইনপুট পরিষ্কার করে নেয়। সেকশন ৬-এ একটি খাতা পুনর্মূল্যায়নে (৩৮ → ৪১, F → D) Rahim-এর CGPA ২.২৯ থেকে ২.৮৬ হয়ে গেছে, অন্য কিছু আপডেট করতে হয়নি, কারণ গ্রেড আর CGPA সবসময় নম্বর থেকে হিসাব হয়। সেকশন ৮-এ `"AH"` দিয়ে সার্চ করলে Rahim আর Ahmed দুজন আসে, কারণ সার্চ বড়-ছোট হাতের পার্থক্য দেখে না আর নামের যেকোনো অংশ মেলায়; রবিনের নামে "ah" নেই, তাই সে আসে না। সেকশন ১০-এ সাতটি error-এর পরেও কারও ডেটা বদলায়নি, কারণ জমা করার **আগেই** যাচাই হয়। সেকশন ১১-এ ৫ জন শিক্ষার্থী ফাইলে ২৪ লাইন নিয়েছে (৫টি `STUDENT` + ১৯টি `ENROLL`), আর `Same object? false` দেখায় যে লোড করলে একই ডেটা দিয়ে নতুন অবজেক্ট তৈরি হয়।
 
 ---
 
@@ -760,9 +759,9 @@ Sample data loaded: 3 students, 5 courses.
 3. Enrol + marks      7. Save to students.txt
 4. Transcript         8. Load from students.txt
 0. Exit
-Choose an option:    261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
-   261010160  Rahim Uddin       CSE    6.0 cr  CGPA 1.63
-   261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
+Choose an option:    261010159  Sabbir Hossain Robin    CSE    6.0 cr  CGPA 3.88
+   261010160  Rahim Uddin             CSE    6.0 cr  CGPA 1.63
+   261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
 
 ----------------- Menu -----------------
 1. List students      5. Search by name
@@ -812,10 +811,9 @@ Credits: 1.5   CGPA: 4.00
 3. Enrol + marks      7. Save to students.txt
 4. Transcript         8. Load from students.txt
 0. Exit
-Choose an option: Part of the name: 3 match(es):
-   261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
-   261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
-   261010200  Mehedi Hasan      CSE    1.5 cr  CGPA 4.00
+Choose an option: Part of the name: 2 match(es):
+   261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
+   261010200  Mehedi Hasan            CSE    1.5 cr  CGPA 4.00
 
 ----------------- Menu -----------------
 1. List students      5. Search by name
@@ -823,10 +821,10 @@ Choose an option: Part of the name: 3 match(es):
 3. Enrol + marks      7. Save to students.txt
 4. Transcript         8. Load from students.txt
 0. Exit
-Choose an option: 1. 261010200  Mehedi Hasan      CSE    1.5 cr  CGPA 4.00
-2. 261020011  Tanvir Ahmed      EEE    3.0 cr  CGPA 4.00
-3. 261010159  Nusrat Jahan      CSE    6.0 cr  CGPA 3.88
-4. 261010160  Rahim Uddin       CSE    6.0 cr  CGPA 1.63
+Choose an option: 1. 261010200  Mehedi Hasan            CSE    1.5 cr  CGPA 4.00
+2. 261020011  Tanvir Ahmed            EEE    3.0 cr  CGPA 4.00
+3. 261010159  Sabbir Hossain Robin    CSE    6.0 cr  CGPA 3.88
+4. 261010160  Rahim Uddin             CSE    6.0 cr  CGPA 1.63
 Average CGPA: 3.38
 
 ----------------- Menu -----------------

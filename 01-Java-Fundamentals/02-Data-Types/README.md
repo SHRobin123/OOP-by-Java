@@ -140,9 +140,9 @@ Switch to `long` only when a value can go past about 2.1 billion (world populati
 Because a `String` is an object, it comes with built-in **methods** (actions you can ask it to do). Primitives have no methods.
 
 ```java
-String name = "Nusrat Jahan";
+String name = "Sabbir Hossain Robin";
 System.out.println(name.length());        // 12 (the space counts too)
-System.out.println(name.toUpperCase());   // NUSRAT JAHAN
+System.out.println(name.toUpperCase());   // SABBIR HOSSAIN ROBIN
 ```
 
 Watch the quotes: `'A'` (single quotes) is a `char`, exactly one character. `"A"` (double quotes) is a `String` that happens to contain one character.
@@ -384,7 +384,7 @@ Shelf row 3 is   : C
 
 ```
 === Example 1: Student Average ===
-Student         : Nusrat Jahan
+Student         : Sabbir Hossain Robin
 Total marks     : 247
 totalMarks / 3  : 82.0
 totalMarks / 3.0: 82.33333333333333

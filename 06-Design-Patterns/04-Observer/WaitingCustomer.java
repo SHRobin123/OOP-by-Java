@@ -45,17 +45,17 @@ public class WaitingCustomer implements StockSubscriber {
  *
  *  backInStock(earbuds), called by restock(20), prints (Rafi had
  *  already cancelled, so only two customers):
- *       Email to Nusrat: "Wireless Earbuds" is back (20 left). Buy now!
+ *       Email to Robin: "Wireless Earbuds" is back (20 left). Buy now!
  *       Email to Mitu: "Wireless Earbuds" is back (20 left). Buy now!
  *
  * =====================================================================
  *  IMPORTANT NOTES
  * =====================================================================
  *
- *  1. Nusrat comes before Mitu because she subscribed first. The text
+ *  1. Robin comes before Mitu because Robin subscribed first. The text
  *     "Wireless Earbuds" and "20 left" are PULLED from the product with
  *     getName() and getQuantity(). \" prints a double quote.
- *     বাংলায়: Nusrat আগে subscribe করেছে, তাই তার ইমেইল আগে।
+ *     বাংলায়: Robin আগে subscribe করেছে, তাই তার ইমেইল আগে।
  *     "Wireless Earbuds" আর "20 left" product থেকে getName() আর
  *     getQuantity() দিয়ে পড়ে নেওয়া (PULL)। \" দিলে ডাবল কোট ছাপা হয়।
  *

@@ -446,7 +446,7 @@ public static void transfer(BankAccount from, BankAccount to, double amount)
 
 ```java
 try {
-    nusrat.withdraw(3500.0);
+    robin.withdraw(3500.0);
     System.out.println("This line is skipped.");
 } catch (InsufficientBalanceException e) {
     System.out.println("Error: " + e.getMessage());
@@ -496,8 +496,8 @@ STEP 4. Three kinds of problem, three `catch` blocks. `NumberFormatException` mu
 
 ```java
 try {
-    transfer(rahim, nusrat, 1000.0);
-    transfer(nusrat, rahim, 10000.0);
+    transfer(rahim, robin, 1000.0);
+    transfer(robin, rahim, 10000.0);
     System.out.println("Both transfers done.");                // skipped
 } catch (InsufficientBalanceException e) {
 ```
@@ -549,16 +549,16 @@ ATM input: "9000"
   Card returned.
 
 === STEP 5: Transfers (an exception travels up) ===
-Transferring 1000.0 from Rahim Uddin to Nusrat Jahan...
+Transferring 1000.0 from Rahim Uddin to Sabbir Hossain Robin...
 Rahim Uddin withdrew 1000.0. Balance: 1500.0
-Nusrat Jahan deposited 1000.0. Balance: 3000.0
+Sabbir Hossain Robin deposited 1000.0. Balance: 3000.0
 Transfer complete.
-Transferring 10000.0 from Nusrat Jahan to Rahim Uddin...
+Transferring 10000.0 from Sabbir Hossain Robin to Rahim Uddin...
 Transfer failed: Cannot withdraw 10000.0 from ACC-1002: balance is only 3000.0
 
 === Summary ===
 Rahim Uddin  : 1500.0
-Nusrat Jahan : 3000.0
+Sabbir Hossain Robin : 3000.0
 The program ended normally: every exception was handled.
 ```
 
@@ -566,9 +566,9 @@ The program ended normally: every exception was handled.
 
 **Why is `-200` shown as `-200.0`?** `parseInt` gives the `int` `-200`, but `withdraw` takes a `double`, so Java widens it to `-200.0` before the message is built.
 
-**Why did Nusrat's balance stay `3000.0` after the failed transfer?** `withdraw()` threw *before* changing anything, and `to.deposit(amount)` never ran.
+**Why did Robin's balance stay `3000.0` after the failed transfer?** `withdraw()` threw *before* changing anything, and `to.deposit(amount)` never ran.
 
-> **বাংলায়:** **সফল `1500`-এর পরেও `Card returned.` কেন?** কারণ `finally` প্রতিবারই চলে, শুধু সমস্যা হলে নয়। **`-200` কেন `-200.0` দেখাচ্ছে?** `parseInt` দেয় `int` `-200`, কিন্তু `withdraw` নেয় `double`, তাই message তৈরির আগেই জাভা এটাকে `-200.0` বানিয়ে ফেলে। **ব্যর্থ ট্রান্সফারের পরেও নুসরাতের ব্যালেন্স `3000.0` কেন?** কারণ `withdraw()` কিছু বদলানোর *আগেই* exception throw করেছে, আর `to.deposit(amount)` কখনো চলেনি।
+> **বাংলায়:** **সফল `1500`-এর পরেও `Card returned.` কেন?** কারণ `finally` প্রতিবারই চলে, শুধু সমস্যা হলে নয়। **`-200` কেন `-200.0` দেখাচ্ছে?** `parseInt` দেয় `int` `-200`, কিন্তু `withdraw` নেয় `double`, তাই message তৈরির আগেই জাভা এটাকে `-200.0` বানিয়ে ফেলে। **ব্যর্থ ট্রান্সফারের পরেও রবিনের ব্যালেন্স `3000.0` কেন?** কারণ `withdraw()` কিছু বদলানোর *আগেই* exception throw করেছে, আর `to.deposit(amount)` কখনো চলেনি।
 
 ### `java Practice.java`
 
@@ -580,7 +580,7 @@ NumberFormatException: For input string: "2024A"
 NullPointerException: nickname is null, so it has no length()
 
 === Example 2: Entering marks ===
-Nusrat: 88 saved
+Robin: 88 saved
 Rejected -> Marks for Arif must be between 0 and 100, but got 105
 Rejected -> Marks for Mitu must be between 0 and 100, but got -5
 

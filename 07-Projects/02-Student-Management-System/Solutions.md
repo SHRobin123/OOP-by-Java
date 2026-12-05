@@ -98,9 +98,9 @@ public class Exercise1 {
         Course eee101 = new Course("EEE101", "Basic Electrical Engineering", 3.0);
         Course bus101 = new Course("BUS101", "Principles of Management", 3.0);
 
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
-        nusrat.enroll(cse101, 85);
-        nusrat.enroll(mat101, 78);
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
+        robin.enroll(cse101, 85);
+        robin.enroll(mat101, 78);
         Student tanvir = new Student("261020011", "Tanvir Ahmed", "tanvir@example.com", "EEE");
         tanvir.enroll(eee101, 81);
         tanvir.enroll(mat101, 88);
@@ -115,7 +115,7 @@ public class Exercise1 {
         sadia.enroll(mat101, 47);
 
         StudentManager manager = new StudentManager();
-        manager.addStudent(nusrat);
+        manager.addStudent(robin);
         manager.addStudent(tanvir);
         manager.addStudent(rahim);
         manager.addStudent(ayesha);
@@ -145,12 +145,12 @@ public class Exercise1 {
 ```
 === Department Report ===
 BBA : 1 student(s), average CGPA 3.38, top: Ayesha Siddiqua (3.38)
-CSE : 2 student(s), average CGPA 3.44, top: Nusrat Jahan (3.88)
+CSE : 2 student(s), average CGPA 3.44, top: Sabbir Hossain Robin (3.88)
 EEE : 2 student(s), average CGPA 3.32, top: Tanvir Ahmed (4.00)
 
 Students per department (from the grouped map):
 BBA: Ayesha Siddiqua
-CSE: Nusrat Jahan, Rahim Uddin
+CSE: Sabbir Hossain Robin, Rahim Uddin
 EEE: Tanvir Ahmed, Sadia Islam
 
 === Department Report ===
@@ -236,7 +236,7 @@ public class ScholarshipChecker {
             } else {
                 result = "no waiver (" + getReason(s) + ")";
             }
-            System.out.printf("%-9s  %-14s  CGPA %.2f  -> %s%n",
+            System.out.printf("%-9s  %-22s  CGPA %.2f  -> %s%n",
                     s.getStudentId(), s.getName(), s.calculateCgpa(), result);
         }
         System.out.println(winners + " of " + manager.getStudentCount() + " students get a waiver.");
@@ -276,11 +276,11 @@ public class Exercise2 {
         tanvir.enroll(phy101, 79);
         tanvir.enroll(cse101, 72);
 
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
-        nusrat.enroll(cse101, 85);
-        nusrat.enroll(cse102, 92);
-        nusrat.enroll(mat101, 78);
-        nusrat.enroll(phy101, 74);
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
+        robin.enroll(cse101, 85);
+        robin.enroll(cse102, 92);
+        robin.enroll(mat101, 78);
+        robin.enroll(phy101, 74);
 
         Student mehedi = new Student("261010200", "Mehedi Hasan", "mehedi@example.com", "CSE");
         mehedi.enroll(cse101, 88);      // excellent marks, but only 4.5 credits
@@ -300,7 +300,7 @@ public class Exercise2 {
         StudentManager manager = new StudentManager();
         manager.addStudent(farhana);
         manager.addStudent(tanvir);
-        manager.addStudent(nusrat);
+        manager.addStudent(robin);
         manager.addStudent(mehedi);
         manager.addStudent(rahim);
         manager.addStudent(sadia);
@@ -309,10 +309,10 @@ public class Exercise2 {
 
         // The same rules can be used one student at a time
         System.out.println();
-        System.out.println("Nusrat's waiver: " + ScholarshipChecker.getWaiverPercent(nusrat) + "%");
-        nusrat.updateMarks("PHY101", 80);     // after a re-check: A- -> A+
-        System.out.printf("After the PHY101 re-check her CGPA is %.2f -> %d%% waiver%n",
-                nusrat.calculateCgpa(), ScholarshipChecker.getWaiverPercent(nusrat));
+        System.out.println("Robin's waiver: " + ScholarshipChecker.getWaiverPercent(robin) + "%");
+        robin.updateMarks("PHY101", 80);      // after a re-check: A- -> A+
+        System.out.printf("After the PHY101 re-check the CGPA is %.2f -> %d%% waiver%n",
+                robin.calculateCgpa(), ScholarshipChecker.getWaiverPercent(robin));
     }
 }
 ```
@@ -321,27 +321,27 @@ public class Exercise2 {
 
 ```
 === Tuition Waiver List ===
-261010200  Mehedi Hasan    CGPA 4.00  -> no waiver (only 4.5 credits, needs 9.0)
-261010171  Farhana Akter   CGPA 3.93  -> 100% waiver
-261020011  Tanvir Ahmed    CGPA 3.81  -> 50% waiver
-261010159  Nusrat Jahan    CGPA 3.79  -> 50% waiver
-261010160  Rahim Uddin     CGPA 2.86  -> no waiver (CGPA below 3.50)
-261020025  Sadia Islam     CGPA 1.75  -> no waiver (has an F grade)
+261010200  Mehedi Hasan            CGPA 4.00  -> no waiver (only 4.5 credits, needs 9.0)
+261010171  Farhana Akter           CGPA 3.93  -> 100% waiver
+261020011  Tanvir Ahmed            CGPA 3.81  -> 50% waiver
+261010159  Sabbir Hossain Robin    CGPA 3.79  -> 50% waiver
+261010160  Rahim Uddin             CGPA 2.86  -> no waiver (CGPA below 3.50)
+261020025  Sadia Islam             CGPA 1.75  -> no waiver (has an F grade)
 3 of 6 students get a waiver.
 
-Nusrat's waiver: 50%
-After the PHY101 re-check her CGPA is 3.93 -> 100% waiver
+Robin's waiver: 50%
+After the PHY101 re-check the CGPA is 3.93 -> 100% waiver
 ```
 
 ### Explanation
 
 All the rule numbers are `public static final` constants, so the policy can be read at the top of the class and changed in one place. `getWaiverPercent()` checks the two "never" conditions first (an F, or fewer than 9 credits), then the CGPA thresholds **from the highest down** with `if / else if`. The order matters: if we tested `cgpa >= 3.50` first, a 3.93 student would only get 25%.
 
-`getReason()` repeats the checks in the same order, so the reason always matches the decision. Mehedi shows why the credit rule exists: a perfect 4.00 from 4.5 credits is not yet a fair comparison with a full semester. `printWaiverList()` reuses `sortedByCgpa()` instead of sorting again. The last lines show that the checker always uses the **current** data: after `updateMarks()`, Nusrat's CGPA rises to 3.93 and her waiver to 100%, because nothing was stored.
+`getReason()` repeats the checks in the same order, so the reason always matches the decision. Mehedi shows why the credit rule exists: a perfect 4.00 from 4.5 credits is not yet a fair comparison with a full semester. `printWaiverList()` reuses `sortedByCgpa()` instead of sorting again. The last lines show that the checker always uses the **current** data: after `updateMarks()`, Robin's CGPA rises to 3.93 and the waiver to 100%, because nothing was stored.
 
 > **বাংলায়:** নিয়মের সব সংখ্যা `public static final` constant, তাই পুরো নীতিটা ক্লাসের শুরুতেই পড়া যায় আর এক জায়গাতেই বদলানো যায়। `getWaiverPercent()` আগে দুটি "কখনোই না" শর্ত দেখে (F আছে, বা ৯-এর কম ক্রেডিট), তারপর `if / else if` দিয়ে **সবচেয়ে বড় সীমা থেকে নিচে** CGPA দেখে। ক্রমটা জরুরি: আগে `cgpa >= 3.50` দেখলে ৩.৯৩ পাওয়া শিক্ষার্থীও মাত্র ২৫% পেত।
 >
-> `getReason()` একই ক্রমে শর্তগুলো দেখে, তাই কারণ আর সিদ্ধান্ত সবসময় মিলে যায়। Mehedi দেখায় ক্রেডিটের নিয়মটা কেন দরকার: মাত্র ৪.৫ ক্রেডিটে ৪.০০ পাওয়াকে পুরো সেমিস্টারের সাথে তুলনা করা ন্যায্য নয়। `printWaiverList()` নতুন করে সর্ট না করে `sortedByCgpa()` ব্যবহার করে। শেষের লাইনগুলো দেখায় যে checker সবসময় **বর্তমান** ডেটা দেখে: `updateMarks()`-এর পর Nusrat-এর CGPA ৩.৯৩ আর waiver ১০০% হয়ে গেছে, কারণ কিছুই জমা রাখা হয়নি।
+> `getReason()` একই ক্রমে শর্তগুলো দেখে, তাই কারণ আর সিদ্ধান্ত সবসময় মিলে যায়। Mehedi দেখায় ক্রেডিটের নিয়মটা কেন দরকার: মাত্র ৪.৫ ক্রেডিটে ৪.০০ পাওয়াকে পুরো সেমিস্টারের সাথে তুলনা করা ন্যায্য নয়। `printWaiverList()` নতুন করে সর্ট না করে `sortedByCgpa()` ব্যবহার করে। শেষের লাইনগুলো দেখায় যে checker সবসময় **বর্তমান** ডেটা দেখে: `updateMarks()`-এর পর Robin-এর CGPA ৩.৯৩ আর waiver ১০০% হয়ে গেছে, কারণ কিছুই জমা রাখা হয়নি।
 
 ---
 
@@ -442,17 +442,17 @@ public class Exercise3 {
         Course mat101 = new Course("MAT101", "Differential Calculus", 3.0);
         Course phy101 = new Course("PHY101", "Physics I", 3.0);
 
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
-        nusrat.enroll(cse101, 85);
-        nusrat.enroll(cse102, 92);
-        nusrat.enroll(mat101, 78);
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
+        robin.enroll(cse101, 85);
+        robin.enroll(cse102, 92);
+        robin.enroll(mat101, 78);
         Student rahim = new Student("261010160", "Rahim Uddin", "rahim@example.com", "CSE");
         rahim.enroll(cse101, 68);
         rahim.enroll(mat101, 55);
         rahim.enroll(phy101, 38);
 
         StudentManager manager = new StudentManager();
-        manager.addStudent(nusrat);
+        manager.addStudent(robin);
         manager.addStudent(rahim);
 
         List<Path> created = new ArrayList<>();       // remember the files so we can clean up
@@ -651,7 +651,7 @@ public class Exercise4 {
         Course mat101 = new Course("MAT101", "Differential Calculus", 3.0);
 
         StudentManager manager = new StudentManager();
-        addStudent(manager, "261010159", "Nusrat Jahan", "CSE", cse101, 85);
+        addStudent(manager, "261010159", "Sabbir Hossain Robin", "CSE", cse101, 85);
         addStudent(manager, "261010160", "Rahim Uddin", "CSE", cse101, 68);
         addStudent(manager, "261020011", "Tanvir Ahmed", "EEE", cse101, 72);
         addStudent(manager, "261010171", "Farhana Akter", "CSE", cse101, 90);
@@ -682,7 +682,7 @@ public class Exercise4 {
     // Small helper so main() stays short: one student with one course
     private static void addStudent(StudentManager manager, String id, String name,
                                    String department, Course course, int marks) {
-        String email = name.split(" ")[0].toLowerCase() + "@example.com";   // "Nusrat Jahan" -> nusrat@...
+        String email = name.split(" ")[0].toLowerCase() + "@example.com";   // "Sabbir Hossain Robin" -> robin@...
         Student student = new Student(id, name, email, department);
         student.enroll(course, marks);
         manager.addStudent(student);
@@ -710,7 +710,7 @@ Grade distribution:
 Students     : 2
 Average marks: 83.00
 Highest      : 88 (Tanvir Ahmed)
-Lowest       : 78 (Nusrat Jahan)
+Lowest       : 78 (Sabbir Hossain Robin)
 Pass rate    : 100.0%
 Grade distribution:
    A+ | * 1
@@ -885,28 +885,28 @@ public class Exercise5 {
         Course cse202 = new Course("CSE202", "Object Oriented Prog. Lab", 1.5);
         Course mat201 = new Course("MAT201", "Linear Algebra", 3.0);
 
-        Student nusrat = new Student("261010159", "Nusrat Jahan", "nusrat@example.com", "CSE");
+        Student robin = new Student("261010159", "Sabbir Hossain Robin", "robin@example.com", "CSE");
 
-        // A plain Enrollment: credits transferred from her previous university
-        nusrat.enroll(ged101, 76);
+        // A plain Enrollment: credits transferred from a previous university
+        robin.enroll(ged101, 76);
 
         // addEnrollment() accepts the subclass, because a SemesterEnrollment IS an Enrollment
-        nusrat.addEnrollment(new SemesterEnrollment(cse101, 85, 1));
-        nusrat.addEnrollment(new SemesterEnrollment(mat101, 78, 1));
-        nusrat.addEnrollment(new SemesterEnrollment(phy101, 74, 1));
-        nusrat.addEnrollment(new SemesterEnrollment(cse102, 92, 2));
-        nusrat.addEnrollment(new SemesterEnrollment(cse103, 38, 2));    // an F
-        nusrat.addEnrollment(new SemesterEnrollment(eee101, 70, 2));
-        nusrat.addEnrollment(new SemesterEnrollment(cse201, 88, 3));
-        nusrat.addEnrollment(new SemesterEnrollment(cse202, 90, 3));
-        nusrat.addEnrollment(new SemesterEnrollment(mat201, 81, 3));
+        robin.addEnrollment(new SemesterEnrollment(cse101, 85, 1));
+        robin.addEnrollment(new SemesterEnrollment(mat101, 78, 1));
+        robin.addEnrollment(new SemesterEnrollment(phy101, 74, 1));
+        robin.addEnrollment(new SemesterEnrollment(cse102, 92, 2));
+        robin.addEnrollment(new SemesterEnrollment(cse103, 38, 2));     // an F
+        robin.addEnrollment(new SemesterEnrollment(eee101, 70, 2));
+        robin.addEnrollment(new SemesterEnrollment(cse201, 88, 3));
+        robin.addEnrollment(new SemesterEnrollment(cse202, 90, 3));
+        robin.addEnrollment(new SemesterEnrollment(mat201, 81, 3));
 
         // 1. The OLD transcript code, unchanged, now prints the semester (polymorphism)
-        System.out.println(nusrat.getTranscript());
+        System.out.println(robin.getTranscript());
         System.out.println();
 
         // 2. The new semester-wise report
-        SemesterReport.print(nusrat);
+        SemesterReport.print(robin);
         System.out.println();
 
         // 3. Validation and the existing rules still work
@@ -916,7 +916,7 @@ public class Exercise5 {
             System.out.println("[ERROR] " + e.getMessage());
         }
         try {
-            nusrat.addEnrollment(new SemesterEnrollment(cse103, 72, 4));   // a retake
+            robin.addEnrollment(new SemesterEnrollment(cse103, 72, 4));    // a retake
         } catch (IllegalArgumentException e) {
             System.out.println("[ERROR] " + e.getMessage() + " (retakes are not supported yet)");
         }
@@ -927,7 +927,7 @@ public class Exercise5 {
 ### Output
 
 ```
-Transcript of Nusrat Jahan (ID 261010159, CSE)
+Transcript of Sabbir Hossain Robin (ID 261010159, CSE)
 Code    Course                         Cr.  Marks  Gr    GP
 GED101  Bangladesh Studies             3.0     76  A   3.75
 CSE101  Structured Programming         3.0     85  A+  4.00  [Sem 1]
@@ -941,7 +941,7 @@ CSE202  Object Oriented Prog. Lab      1.5     90  A+  4.00  [Sem 3]
 MAT201  Linear Algebra                 3.0     81  A+  4.00  [Sem 3]
 Credits: 27.0   CGPA: 3.39   (has an F: must retake)
 
-=== Semester-wise result: Nusrat Jahan (261010159) ===
+=== Semester-wise result: Sabbir Hossain Robin (261010159) ===
 Credit transfer (no semester)
    GED101  Bangladesh Studies             3.0   76  A
    GPA 3.75 | credits 3.0 | CGPA so far 3.75
@@ -963,7 +963,7 @@ Semester 3
 Check: Student.calculateCgpa() = 3.39, credits = 27.0
 
 [ERROR] Semester must be between 1 and 12, got 13.
-[ERROR] Nusrat Jahan is already enrolled in CSE103. (retakes are not supported yet)
+[ERROR] Sabbir Hossain Robin is already enrolled in CSE103. (retakes are not supported yet)
 ```
 
 ### Explanation

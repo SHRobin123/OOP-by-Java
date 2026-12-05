@@ -21,14 +21,14 @@ public class Main {
         // STEP 2: Create CONCRETE employees
         // Watch: the abstract class's constructor still runs (through super).
         System.out.println("=== Hiring ===");
-        FullTimeEmployee nusrat = new FullTimeEmployee("Nusrat Jahan", "E-101", 40000);
+        FullTimeEmployee robin = new FullTimeEmployee("Sabbir Hossain Robin", "E-101", 40000);
         PartTimeEmployee arif = new PartTimeEmployee("Arif Hossain", "E-102", 80, 350);
 
         // STEP 3: An abstract class is still a TYPE
         // You can't create an Employee, but an Employee variable or array
         // can hold any concrete child (upcasting, as in Polymorphism).
         Employee[] staff = {
-            nusrat,
+            robin,
             arif,
             new FullTimeEmployee("Karim Uddin", "E-103", 55000)
         };
@@ -58,12 +58,12 @@ public class Main {
  * =====================================================================
  *
  *     === Hiring ===
- *       [Employee constructor] E-101 Nusrat Jahan
+ *       [Employee constructor] E-101 Sabbir Hossain Robin
  *       [Employee constructor] E-102 Arif Hossain
  *       [Employee constructor] E-103 Karim Uddin
  *
  *     === Monthly Payroll ===
- *     Pay slip for Nusrat Jahan (E-101)
+ *     Pay slip for Sabbir Hossain Robin (E-101)
  *       Type   : Full-time
  *       Salary : 61500.0 Tk
  *     Pay slip for Arif Hossain (E-102)

@@ -35,10 +35,10 @@ public interface ExportFormat {
  *  Nothing! The three lambdas in Practice (CSV, JSON, TEXT) implement
  *  format(); each RETURNS a String, and Practice prints
  *  choice + " -> " + that String:
- *     JSON -> {"id": "261010159", "name": "Nusrat Jahan", "cgpa": 3.85}
- *     CSV -> 261010159,Nusrat Jahan,3.85
- *     TEXT -> Nusrat Jahan (261010159) has a CGPA of 3.85
- *     XML -> Nusrat Jahan (261010159) has a CGPA of 3.85
+ *     JSON -> {"id": "261010159", "name": "Sabbir Hossain Robin", "cgpa": 3.85}
+ *     CSV -> 261010159,Sabbir Hossain Robin,3.85
+ *     TEXT -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
+ *     XML -> Sabbir Hossain Robin (261010159) has a CGPA of 3.85
  *
  * =====================================================================
  *  IMPORTANT NOTES

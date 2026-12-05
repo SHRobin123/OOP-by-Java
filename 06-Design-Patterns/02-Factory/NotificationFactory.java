@@ -57,7 +57,7 @@ public class NotificationFactory {
  *  an exception:
  *     create("EMAIL")    returns an EmailNotification  (STEP 1)
  *     create("SMS")      returns an SmsNotification    (STEP 2, Rahim)
- *     create("EMAIL")    returns an EmailNotification  (STEP 2, Nusrat)
+ *     create("EMAIL")    returns an EmailNotification  (STEP 2, Robin)
  *     create("PUSH")     returns a PushNotification    (STEP 2, Tanvir)
  *     create("  push ")  returns a PushNotification    (STEP 3)
  *     create("FAX")      throws; Main catches it and prints:

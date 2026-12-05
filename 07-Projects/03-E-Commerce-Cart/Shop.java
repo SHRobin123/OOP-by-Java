@@ -219,7 +219,7 @@ public class Shop {
  *     কমানো, অর্ডার রাখা, কার্ট খালি করা। তাই ব্যর্থ পেমেন্টে কিছুই বদলায় না।
  *
  *  2. Delivery is free from 5,000 AFTER the discount: Rahim 4,840 - 484
- *     = 4,356 pays 60; Nusrat 14,450 and Karim 9,000 get it free.
+ *     = 4,356 pays 60; Robin 14,450 and Karim 9,000 get it free.
  *     বাংলায়: ডিসকাউন্টের পরে 5,000 বা তার বেশি হলে ডেলিভারি ফ্রি,
  *     কম হলে 60 টাকা।
  *

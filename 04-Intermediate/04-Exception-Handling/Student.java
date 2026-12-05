@@ -57,7 +57,7 @@ public class Student {
  *  Student prints NOTHING. setMarks() either stores the marks or
  *  THROWS; Practice prints the result:
  *    setMarks(88)   stores 88, then Practice prints:
- *     Nusrat: 88 saved
+ *     Robin: 88 saved
  *    setMarks(105)  throws InvalidMarksException, Practice prints:
  *     Rejected -> Marks for Arif must be between 0 and 100, but got 105
  *    setMarks(-5)   throws InvalidMarksException, Practice prints:
@@ -76,7 +76,7 @@ public class Student {
  *  2. InvalidMarksException is UNCHECKED, so setMarks() needs no
  *     "throws" and the compiler does not force a try/catch. But if
  *     nobody catches it, the program crashes. Without the try/catch in
- *     Practice, the output stops after "Nusrat: 88 saved" and stderr
+ *     Practice, the output stops after "Robin: 88 saved" and stderr
  *     shows:
  *         Exception in thread "main" InvalidMarksException: Marks for Arif must be between 0 and 100, but got 105
  *             at Student.setMarks(Student.java:19)

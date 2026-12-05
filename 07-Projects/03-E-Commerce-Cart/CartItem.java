@@ -79,7 +79,7 @@ public class CartItem {
  *       P301  Miniket Rice 5kg            3 x Tk    420.00 = Tk   1,260.00
  *  The same line after updateQuantity("p301", 2) (section 5):
  *       P301  Miniket Rice 5kg            2 x Tk    420.00 = Tk     840.00
- *  A line on Nusrat's receipt (section 9):
+ *  A line on Robin's receipt (section 9):
  *       P202  Jamdani Saree               2 x Tk  6,500.00 = Tk  13,000.00
  *
  * =====================================================================
